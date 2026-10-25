@@ -67,7 +67,7 @@ const Navbar = () => {
       <div className="container-max">
         <div className="flex items-center justify-between py-4">
           {/* Logo */}
-          <Logo size="default" />
+          <Logo size="default" id="navbar-logo" />
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-5 xl:space-x-8">

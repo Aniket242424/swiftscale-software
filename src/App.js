@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Hero from './components/Hero';
 import Services from './components/Services';
@@ -13,6 +13,7 @@ import WhatsAppWidget from './components/WhatsAppWidget';
 import StudentProjects from './components/StudentProjects';
 import CareerAffiliate from './components/CareerAffiliate';
 import Navbar from './components/Navbar';
+import IntroLogoReveal from './components/IntroLogoReveal';
 import { PrivacyPolicy, TermsOfService, CookiePolicy, NotFound } from './components/Legal';
 import ServicesPage from './pages/Services';
 import CareersPage from './pages/Careers';
@@ -56,8 +57,29 @@ const MainWebsite = () => (
 );
 
 function App() {
+  const [showIntro, setShowIntro] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const search = new URLSearchParams(window.location.search);
+      // Support manual replaying via ?intro=true or ?replay=true
+      if (search.get('intro') === 'true' || search.get('replay') === 'true') {
+        return true;
+      }
+      try {
+        const alreadyPlayed = localStorage.getItem('swiftscale_intro_v2');
+        return !alreadyPlayed;
+      } catch (e) {
+        return false;
+      }
+    }
+    return false;
+  });
+
   return (
-    <Router>
+    <>
+      {showIntro && (
+        <IntroLogoReveal onComplete={() => setShowIntro(false)} />
+      )}
+      <Router>
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<MainWebsite />} />
@@ -76,6 +98,7 @@ function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
+    </>
   );
 }
 
