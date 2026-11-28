@@ -16,20 +16,17 @@ export function TopBar({ theme = 'light' }) {
   const isDark = theme === 'dark';
   return (
     <div
-      className={`w-full text-[11px] font-mono py-2.5 px-4 tracking-tight border-b ${
+      className={`w-full text-[11px] font-mono py-2 px-4 tracking-tight border-b ${
         isDark
           ? 'bg-[#0D0E11] text-[#e2bfb0] border-[#343538]'
           : 'bg-[#0D0F18] text-white/90 border-white/10'
       }`}
     >
-      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <span className="relative flex h-2 w-2 flex-shrink-0">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-sunset opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-amber" />
-          </span>
+      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <span className="inline-block h-2 w-2 rounded-full bg-brand-amber flex-shrink-0" />
           <span className="font-medium text-white/90">
-            AI Products &amp; Global Software Engineering · US (EST/PST) · UK (GMT/BST) · Pune, India (IST) · Zero Junior Handoffs
+            Pune HQ · Serving US (EST/PST) · UK (GMT/BST) · Global Clients
           </span>
         </div>
 
@@ -79,34 +76,34 @@ export default function Navbar({ theme = 'light' }) {
   };
 
   return (
-    <header className="sticky top-2 sm:top-3 z-50 w-full px-4 pt-2 pb-1">
+    <header className="sticky top-2 z-50 w-full px-4 pt-2 pb-1">
       <motion.div
-        initial={{ opacity: 0, y: -14 }}
+        initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className={`max-w-7xl mx-auto backdrop-blur-xl transition-all duration-300 ${
           isDark
-            ? `rounded-full px-4 sm:px-5 py-2 border border-[#343538] shadow-[0_16px_36px_rgba(0,0,0,0.45)] ${
+            ? `rounded-full px-4 py-2 border border-[#343538] shadow-[0_14px_30px_rgba(0,0,0,0.45)] ${
                 scrolled ? 'bg-[#1F1F23]/95' : 'bg-[#1F1F23]/88'
               }`
-            : `rounded-[28px] px-4 sm:px-6 py-2.5 border border-white/80 shadow-[0_16px_36px_rgba(75,50,150,0.08)] ${
+            : `rounded-[24px] px-4 sm:px-5 py-2 border border-white/80 shadow-[0_12px_28px_rgba(75,50,150,0.08)] ${
                 scrolled ? 'bg-white/95' : 'bg-white/85'
               }`
         } flex items-center justify-between gap-3`}
       >
-        {/* Brand Anchor with #navbar-logo target for IntroLogoReveal */}
-        <Link id="navbar-logo" to="/" className="flex items-center gap-3 group flex-shrink-0">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-blue via-indigo-600 to-brand-sunset p-1 shadow-md flex items-center justify-center transition-transform group-hover:scale-105">
+        {/* Brand Anchor with #navbar-logo target for smooth intro glide */}
+        <Link id="navbar-logo" to="/" className="flex items-center gap-2.5 group flex-shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-blue via-indigo-600 to-brand-sunset p-1 shadow-sm flex items-center justify-center transition-transform group-hover:scale-105">
             <img
               src={`${process.env.PUBLIC_URL}/swiftscale-mark-white.png`}
               alt="SwiftScale Software Mark"
-              className="h-6 w-auto object-contain select-none"
+              className="h-5 w-auto object-contain select-none"
               draggable={false}
             />
           </div>
           <div className="flex flex-col leading-none">
             <span
-              className={`font-extrabold text-base sm:text-lg tracking-tight transition-colors ${
+              className={`font-extrabold text-base tracking-tight transition-colors ${
                 isDark
                   ? 'text-[#e3e2e6] group-hover:text-brand-periwinkle'
                   : 'text-slate-900 group-hover:text-brand-blue'
@@ -115,7 +112,7 @@ export default function Navbar({ theme = 'light' }) {
               Swift<span className="text-brand-sunset">Scale</span>
             </span>
             <span
-              className={`text-[9px] font-mono font-bold tracking-[0.22em] uppercase mt-0.5 ${
+              className={`text-[8.5px] font-mono font-bold tracking-[0.22em] uppercase mt-0.5 ${
                 isDark ? 'text-brand-primary' : 'text-brand-sunset'
               }`}
             >
@@ -124,9 +121,9 @@ export default function Navbar({ theme = 'light' }) {
           </div>
         </Link>
 
-        {/* Desktop Offset Segmented Nav */}
+        {/* Desktop Nav Pills */}
         <nav
-          className={`hidden lg:flex items-center gap-1 p-1.5 rounded-full text-[13px] font-semibold ${
+          className={`hidden lg:flex items-center gap-1 p-1 rounded-full text-[13px] font-semibold ${
             isDark
               ? 'bg-[#292a2d]/95 border border-[#343538]'
               : 'bg-[#EBE5FD] border border-violet-200/80'
@@ -139,7 +136,7 @@ export default function Navbar({ theme = 'light' }) {
                 key={link.href}
                 to={link.href}
                 aria-current={active ? 'page' : undefined}
-                className={`px-4 py-1.5 rounded-full transition-all duration-200 ${
+                className={`px-3.5 py-1.5 rounded-full transition-all duration-200 ${
                   active
                     ? isDark
                       ? 'bg-[#0057fb] text-white shadow-sm font-bold'
@@ -156,32 +153,33 @@ export default function Navbar({ theme = 'light' }) {
         </nav>
 
         {/* Action Cluster */}
-        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-          <Link
-            to="/products"
-            className={`hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-xs font-bold transition-colors ${
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <a
+            href={COMPANY.qraftUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono text-xs font-bold transition-colors ${
               isDark
-                ? 'bg-brand-periwinkle/10 border border-brand-periwinkle/30 text-brand-periwinkle hover:bg-brand-periwinkle/20 tactile-periwinkle-chip'
+                ? 'bg-brand-periwinkle/10 border border-brand-periwinkle/30 text-brand-periwinkle hover:bg-brand-periwinkle/20'
                 : 'bg-violet-100 border border-violet-200 text-brand-blue hover:bg-violet-200'
             }`}
           >
-            <span className="w-2 h-2 rounded-full bg-brand-sunset animate-pulse" />
-            <span>Meet QraftAI</span>
-          </Link>
+            <span>Try QraftAI</span>
+          </a>
 
           <a
             href={COMPANY.calendly}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-white text-xs font-bold transition-all shadow-md group ${
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-white text-xs font-bold transition-all shadow-sm group ${
               isDark
                 ? 'bg-[#ff6b00] hover:bg-[#e05b00]'
                 : 'bg-[#0E111B] hover:bg-brand-sunset'
             }`}
           >
-            <span>Book a 30-Min Call</span>
-            <span className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
-              <span className="material-symbols-outlined text-[13px]">arrow_forward</span>
+            <span>Book a Call</span>
+            <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+              <span className="material-symbols-outlined text-[12px]">arrow_forward</span>
             </span>
           </a>
 
@@ -194,21 +192,9 @@ export default function Navbar({ theme = 'light' }) {
               isDark ? 'bg-[#292a2d] text-white' : 'bg-[#EBE5FD] text-slate-900'
             }`}
           >
-            <span
-              className={`block w-4 h-0.5 bg-current transition-all duration-300 ${
-                menuOpen ? 'rotate-45 translate-y-2' : ''
-              }`}
-            />
-            <span
-              className={`block w-4 h-0.5 bg-current transition-all duration-300 ${
-                menuOpen ? 'opacity-0' : ''
-              }`}
-            />
-            <span
-              className={`block w-4 h-0.5 bg-current transition-all duration-300 ${
-                menuOpen ? '-rotate-45 -translate-y-2' : ''
-              }`}
-            />
+            <span className={`block w-4 h-0.5 bg-current transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
+            <span className={`block w-4 h-0.5 bg-current transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`} />
+            <span className={`block w-4 h-0.5 bg-current transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
           </button>
         </div>
       </motion.div>
@@ -224,7 +210,7 @@ export default function Navbar({ theme = 'light' }) {
             className="lg:hidden max-w-7xl mx-auto mt-2"
           >
             <div
-              className={`rounded-3xl p-4 shadow-2xl border flex flex-col gap-1.5 backdrop-blur-xl ${
+              className={`rounded-2xl p-3 shadow-2xl border flex flex-col gap-1 backdrop-blur-xl ${
                 isDark
                   ? 'bg-[#1b1b1f]/95 border-[#343538]'
                   : 'bg-white/95 border-white'
@@ -236,7 +222,7 @@ export default function Navbar({ theme = 'light' }) {
                   <Link
                     key={link.href}
                     to={link.href}
-                    className={`px-4 py-3 rounded-2xl text-sm font-bold transition-colors ${
+                    className={`px-4 py-2.5 rounded-xl text-sm font-bold transition-colors ${
                       active
                         ? isDark
                           ? 'bg-[#0057fb] text-white'
@@ -255,10 +241,8 @@ export default function Navbar({ theme = 'light' }) {
                   href={COMPANY.qraftUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`px-4 py-3 rounded-2xl text-center text-sm font-bold ${
-                    isDark
-                      ? 'bg-[#292a2d] text-brand-primary'
-                      : 'bg-[#EDE9FE] text-brand-blue'
+                  className={`px-4 py-2.5 rounded-xl text-center text-sm font-bold ${
+                    isDark ? 'bg-[#292a2d] text-brand-primary' : 'bg-[#EDE9FE] text-brand-blue'
                   }`}
                 >
                   Try QraftAI Live →
@@ -267,7 +251,7 @@ export default function Navbar({ theme = 'light' }) {
                   href={COMPANY.calendly}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-3 rounded-2xl text-center text-sm font-bold bg-brand-sunset text-white"
+                  className="px-4 py-2.5 rounded-xl text-center text-sm font-bold bg-brand-sunset text-white"
                 >
                   Book a 30-Min Discovery Call
                 </a>

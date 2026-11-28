@@ -293,12 +293,12 @@ export function InteractiveDeviceMockup() {
 
       {/* Floating Sprint Status Pill */}
       <div className="p-3.5 rounded-2xl bg-white/95 backdrop-blur-md border border-white shadow-tactile flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <span className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="font-mono text-xs font-bold text-slate-900">Active Sprint Engine · Live</span>
+        <div className="flex items-center gap-2">
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+          <span className="font-mono text-xs font-bold text-slate-900">QraftAI Agent · Ready</span>
         </div>
         <span className="text-[10px] font-mono font-bold uppercase text-brand-blue bg-blue-50 px-2.5 py-0.5 rounded-full">
-          99.9% SLA
+          Web &amp; Mobile
         </span>
       </div>
     </div>

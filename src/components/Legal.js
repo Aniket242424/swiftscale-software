@@ -11,8 +11,8 @@ const LegalLayout = ({ title, children }) => (
   <div className="min-h-screen bg-[#E8E3FD] text-slate-950">
     <TopBar />
     <Navbar />
-    <section className="px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
-      <div className="max-w-3xl mx-auto bg-white/95 rounded-[36px] p-8 sm:p-12 border border-white shadow-clay">
+    <section className="px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+      <div className="max-w-3xl mx-auto bg-white/95 rounded-[28px] p-6 sm:p-9 border border-white shadow-clay">
         <span className="font-mono text-xs font-bold uppercase tracking-wider text-brand-sunset">
           Legal &amp; Governance
         </span>

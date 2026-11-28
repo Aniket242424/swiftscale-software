@@ -13,7 +13,7 @@ import Footer from './components/Footer';
 import WhatsAppWidget from './components/WhatsAppWidget';
 import StudentProjects from './components/StudentProjects';
 import CareerAffiliate from './components/CareerAffiliate';
-import IntroLogoReveal from './components/IntroLogoReveal';
+import IntroLogoReveal, { INTRO_STORAGE_KEY } from './components/IntroLogoReveal';
 import { PrivacyPolicy, TermsOfService, CookiePolicy, NotFound } from './components/Legal';
 import ProductsPage from './pages/Products';
 import ServicesPage from './pages/Services';
@@ -34,7 +34,7 @@ const MainWebsite = () => (
   <div className="min-h-screen bg-[#E8E3FD] text-slate-950 overflow-x-hidden">
     <TopBar />
     <Navbar />
-    <main className="space-y-4">
+    <main className="space-y-3">
       <Hero />
       <Services />
       <Portfolio />
@@ -57,8 +57,8 @@ function App() {
         return true;
       }
       try {
-        const alreadyPlayed = localStorage.getItem('swiftscale_intro_v2');
-        return !alreadyPlayed;
+        // Play only once on first open; never on refresh or later sessions
+        return !localStorage.getItem(INTRO_STORAGE_KEY);
       } catch (e) {
         return false;
       }
@@ -84,7 +84,6 @@ function App() {
           <Route path="/student-projects" element={<StudentProjects />} />
           <Route path="/academic-solutions" element={<StudentProjects />} />
           <Route path="/final-year-projects" element={<StudentProjects />} />
-          {/* Sales-associate affiliate programme — a separate audience from engineering roles */}
           <Route path="/affiliate" element={<CareerAffiliate />} />
           <Route path="/join-us" element={<CareerAffiliate />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />

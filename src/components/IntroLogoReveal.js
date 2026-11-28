@@ -1,58 +1,44 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+export const INTRO_STORAGE_KEY = 'swiftscale_intro_seen_v3';
+
 /**
- * IntroLogoReveal Component
- * - Pure full-screen cinematic video reveal with pitch-black immersion.
- * - No UI buttons (no mute/unmute, no skip, no esc keys).
- * - Locks page scroll during playback.
- * - Plays only once per user session (persisted via localStorage).
- * - At climax (~12.3s), the logo animatically lifts off and flies directly into the navbar logo.
- * - Replayable for testing with URL parameter ?intro=true or ?replay=true.
+ * IntroLogoReveal
+ * - Plays ONLY on first open (immediately persists flag so page refresh never replays it).
+ * - Uses edge-matched #F6F0E7 backdrop + object-contain so 100% of the 1080p reveal fits uncropped on desktop & mobile.
+ * - Crossfades cleanly from the settled final logo into #navbar-logo's exact coordinates.
  */
 const IntroLogoReveal = ({ onComplete }) => {
   const [phase, setPhase] = useState('playing'); // 'playing' | 'animating' | 'done'
-  const [targetCoords, setTargetCoords] = useState({ x: 0, y: 0, scale: 0.45 });
+  const [targetCoords, setTargetCoords] = useState({ x: 0, y: 0, scale: 0.35 });
   const videoRef = useRef(null);
   const transitionTriggered = useRef(false);
 
-  // Lock scroll while intro is visible
-  useEffect(() => {
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = originalOverflow;
-    };
-  }, []);
-
-  // Measure exact Navbar logo position
-  const calculateTargetPosition = () => {
+  const calculateTargetPosition = useCallback(() => {
     const navLogo = document.getElementById('navbar-logo');
     if (navLogo) {
       const rect = navLogo.getBoundingClientRect();
-      const centerScreenX = window.innerWidth / 2;
-      const centerScreenY = window.innerHeight / 2;
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
 
-      const deltaX = (rect.left + rect.width / 2) - centerScreenX;
-      const deltaY = (rect.top + rect.height / 2) - centerScreenY;
-      // Centered overlay logo height is ~88px; navbar logo height is ~36px
-      const scale = rect.height > 0 ? (rect.height / 88) : 0.45;
-
+      const deltaX = rect.left + rect.width / 2 - centerX;
+      const deltaY = rect.top + rect.height / 2 - centerY;
+      // Centered lockup height ~150px; navbar brand badge ~42px
+      const scale = rect.height > 0 ? Math.min(Math.max(rect.height / 145, 0.25), 0.5) : 0.32;
       return { x: deltaX, y: deltaY, scale };
     }
     return {
-      x: -window.innerWidth / 2 + 120,
-      y: -window.innerHeight / 2 + 36,
-      scale: 0.45
+      x: -window.innerWidth / 2 + 110,
+      y: -window.innerHeight / 2 + 54,
+      scale: 0.32,
     };
-  };
+  }, []);
 
-  // Trigger animation to navbar
-  const triggerFlyTransition = () => {
+  const triggerFlyTransition = useCallback(() => {
     if (transitionTriggered.current) return;
     transitionTriggered.current = true;
 
-    // Pause video at climax frame
     if (videoRef.current) {
       try {
         videoRef.current.pause();
@@ -61,31 +47,57 @@ const IntroLogoReveal = ({ onComplete }) => {
       }
     }
 
-    const coords = calculateTargetPosition();
-    setTargetCoords(coords);
+    setTargetCoords(calculateTargetPosition());
     setPhase('animating');
+  }, [calculateTargetPosition]);
+
+  // Persist immediately so refreshing mid-intro or anytime after never replays
+  useEffect(() => {
+    try {
+      const search = new URLSearchParams(window.location.search);
+      if (search.get('intro') !== 'true' && search.get('replay') !== 'true') {
+        localStorage.setItem(INTRO_STORAGE_KEY, 'true');
+      }
+    } catch (e) {
+      // storage access fallback
+    }
+
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    // Safety fallback in case autoplay is blocked by strict browser policies
+    const safetyTimer = setTimeout(() => {
+      triggerFlyTransition();
+    }, 6500);
+
+    return () => {
+      clearTimeout(safetyTimer);
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [triggerFlyTransition]);
+
+  const handleLoadedMetadata = () => {
+    if (videoRef.current) {
+      // Boost playback speed slightly further on top of encoded fast MP4 (~3.4s total reveal)
+      videoRef.current.playbackRate = 1.25;
+      const p = videoRef.current.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => triggerFlyTransition());
+      }
+    }
   };
 
-  // Video time tracking: climax of logo reveal is at 12.3s
   const handleTimeUpdate = () => {
     if (!videoRef.current || transitionTriggered.current) return;
-    const { currentTime } = videoRef.current;
-    if (currentTime >= 12.3) {
+    const { currentTime, duration } = videoRef.current;
+    if (duration && currentTime >= Math.max(duration - 0.32, duration * 0.9)) {
       triggerFlyTransition();
     }
   };
 
-  // Handle final completion
   const handleAnimationEnd = () => {
     setPhase('done');
-    try {
-      localStorage.setItem('swiftscale_intro_v2', 'true');
-    } catch (err) {
-      // storage access fallback
-    }
-    if (onComplete) {
-      onComplete();
-    }
+    if (onComplete) onComplete();
   };
 
   if (phase === 'done') return null;
@@ -93,78 +105,59 @@ const IntroLogoReveal = ({ onComplete }) => {
   return (
     <AnimatePresence>
       <motion.div
-        className="fixed inset-0 w-screen h-screen z-[99999] flex items-center justify-center overflow-hidden bg-black select-none pointer-events-auto"
+        className="fixed inset-0 w-screen h-screen z-[99999] flex items-center justify-center overflow-hidden bg-[#F6F0E7] select-none"
         initial={{ opacity: 1 }}
-        animate={{
-          opacity: phase === 'animating' ? [1, 1, 0] : 1
-        }}
-        transition={{
-          duration: 1.1,
-          times: [0, 0.7, 1],
-          ease: 'easeInOut'
-        }}
+        animate={{ opacity: phase === 'animating' ? [1, 1, 0] : 1 }}
+        transition={{ duration: 0.95, times: [0, 0.55, 1], ease: 'easeInOut' }}
       >
-        {/* Full-screen Edge-to-Edge Cinematic Video */}
+        {/* Full-fit responsive 16:9 reveal matching #F6F0E7 seamlessly */}
         <motion.div
-          className="absolute inset-0 w-full h-full bg-black flex items-center justify-center"
-          animate={{
-            opacity: phase === 'animating' ? 0 : 1
-          }}
-          transition={{ duration: 0.35, ease: 'easeOut' }}
+          className="absolute inset-0 w-full h-full flex items-center justify-center p-0 sm:p-4"
+          animate={{ opacity: phase === 'animating' ? 0 : 1 }}
+          transition={{ duration: 0.22, ease: 'easeOut' }}
         >
           <video
             ref={videoRef}
-            src={process.env.PUBLIC_URL + '/SwiftScale_Logo_Reveal.mp4'}
+            src={`${process.env.PUBLIC_URL}/SwiftScale_Logo_Reveal.mp4`}
             autoPlay
             muted
             playsInline
             preload="auto"
+            onLoadedMetadata={handleLoadedMetadata}
             onTimeUpdate={handleTimeUpdate}
             onEnded={triggerFlyTransition}
-            className="w-full h-full object-cover select-none"
-            style={{
-              transform: 'translate3d(0, 0, 0)',
-              backfaceVisibility: 'hidden',
-              WebkitBackfaceVisibility: 'hidden'
-            }}
+            onError={triggerFlyTransition}
+            className="w-full h-full max-w-full max-h-full object-contain select-none"
           />
         </motion.div>
 
-        {/* Flying Logo Animation into Navbar */}
+        {/* Centered Logo Lockup matching video end-frame, gliding cleanly into Navbar */}
         {phase === 'animating' && (
           <motion.div
-            className="absolute z-50 pointer-events-none flex items-center gap-3"
-            initial={{
-              x: 0,
-              y: 0,
-              scale: 1.15,
-              opacity: 1
-            }}
+            className="relative z-50 pointer-events-none flex flex-col items-center justify-center text-center"
+            initial={{ x: 0, y: 0, scale: 1, opacity: 1 }}
             animate={{
               x: targetCoords.x,
               y: targetCoords.y,
               scale: targetCoords.scale,
-              opacity: [1, 1, 1, 0.95]
+              opacity: [1, 1, 0.9, 0],
             }}
             transition={{
-              duration: 1.05,
-              ease: [0.16, 1, 0.3, 1] // Cinematic deceleration
+              duration: 0.9,
+              ease: [0.16, 1, 0.3, 1],
             }}
             onAnimationComplete={handleAnimationEnd}
           >
-            {/* White Bird with Orange Scale Bars */}
             <img
-              src={process.env.PUBLIC_URL + '/swiftscale-mark-white.png'}
-              alt="SwiftScale Logo"
-              className="h-20 w-auto object-contain filter drop-shadow-[0_4px_20px_rgba(253,102,4,0.4)]"
+              src={`${process.env.PUBLIC_URL}/swiftscale-mark.png`}
+              alt="SwiftScale"
+              className="h-16 sm:h-20 w-auto object-contain mb-2"
             />
-
-            {/* Wordmark */}
             <div className="flex flex-col leading-none">
-              <span className="font-bold font-poppins text-white text-4xl tracking-tight drop-shadow-lg">
+              <span className="font-extrabold text-[#022448] text-4xl sm:text-5xl tracking-tight">
                 Swift<span className="text-[#FD6604]">Scale</span>
               </span>
-              <span className="text-white/80 text-[15px] font-semibold tracking-[0.28em] uppercase mt-1">
+              <span className="text-[#022448]/85 text-xs sm:text-sm font-bold tracking-[0.34em] uppercase mt-1.5">
                 Software
               </span>
             </div>
