@@ -1,133 +1,117 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { MILESTONES, TESTIMONIALS } from '../data/swiftscaleData';
 
-const Guarantees = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  const guarantees = [
-    {
-      icon: (
-        <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      ),
-      title: "High Test Accuracy",
-      description: "QraftAI's AI engine is built for precision — generating reliable test cases with minimal false positives so your pipeline stays clean and trustworthy."
-    },
-    {
-      icon: (
-        <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-      ),
-      title: "10x Faster Than Manual",
-      description: "What takes a QA team days to write and maintain, QraftAI does in minutes. Spend your time building, not scripting."
-    },
-    {
-      icon: (
-        <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      ),
-      title: "Minimal Cost",
-      description: "Enterprise-grade test automation at a fraction of the price of legacy tools. No bloated licenses — just results, affordably priced for every team."
-    },
-    {
-      icon: (
-        <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M12 2.25a9.75 9.75 0 100 19.5 9.75 9.75 0 000-19.5z" />
-        </svg>
-      ),
-      title: "Always-On Support",
-      description: "Our team is available 24/7 via WhatsApp and email. Whether you hit a bug or need help with your pipeline setup — we've got you covered."
-    }
-  ];
-
+export default function Guarantees() {
   return (
-    <section className="section-padding bg-gradient-to-br from-slate-800 to-navy">
-      <div className="container-max">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-poppins mb-6">
-            Your <span className="bg-gradient-to-r from-green-400 to-teal bg-clip-text text-transparent">Success</span> is Our Promise
-          </h2>
-          <p className="text-lg sm:text-xl text-white/80 max-w-3xl mx-auto">
-            QraftAI is built on one principle: reliable software testing should be accessible to every team, at every stage.
+    <div className="max-w-7xl mx-auto px-4 space-y-16 py-6">
+      {/* SECTION 9 — MILESTONES & PROVEN IMPACT */}
+      <section className="space-y-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-sunset bg-orange-100 px-3 py-1 rounded-full border border-orange-200">
+              Track Record
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 mt-2">
+              Milestones &amp; Proven Impact
+            </h2>
+          </div>
+          <p className="text-sm text-slate-600 max-w-sm font-medium">
+            Quantifiable velocity delivered across international product organizations.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {guarantees.map((guarantee, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {MILESTONES.map((m, i) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 50 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-              transition={{ duration: 0.8, delay: index * 0.2 }}
-              whileHover={{ y: -10 }}
-              className="group"
+              key={m.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.06, duration: 0.45 }}
+              className={`p-8 rounded-[36px] ${m.cardStyle} shadow-clay flex flex-col justify-between hover:-translate-y-1 transition-transform`}
             >
-              <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-8 text-center hover:bg-white/10 transition-all duration-300 hover:shadow-2xl hover:shadow-green-400/25">
-                <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-teal rounded-2xl flex items-center justify-center text-white mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                  {guarantee.icon}
+              <div>
+                <div className={`font-mono text-xs font-bold mb-3 flex items-center justify-between ${m.titleColor}`}>
+                  <span>{m.id}</span>
+                  <span className={`w-2 h-2 rounded-full ${m.dotColor}`} />
                 </div>
-                <h3 className="text-xl font-semibold font-poppins mb-4 text-white">
-                  {guarantee.title}
-                </h3>
-                <p className="text-white/80 leading-relaxed">
-                  {guarantee.description}
-                </p>
+                <h3 className="text-xl font-extrabold text-slate-950 mb-2">{m.title}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{m.desc}</p>
+              </div>
+              <div className={`mt-8 pt-3 border-t font-mono text-[11px] font-semibold ${m.footerStyle}`}>
+                {m.footer}
               </div>
             </motion.div>
           ))}
         </div>
+      </section>
 
-        {/* Call to Action */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="text-center mt-16"
-        >
-          <div className="bg-gradient-to-r from-green-500/20 to-teal/20 backdrop-blur-lg border border-green-400/30 rounded-2xl p-8 max-w-4xl mx-auto">
-            <h3 className="text-2xl font-bold text-white mb-4">
-              🚀 Ready to Automate Your Tests?
-            </h3>
-            <p className="text-white/90 mb-6 text-lg">
-              Start free today. No credit card, no setup, no scripts — just AI-powered testing from day one.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <motion.a
-                href="https://qa.swiftscalesoftware.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="bg-gradient-to-r from-green-500 to-teal text-white px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300 hover:shadow-lg hover:shadow-green-500/25 text-center"
+      {/* SECTION 10 — CLIENT TESTIMONIALS */}
+      <section className="space-y-6">
+        <div className="max-w-2xl space-y-2">
+          <span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-sunset bg-orange-100 px-3.5 py-1 rounded-full border border-orange-200">
+            Transatlantic Endorsements
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950">
+            High Conviction from Engineering Leaders
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+          {TESTIMONIALS.map((t, idx) => (
+            <motion.div
+              key={t.name}
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.09, duration: 0.5 }}
+              className={`p-8 md:p-9 rounded-[38px] flex flex-col justify-between ${
+                t.dark
+                  ? 'bg-[#0E111B] text-white border border-white/10 shadow-tactile md:-translate-y-2'
+                  : 'bg-white border border-white shadow-clay'
+              }`}
+            >
+              <div>
+                <div className="flex text-brand-amber mb-5 gap-1">
+                  {[...Array(5)].map((_, s) => (
+                    <span key={s} className="material-symbols-outlined text-[20px]">
+                      star
+                    </span>
+                  ))}
+                </div>
+                <p
+                  className={`text-base leading-relaxed font-newsreader italic ${
+                    t.dark ? 'text-white/90' : 'text-slate-800'
+                  }`}
+                >
+                  {t.quote}
+                </p>
+              </div>
+
+              <div
+                className={`mt-8 pt-4 border-t flex items-center gap-3.5 ${
+                  t.dark ? 'border-white/10' : 'border-slate-100'
+                }`}
               >
-                Try QraftAI Free
-              </motion.a>
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                className="bg-white/10 backdrop-blur-lg border border-white/20 text-white px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300 hover:bg-white/20"
-              >
-                Book a Demo
-              </motion.button>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    </section>
+                <div
+                  className={`w-12 h-12 rounded-2xl font-extrabold text-sm flex items-center justify-center border ${t.avatarClass}`}
+                >
+                  {t.initials}
+                </div>
+                <div>
+                  <div className={`text-sm font-extrabold ${t.dark ? 'text-white' : 'text-slate-950'}`}>
+                    {t.name}
+                  </div>
+                  <div className={`font-mono text-[11px] ${t.dark ? 'text-white/60' : 'text-slate-500'}`}>
+                    {t.role}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+    </div>
   );
-};
-
-export default Guarantees;
+}

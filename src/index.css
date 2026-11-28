@@ -2,129 +2,150 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Mobile-specific fixes for Student Projects pricing section */
-@media (max-width: 640px) {
-  .student-pricing-grid {
-    gap: 1rem !important;
-    padding-left: 1rem !important;
-    padding-right: 1rem !important;
-  }
-  
-  .student-pricing-card {
-    padding: 1rem !important;
-    margin-bottom: 1rem !important;
-  }
-  
-  .student-pricing-title {
-    font-size: 1.125rem !important;
-    line-height: 1.4 !important;
-  }
-  
-  .student-pricing-price {
-    font-size: 1.25rem !important;
-    line-height: 1.3 !important;
-    word-break: break-word !important;
-  }
-  
-  .student-pricing-description {
-    font-size: 0.75rem !important;
-    line-height: 1.5 !important;
-  }
-  
-  .student-pricing-features {
-    font-size: 0.75rem !important;
-    line-height: 1.4 !important;
-  }
-  
-  .student-pricing-button {
-    padding: 0.75rem !important;
-    font-size: 0.875rem !important;
-  }
-}
-
-/* Tablet specific adjustments */
-@media (min-width: 641px) and (max-width: 1024px) {
-  .student-pricing-grid {
-    gap: 1.5rem !important;
-  }
-  
-  .student-pricing-card {
-    padding: 1.5rem !important;
-  }
-}
-
-/* Force mobile layout on very small screens */
-@media (max-width: 480px) {
-  .student-pricing-grid {
-    grid-template-columns: 1fr !important;
-    gap: 0.75rem !important;
-    padding-left: 0.75rem !important;
-    padding-right: 0.75rem !important;
-  }
-  
-  .student-pricing-card {
-    padding: 0.75rem !important;
-  }
-  
-  .student-pricing-title {
-    font-size: 1rem !important;
-  }
-  
-  .student-pricing-price {
-    font-size: 1.125rem !important;
-  }
-}
-
 @layer base {
   html {
     scroll-behavior: smooth;
   }
-  
+
   body {
-    font-family: 'Inter', sans-serif;
-    background-color: #0F172A;
-    color: white;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #E8E3FD;
+    color: #0E111B;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.02em;
   }
-}
 
-/* Custom select dropdown styling */
-select option {
-  background-color: #1e293b !important;
-  color: white !important;
-  padding: 8px 12px;
-}
-
-select:focus option {
-  background-color: #334155 !important;
-  color: white !important;
+  ::selection {
+    background-color: #FF5E1E;
+    color: #ffffff;
+  }
 }
 
 @layer components {
-  .btn-primary {
-    @apply bg-gradient-to-r from-teal to-purple text-white px-8 py-4 rounded-2xl font-semibold text-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-teal/25;
+  .grid-paper-light {
+    background-size: 28px 28px;
+    background-image:
+      linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
   }
-  
-  .btn-secondary {
-    @apply border-2 border-white/20 text-white px-8 py-4 rounded-2xl font-semibold text-lg transition-all duration-300 hover:bg-white/10 hover:scale-105;
+
+  .grid-paper {
+    background-size: 24px 24px;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
   }
-  
-  .glass-card {
-    @apply bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-8 transition-all duration-300 hover:bg-white/15 hover:scale-105 hover:shadow-2xl;
+
+  .tactile-chip {
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.75), 0 4px 12px rgba(75, 50, 150, 0.06);
   }
-  
-  .gradient-bg {
-    @apply bg-gradient-to-br from-teal via-blue-600 to-purple animate-gradient;
+
+  .tactile-periwinkle-chip {
+    box-shadow: 0 4px 20px -2px rgba(182, 196, 255, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.4);
   }
-  
-  .section-padding {
-    @apply px-4 sm:px-6 lg:px-8 py-16 lg:py-24;
+
+  .floating-flower {
+    filter: drop-shadow(0 16px 20px rgba(255, 120, 0, 0.35));
   }
-  
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    @apply text-xs font-bold tracking-widest uppercase;
+  }
+
+  .ghost-text {
+    @apply absolute pointer-events-none select-none font-black uppercase leading-none tracking-tighter;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .section-wrap {
+    @apply px-4 sm:px-6 lg:px-8 py-14 lg:py-20;
+  }
+
   .container-max {
     @apply max-w-7xl mx-auto;
   }
+
+  .dark-card {
+    background: #1B1B1F;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    @apply rounded-[32px];
+  }
+
+  .tech-badge {
+    @apply inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold;
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(99, 102, 241, 0.14);
+  }
+
+  /* Legacy helper buttons kept for StudentProjects & CareerAffiliate */
+  .btn-primary {
+    @apply bg-gradient-to-r from-brand-sunset to-brand-coral text-white px-8 py-4 rounded-full font-semibold text-base transition-all duration-300 hover:scale-105 shadow-tactile-sunset inline-block;
+  }
+
+  .btn-secondary {
+    @apply border border-white/25 text-white px-8 py-4 rounded-full font-semibold text-base transition-all duration-300 hover:bg-white/10 inline-block;
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-16 lg:py-24;
+  }
+}
+
+/* Mobile-specific fixes for Student Projects pricing section */
+@media (max-width: 640px) {
+  .student-pricing-grid { gap: 1rem !important; padding-left: 1rem !important; padding-right: 1rem !important; }
+  .student-pricing-card { padding: 1rem !important; margin-bottom: 1rem !important; }
+  .student-pricing-title { font-size: 1.125rem !important; line-height: 1.4 !important; }
+  .student-pricing-price { font-size: 1.25rem !important; line-height: 1.3 !important; word-break: break-word !important; }
+  .student-pricing-description { font-size: 0.75rem !important; line-height: 1.5 !important; }
+  .student-pricing-features { font-size: 0.75rem !important; line-height: 1.4 !important; }
+  .student-pricing-button { padding: 0.75rem !important; font-size: 0.875rem !important; }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .student-pricing-grid { gap: 1.5rem !important; }
+  .student-pricing-card { padding: 1.5rem !important; }
+}
+@media (max-width: 480px) {
+  .student-pricing-grid { grid-template-columns: 1fr !important; gap: 0.75rem !important; padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+  .student-pricing-card { padding: 0.75rem !important; }
+  .student-pricing-title { font-size: 1rem !important; }
+  .student-pricing-price { font-size: 1.125rem !important; }
+}
+
+/* Custom select styling for legacy & dark pages */
+select option {
+  background-color: #1B1B1F;
+  color: #ffffff;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF5E1E;
+}
+
+/* Ticker mask */
+.ticker-wrap {
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }

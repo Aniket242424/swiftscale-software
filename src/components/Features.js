@@ -1,105 +1,270 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { TECH_CONSTELLATION } from '../data/swiftscaleData';
 
-const Features = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  const features = [
-    {
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-        </svg>
-      ),
-      title: "Your Dedicated AI Agent",
-      description: "Every customer gets an AI agent assigned to their product. It studies your application, learns your business logic, and continuously generates quality test cases as your app evolves — like an SDET that never goes on leave."
-    },
-    {
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-        </svg>
-      ),
-      title: "Mobile App Automation",
-      isNew: true,
-      description: "No-code mobile app testing. Your agent taps, swipes, and validates like a real user — on real devices, on every build."
-    },
-    {
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
-      ),
-      title: "Jira & Test Tool Integration",
-      description: "Connect Jira or any test management tool — QraftAI pulls your tickets, generates test cases, and runs them live on our platform. No copy-paste, no manual setup."
-    },
-    {
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      ),
-      title: "Reliable & Secure",
-      description: "Enterprise-grade security, encryption in transit and at rest, and cloud infrastructure managed by experts — so your product is always available and always protected."
-    }
-  ];
+export default function Features() {
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const categories = ['All', ...TECH_CONSTELLATION.map((c) => c.title.split(' ')[0])];
 
   return (
-    <section id="features" className="section-padding bg-gradient-to-br from-navy to-slate-900">
-      <div className="container-max">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-poppins mb-6">
-            Built Different. <span className="bg-gradient-to-r from-teal to-purple bg-clip-text text-transparent">Works Smarter.</span>
+    <div id="services" className="max-w-7xl mx-auto px-4 space-y-16 py-6">
+      {/* SECTION 7 — SERVICES: ASYMMETRICAL SPOTLIGHT & PODS */}
+      <section className="space-y-6">
+        <div className="max-w-3xl space-y-2">
+          <span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-sunset bg-orange-50 px-3 py-1 rounded-full border border-orange-200">
+            Our Capabilities
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
+            Every Stack. Every Layer. From Idea to Production.
           </h2>
-          <p className="text-lg sm:text-xl text-white/80 max-w-3xl mx-auto">
-            Not another testing tool. An AI agent that joins your team — and never logs off.
+          <p className="text-base text-slate-600 font-medium">
+            Whether you need an embedded senior engineering pod or a turnkey product build, we bring senior architectural leadership and execution rigor across your entire stack.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {features.map((feature, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 50 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-              transition={{ duration: 0.8, delay: index * 0.1 }}
-              whileHover={{ scale: 1.05 }}
-              className="text-center group"
-            >
-              <div className="bg-gradient-to-br from-teal/20 to-purple/20 rounded-2xl p-6 mb-6 group-hover:from-teal/30 group-hover:to-purple/30 transition-all duration-300">
-                <div className="text-teal group-hover:text-white transition-colors duration-300 flex justify-center">
-                  {feature.icon}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 items-stretch">
+          {/* Spotlight Service 01 (6 cols) */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="lg:col-span-6 p-8 md:p-10 rounded-[38px] bg-white border border-white shadow-clay flex flex-col justify-between group"
+          >
+            <div>
+              <div className="flex items-center justify-between mb-6">
+                <div className="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center text-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-colors shadow-sm">
+                  <span className="material-symbols-outlined text-[30px]">devices</span>
                 </div>
+                <span className="font-mono text-xs font-bold text-slate-400">SERVICE // 01</span>
               </div>
-              <h3 className="text-xl font-semibold font-poppins mb-4 flex items-center justify-center gap-2 flex-wrap">
-                {feature.title}
-                {feature.isNew && (
-                  <span className="bg-amber-400 text-navy text-[10px] font-bold px-2 py-0.5 rounded-full tracking-wider">NEW</span>
-                )}
+              <h3 className="text-2xl font-extrabold text-slate-950 mb-3">
+                Custom Web &amp; Full-Stack Development
               </h3>
-              <p className="text-white/80 leading-relaxed">
-                {feature.description}
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Modern, responsive, and performance-tuned web applications built with React, Next.js, Vue, Angular, Node.js, and TypeScript. Optimized for sub-second core web vitals and international scale.
               </p>
-              {feature.platforms && (
-                <p className="text-teal/80 text-xs font-medium mt-3 tracking-wide">
-                  {feature.platforms}
-                </p>
-              )}
-            </motion.div>
+            </div>
+            <Link
+              to="/services"
+              className="mt-8 pt-4 border-t border-slate-100 font-mono text-xs text-brand-blue font-bold inline-flex items-center gap-1.5 group-hover:translate-x-1 transition-transform w-fit"
+            >
+              <span>Learn more</span>
+              <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </Link>
+          </motion.div>
+
+          {/* Service 02 (6 cols - Lavender Tint) */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.06 }}
+            className="lg:col-span-6 p-8 md:p-10 rounded-[38px] bg-[#FAF8FF] border-2 border-violet-200/80 shadow-clay flex flex-col justify-between group"
+          >
+            <div>
+              <div className="flex items-center justify-between mb-6">
+                <div className="w-16 h-16 rounded-2xl bg-orange-100 flex items-center justify-center text-brand-sunset group-hover:bg-brand-sunset group-hover:text-white transition-colors shadow-sm">
+                  <span className="material-symbols-outlined text-[30px]">smartphone</span>
+                </div>
+                <span className="font-mono text-xs font-bold text-slate-400">SERVICE // 02</span>
+              </div>
+              <h3 className="text-2xl font-extrabold text-slate-950 mb-3">
+                Mobile App Engineering (iOS &amp; Android)
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                High-performance native and cross-platform mobile apps using React Native, Flutter, Swift, and Kotlin. Offline-first architectures, background sync, biometrics, and Appium device-farm automation.
+              </p>
+            </div>
+            <Link
+              to="/services"
+              className="mt-8 pt-4 border-t border-slate-200 font-mono text-xs text-brand-sunset font-bold inline-flex items-center gap-1.5 group-hover:translate-x-1 transition-transform w-fit"
+            >
+              <span>Learn more</span>
+              <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </Link>
+          </motion.div>
+
+          {/* Service 03 (4 cols) */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="lg:col-span-4 p-8 rounded-[36px] bg-white border border-white shadow-clay flex flex-col justify-between group"
+          >
+            <div>
+              <div className="flex items-center justify-between mb-5">
+                <div className="w-14 h-14 rounded-2xl bg-purple-100 flex items-center justify-center text-violet-700 group-hover:bg-violet-600 group-hover:text-white transition-colors shadow-sm">
+                  <span className="material-symbols-outlined text-[26px]">psychology</span>
+                </div>
+                <span className="font-mono text-xs font-bold text-slate-400">03</span>
+              </div>
+              <h3 className="text-xl font-bold text-slate-950 mb-2">AI Agents, LLMs &amp; Automation</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Applied intelligence: Multi-agent systems, RAG pipelines, vector databases, autonomous workflow bots, and custom model evaluations with strict enterprise guardrails.
+              </p>
+            </div>
+            <Link
+              to="/services"
+              className="mt-6 pt-3 border-t border-slate-100 font-mono text-xs text-violet-600 font-bold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform w-fit"
+            >
+              <span>Learn more</span>
+              <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
+            </Link>
+          </motion.div>
+
+          {/* Service 04 (4 cols) */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.14 }}
+            className="lg:col-span-4 p-8 rounded-[36px] bg-white border border-white shadow-clay flex flex-col justify-between group"
+          >
+            <div>
+              <div className="flex items-center justify-between mb-5">
+                <div className="w-14 h-14 rounded-2xl bg-amber-100 flex items-center justify-center text-amber-900 group-hover:bg-brand-amber group-hover:text-white transition-colors shadow-sm">
+                  <span className="material-symbols-outlined text-[26px]">fact_check</span>
+                </div>
+                <span className="font-mono text-xs font-bold text-slate-400">04</span>
+              </div>
+              <h3 className="text-xl font-bold text-slate-950 mb-2">Test Automation &amp; QA Engineering</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Battle-tested SDET leadership. Automated regression pipelines with Playwright, Cypress, and Selenium, coupled with QraftAI autonomous test agents for zero-human test maintenance.
+              </p>
+            </div>
+            <Link
+              to="/services"
+              className="mt-6 pt-3 border-t border-slate-100 font-mono text-xs text-brand-sunset font-bold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform w-fit"
+            >
+              <span>Learn more</span>
+              <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
+            </Link>
+          </motion.div>
+
+          {/* Stacked Services 05 & 06 (4 cols) */}
+          <div className="lg:col-span-4 flex flex-col gap-4">
+            <div className="p-6 rounded-[28px] bg-white border border-white shadow-clay flex flex-col justify-between group flex-1">
+              <div className="flex items-center justify-between mb-3">
+                <div className="w-11 h-11 rounded-xl bg-cyan-100 flex items-center justify-center text-cyan-800">
+                  <span className="material-symbols-outlined text-[22px]">cloud_sync</span>
+                </div>
+                <span className="font-mono text-xs font-bold text-slate-400">05</span>
+              </div>
+              <h3 className="text-base font-bold text-slate-950 mb-1">
+                Cloud Architecture, DevOps &amp; FinOps
+              </h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                AWS, GCP, and Azure infrastructure with Terraform IaC, Docker, Kubernetes, zero-downtime blue/green CI/CD pipelines, and cloud spend optimization audits.
+              </p>
+              <Link to="/services" className="mt-3 font-mono text-xs text-cyan-800 font-bold inline-flex items-center gap-1 w-fit">
+                <span>Learn more</span>
+                <span className="material-symbols-outlined text-[13px]">arrow_forward</span>
+              </Link>
+            </div>
+
+            <div className="p-6 rounded-[28px] bg-white border border-white shadow-clay flex flex-col justify-between group flex-1">
+              <div className="flex items-center justify-between mb-3">
+                <div className="w-11 h-11 rounded-xl bg-pink-100 flex items-center justify-center text-brand-coral">
+                  <span className="material-symbols-outlined text-[22px]">hub</span>
+                </div>
+                <span className="font-mono text-xs font-bold text-slate-400">06</span>
+              </div>
+              <h3 className="text-base font-bold text-slate-950 mb-1">
+                Sales Funnels, Growth &amp; CRM Engineering
+              </h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                High-converting marketing infrastructure, HubSpot, Zoho, and Pipedrive integrations, GA4/Looker analytics, and automated nurture pipelines.
+              </p>
+              <Link to="/services" className="mt-3 font-mono text-xs text-brand-coral font-bold inline-flex items-center gap-1 w-fit">
+                <span>Learn more</span>
+                <span className="material-symbols-outlined text-[13px]">arrow_forward</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 8 — ALL TECH STACKS WE WORK IN (CONSTELLATION MATRIX) */}
+      <section className="space-y-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-2">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-sunset bg-orange-100 px-3.5 py-1 rounded-full border border-orange-200">
+              Technology Breadth
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
+              Technology Agnostic. Deeply Opinionated on Quality.
+            </h2>
+          </div>
+          <p className="text-sm text-slate-600 max-w-sm">
+            We select the optimal toolchain for your operational requirements, regulatory compliance, and team longevity.
+          </p>
+        </div>
+
+        {/* Interactive Focus Pills */}
+        <div className="flex flex-wrap gap-2">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCategory(cat)}
+              className={`px-4 py-1.5 rounded-full text-xs font-mono font-bold transition-all ${
+                selectedCategory === cat
+                  ? 'bg-[#0E111B] text-white shadow-sm'
+                  : 'bg-white/80 text-slate-600 hover:bg-white border border-white'
+              }`}
+            >
+              {cat}
+            </button>
           ))}
         </div>
-      </div>
-    </section>
-  );
-};
 
-export default Features;
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {TECH_CONSTELLATION.map((group) => {
+            const isDimmed =
+              selectedCategory !== 'All' && !group.title.toLowerCase().startsWith(selectedCategory.toLowerCase());
+
+            return (
+              <motion.div
+                key={group.title}
+                layout
+                animate={{ opacity: isDimmed ? 0.42 : 1, scale: isDimmed ? 0.98 : 1 }}
+                transition={{ duration: 0.25 }}
+                className={`p-7 rounded-[32px] shadow-clay space-y-4 ${
+                  group.highlight
+                    ? 'bg-[#FAF7FF] border-2 border-brand-sunset/35'
+                    : 'bg-white border border-white'
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <div className={`w-10 h-10 rounded-xl ${group.iconBg} flex items-center justify-center`}>
+                    <span className="material-symbols-outlined text-[22px]">{group.icon}</span>
+                  </div>
+                  <h4 className="font-extrabold text-lg text-slate-950">{group.title}</h4>
+                </div>
+                <div className="flex flex-wrap gap-2 font-mono text-xs">
+                  {group.chips.map((chip) => {
+                    const isQraft = chip === 'QraftAI';
+                    return (
+                      <span
+                        key={chip}
+                        className={
+                          isQraft
+                            ? 'px-3.5 py-1.5 rounded-full bg-brand-sunset text-white font-bold shadow-tactile-sunset'
+                            : 'px-3.5 py-1.5 rounded-full bg-[#F3F0FE] text-slate-800 font-semibold border border-violet-100'
+                        }
+                      >
+                        {chip}
+                      </span>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  );
+}
