@@ -1,105 +1,129 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { TECH_CONSTELLATION } from '../data/swiftscaleData';
 
-const Features = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  const features = [
-    {
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-        </svg>
-      ),
-      title: "Your Dedicated AI Agent",
-      description: "Every customer gets an AI agent assigned to their product. It studies your application, learns your business logic, and continuously generates quality test cases as your app evolves — like an SDET that never goes on leave."
-    },
-    {
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-        </svg>
-      ),
-      title: "Mobile App Automation",
-      isNew: true,
-      description: "No-code mobile app testing. Your agent taps, swipes, and validates like a real user — on real devices, on every build."
-    },
-    {
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
-      ),
-      title: "Jira & Test Tool Integration",
-      description: "Connect Jira or any test management tool — QraftAI pulls your tickets, generates test cases, and runs them live on our platform. No copy-paste, no manual setup."
-    },
-    {
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      ),
-      title: "Reliable & Secure",
-      description: "Enterprise-grade security, encryption in transit and at rest, and cloud infrastructure managed by experts — so your product is always available and always protected."
-    }
-  ];
+export default function Features() {
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const categories = ['All', ...TECH_CONSTELLATION.map((c) => c.title.split(' ')[0])];
 
   return (
-    <section id="features" className="section-padding bg-gradient-to-br from-navy to-slate-900">
-      <div className="container-max">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-poppins mb-6">
-            Built Different. <span className="bg-gradient-to-r from-teal to-purple bg-clip-text text-transparent">Works Smarter.</span>
-          </h2>
-          <p className="text-lg sm:text-xl text-white/80 max-w-3xl mx-auto">
-            Not another testing tool. An AI agent that joins your team — and never logs off.
-          </p>
-        </motion.div>
+    <div id="services" className="max-w-7xl mx-auto px-4 space-y-10 py-4">
+      {/* CAPABILITIES */}
+      <section className="space-y-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-2">
+          <div>
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-sunset bg-orange-50 px-3 py-1 rounded-full border border-orange-200">
+              Engineering Services
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 mt-2">
+              Full-Stack &amp; AI Capabilities
+            </h2>
+          </div>
+          <Link to="/services" className="text-xs font-mono font-bold text-brand-blue hover:underline">
+            View Full Service Details →
+          </Link>
+        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {features.map((feature, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 50 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-              transition={{ duration: 0.8, delay: index * 0.1 }}
-              whileHover={{ scale: 1.05 }}
-              className="text-center group"
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {[
+            ['Custom Web & Full-Stack', 'devices', 'bg-blue-100 text-brand-blue', 'text-brand-blue', 'React, Next.js, Node.js, Python & TypeScript web platforms built from architecture to deployment.'],
+            ['Mobile Engineering & QA', 'smartphone', 'bg-orange-100 text-brand-sunset', 'text-brand-sunset', 'React Native & Flutter mobile apps paired with Appium / Detox real-device test automation.'],
+            ['Test Automation & SDET', 'fact_check', 'bg-amber-100 text-amber-900', 'text-brand-sunset', 'Deterministic Playwright, Selenium & Cypress suites integrated directly into CI/CD pipelines.'],
+            ['AI Agents & LLM Systems', 'psychology', 'bg-purple-100 text-violet-700', 'text-violet-700', 'Autonomous agents, RAG search pipelines, and AI test automation powered by Claude, GPT & Gemini.'],
+            ['Cloud & DevOps Infra', 'cloud_sync', 'bg-cyan-100 text-cyan-800', 'text-cyan-800', 'AWS, GCP & Azure architecture with Terraform IaC, Docker, Kubernetes & cost optimization.'],
+            ['Sales Funnels & CRM', 'hub', 'bg-pink-100 text-brand-coral', 'text-brand-coral', 'Landing pages, HubSpot / Zoho / Pipedrive workflows, GA4 analytics & lead capture automation.'],
+          ].map(([title, icon, iconCls, linkCls, desc]) => (
+            <div
+              key={title}
+              className="p-6 rounded-[24px] bg-white border border-white shadow-clay flex flex-col justify-between group hover:-translate-y-0.5 transition-transform"
             >
-              <div className="bg-gradient-to-br from-teal/20 to-purple/20 rounded-2xl p-6 mb-6 group-hover:from-teal/30 group-hover:to-purple/30 transition-all duration-300">
-                <div className="text-teal group-hover:text-white transition-colors duration-300 flex justify-center">
-                  {feature.icon}
+              <div>
+                <div className={`w-11 h-11 rounded-xl ${iconCls} flex items-center justify-center mb-4`}>
+                  <span className="material-symbols-outlined text-[24px]">{icon}</span>
                 </div>
+                <h3 className="text-lg font-extrabold text-slate-950 mb-1.5">{title}</h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{desc}</p>
               </div>
-              <h3 className="text-xl font-semibold font-poppins mb-4 flex items-center justify-center gap-2 flex-wrap">
-                {feature.title}
-                {feature.isNew && (
-                  <span className="bg-amber-400 text-navy text-[10px] font-bold px-2 py-0.5 rounded-full tracking-wider">NEW</span>
-                )}
-              </h3>
-              <p className="text-white/80 leading-relaxed">
-                {feature.description}
-              </p>
-              {feature.platforms && (
-                <p className="text-teal/80 text-xs font-medium mt-3 tracking-wide">
-                  {feature.platforms}
-                </p>
-              )}
-            </motion.div>
+              <Link to="/services" className={`mt-4 pt-3 border-t border-slate-100 font-mono text-xs font-bold inline-flex items-center gap-1 ${linkCls}`}>
+                <span>Explore</span>
+                <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
+              </Link>
+            </div>
           ))}
         </div>
-      </div>
-    </section>
-  );
-};
+      </section>
 
-export default Features;
+      {/* TECH STACK MATRIX */}
+      <section className="space-y-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+          <div>
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-sunset bg-orange-100 px-3 py-1 rounded-full border border-orange-200">
+              Tech Stack
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 mt-2">
+              Every Stack We Work In
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-3.5 py-1 rounded-full text-xs font-mono font-bold transition-all ${
+                  selectedCategory === cat
+                    ? 'bg-[#0E111B] text-white'
+                    : 'bg-white/80 text-slate-600 hover:bg-white'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {TECH_CONSTELLATION.map((group) => {
+            const isDimmed =
+              selectedCategory !== 'All' &&
+              !group.title.toLowerCase().startsWith(selectedCategory.toLowerCase());
+
+            return (
+              <motion.div
+                key={group.title}
+                animate={{ opacity: isDimmed ? 0.45 : 1 }}
+                transition={{ duration: 0.2 }}
+                className={`p-5 sm:p-6 rounded-[24px] shadow-clay space-y-3 ${
+                  group.highlight ? 'bg-[#FAF7FF] border-2 border-brand-sunset/35' : 'bg-white border border-white'
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className={`w-9 h-9 rounded-xl ${group.iconBg} flex items-center justify-center`}>
+                    <span className="material-symbols-outlined text-[20px]">{group.icon}</span>
+                  </div>
+                  <h4 className="font-extrabold text-base text-slate-950">{group.title}</h4>
+                </div>
+                <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                  {group.chips.map((chip) => (
+                    <span
+                      key={chip}
+                      className={
+                        chip === 'QraftAI'
+                          ? 'px-3 py-1 rounded-full bg-brand-sunset text-white font-bold shadow-sm'
+                          : 'px-3 py-1 rounded-full bg-[#F3F0FE] text-slate-800 font-semibold border border-violet-100'
+                      }
+                    >
+                      {chip}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  );
+}

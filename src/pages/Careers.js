@@ -1,763 +1,377 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
-import Navbar from '../components/Navbar';
+import Navbar, { TopBar } from '../components/Navbar';
 import Footer from '../components/Footer';
 import WhatsAppWidget from '../components/WhatsAppWidget';
+import { COMPANY, EMAILJS_CONFIG, OPEN_ROLES } from '../data/swiftscaleData';
 
-const logo = (slug) => `https://cdn.simpleicons.org/${slug}/2DD4BF`;
-const CAREERS_EMAIL = 'soubhik.das@swiftscalesoftware.com';
-
-// Single source of truth for the opening — drives the role card, the form
-// subject line, and the JobPosting structured data below.
-const role = {
-  id: 'test-automation-engineer',
-  title: 'Test Automation Engineer',
-  level: 'Senior / SDET',
-  type: 'Full-time',
-  location: 'Pune, Maharashtra',
-  workplace: 'Hybrid — Pune',
-  experience: '5 – 9 years',
-  postedOn: '2026-10-01',
-  stack: [
-    { name: 'Selenium', slug: 'selenium' },
-    { name: 'Java', slug: 'openjdk' },
-    { name: 'Playwright', slug: 'playwright' }
-  ],
-  summary:
-    'You will own test automation for client products and for QraftAI itself — designing frameworks from scratch, hardening flaky suites, and wiring everything into CI so failures mean something. This is hands-on engineering, not test-case bookkeeping.',
-  responsibilities: [
-    'Design and own Selenium + Java automation frameworks end-to-end',
-    'Build modern browser coverage with Playwright across Chrome, Firefox, Safari and Edge',
-    'Write API and contract tests alongside UI, not as an afterthought',
-    'Diagnose and eliminate flakiness — root cause, not retries',
-    'Wire suites into CI/CD with alerting that engineers actually trust',
-    'Review automation code and mentor mid-level engineers on the team',
-    'Work directly with client engineering teams and hand over suites they can own'
-  ],
-  mustHave: [
-    '5 – 9 years in test automation or SDET roles',
-    'Strong core Java — collections, OOP design, exception handling',
-    'Production Selenium WebDriver experience with a framework you designed or substantially rebuilt',
-    'Hands-on Playwright (TypeScript or Java bindings)',
-    'TestNG or JUnit, Maven or Gradle, Git',
-    'API testing with REST Assured, Postman or similar',
-    'CI/CD pipelines — Jenkins, GitHub Actions or GitLab CI',
-    'Ability to debug a failing suite without reaching for a sleep()'
-  ],
-  bonus: [
-    'BDD with Cucumber',
-    'Mobile automation — Appium',
-    'Performance testing — JMeter or k6',
-    'Docker and containerised test execution',
-    'Cloud grids — BrowserStack, LambdaTest, Selenium Grid',
-    'Exposure to AI-assisted testing tools'
-  ]
-};
-
-const offers = [
-  {
-    icon: '🧠',
-    title: 'Real engineering ownership',
-    description: 'You design the framework. No handed-down templates, no ticket-shuffling QA process.'
-  },
-  {
-    icon: '🚀',
-    title: 'Work on QraftAI',
-    description: 'Split your time between client products and our own AI testing agent — a product, not a service queue.'
-  },
-  {
-    icon: '🏠',
-    title: 'Hybrid from Pune',
-    description: 'Office when it helps collaboration, home when you need deep focus. We do not count hours.'
-  },
-  {
-    icon: '📈',
-    title: 'Senior-track growth',
-    description: 'Clear path to lead and architect roles as the team scales. You will mentor, review and set standards.'
-  },
-  {
-    icon: '🛠️',
-    title: 'Modern stack, no legacy drag',
-    description: 'Playwright, containerised runs, proper CI. We fix tooling debt instead of living with it.'
-  },
-  {
-    icon: '🤝',
-    title: 'Small team, direct access',
-    description: 'No layers between you and the people making product decisions.'
-  }
+const PERKS = [
+  { icon: 'architecture', title: 'Real Engineering Ownership', desc: 'Design frameworks and architecture end-to-end rather than working inside a bureaucratic ticket queue.' },
+  { icon: 'smart_toy', title: 'Build QraftAI & Client Products', desc: 'Work across both our own autonomous AI QA product and real US/UK production software builds.' },
+  { icon: 'home_work', title: 'Hybrid Flexibility from Pune', desc: 'In-person collaboration in Pune when useful, uninterrupted focus from home when shipping.' },
+  { icon: 'trending_up', title: 'Senior-Track Mentorship', desc: 'Work directly with 8+ year veterans, sharpen architecture reviews, and grow into lead roles.' },
 ];
 
-const hiringSteps = [
-  {
-    step: '1',
-    title: 'Intro call',
-    detail: 'A 20-minute conversation about your background, the frameworks you have built, and what you want next.'
-  },
-  {
-    step: '2',
-    title: 'Technical round',
-    detail: 'Live discussion on Java, Selenium design decisions and Playwright. Expect to debug real code, not solve puzzles.'
-  },
-  {
-    step: '3',
-    title: 'Practical + fit',
-    detail: 'A short take-home or pairing session on a realistic automation problem, then a final conversation on team fit and offer.'
-  }
-];
+export default function CareersPage() {
+  const [roleFilter, setRoleFilter] = useState('all');
+  const [fileName, setFileName] = useState('');
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    role: OPEN_ROLES[0].title,
+    portfolio: '',
+    hardestProblem: '',
+  });
+  const [status, setStatus] = useState('idle');
+  const [errDetail, setErrDetail] = useState('');
 
-const skillOptions = [
-  'Core Java',
-  'Selenium WebDriver',
-  'Playwright',
-  'TestNG / JUnit',
-  'REST Assured / API testing',
-  'Cucumber / BDD',
-  'Jenkins / GitHub Actions',
-  'Appium / Mobile',
-  'Docker',
-  'JMeter / k6'
-];
+  const filteredRoles = roleFilter === 'all' ? OPEN_ROLES : OPEN_ROLES.filter((r) => r.pod === roleFilter);
 
-const Eyebrow = ({ children }) => (
-  <div className="text-teal text-xs font-semibold uppercase tracking-[0.18em] mb-3">{children}</div>
-);
-
-const Field = ({ label, required, hint, children }) => (
-  <div>
-    <label className="block text-sm font-medium text-white/90 mb-2">
-      {label} {required && <span className="text-teal">*</span>}
-    </label>
-    {children}
-    {hint && <p className="text-xs text-white/50 mt-1.5">{hint}</p>}
-  </div>
-);
-
-const inputClass =
-  'w-full px-4 py-3 bg-white/5 border border-white/15 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-teal focus:border-transparent transition-all duration-300';
-
-const initialForm = {
-  name: '',
-  email: '',
-  phone: '',
-  experience: '',
-  currentCompany: '',
-  currentLocation: '',
-  puneAvailability: '',
-  noticePeriod: '',
-  currentCtc: '',
-  expectedCtc: '',
-  skills: [],
-  resumeLink: '',
-  linkedin: '',
-  message: ''
-};
-
-const Careers = () => {
-  const [formData, setFormData] = useState(initialForm);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState('');
-  const [errorDetail, setErrorDetail] = useState('');
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const toggleSkill = (skill) => {
-    setFormData((prev) => ({
-      ...prev,
-      skills: prev.skills.includes(skill)
-        ? prev.skills.filter((s) => s !== skill)
-        : [...prev.skills, skill]
-    }));
-  };
-
-  const scrollToForm = () => {
-    document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth' });
+  const prefillAndScroll = (roleTitle) => {
+    setForm((prev) => ({ ...prev, role: roleTitle }));
+    document.getElementById('apply-fast-track')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitStatus('');
-    setErrorDetail('');
+    setStatus('sending');
+    setErrDetail('');
 
-    const serviceId = process.env.REACT_APP_EMAILJS_SERVICE_ID || 'service_9g3nhzl';
-    const templateId =
-      process.env.REACT_APP_EMAILJS_TEMPLATE_ID_CAREERS ||
-      process.env.REACT_APP_EMAILJS_TEMPLATE_ID_CONTACT ||
-      'template_u88hszs';
-    const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY || 'Wq1KCQz6S9BnCCZOU';
-
-    // Every answer is also folded into a single formatted block, so the
-    // application survives a template that only exposes the usual
-    // from_name / from_email / message variables.
-    const summary = [
-      `APPLICATION — ${role.title} (${role.location})`,
+    const messageSummary = [
+      `APPLICATION — ${form.role}`,
       '',
-      `Name:              ${formData.name}`,
-      `Email:             ${formData.email}`,
-      `Phone:             ${formData.phone}`,
-      `Total experience:  ${formData.experience}`,
-      `Current company:   ${formData.currentCompany || '—'}`,
-      `Current location:  ${formData.currentLocation || '—'}`,
-      `Pune availability: ${formData.puneAvailability || '—'}`,
-      `Notice period:     ${formData.noticePeriod || '—'}`,
-      `Current CTC:       ${formData.currentCtc || '—'}`,
-      `Expected CTC:      ${formData.expectedCtc || '—'}`,
-      `Resume link:       ${formData.resumeLink}`,
-      `LinkedIn / GitHub: ${formData.linkedin || '—'}`,
+      `Name:            ${form.name}`,
+      `Email:           ${form.email}`,
+      `Phone:           ${form.phone}`,
+      `Role Applied:    ${form.role}`,
+      `Portfolio / Git: ${form.portfolio}`,
+      `Attached CV ref: ${fileName || 'None attached inline'}`,
       '',
-      `Skills selected:   ${formData.skills.length ? formData.skills.join(', ') : '—'}`,
-      '',
-      'Candidate note:',
-      formData.message || '—'
+      'Experience / Problem Solved:',
+      form.hardestProblem,
     ].join('\n');
 
     try {
-      emailjs.init(publicKey);
-      await emailjs.send(serviceId, templateId, {
-        from_name: formData.name,
-        from_email: formData.email,
-        reply_to: formData.email,
-        phone: formData.phone,
-        subject: `Application — ${role.title} — ${formData.name} (${formData.experience})`,
-        position: role.title,
-        job_location: role.location,
-        experience: formData.experience,
-        current_company: formData.currentCompany,
-        current_location: formData.currentLocation,
-        pune_availability: formData.puneAvailability,
-        notice_period: formData.noticePeriod,
-        current_ctc: formData.currentCtc,
-        expected_ctc: formData.expectedCtc,
-        skills: formData.skills.join(', '),
-        resume_link: formData.resumeLink,
-        linkedin: formData.linkedin,
-        message: summary,
-        to_name: 'SwiftScale Hiring Team'
+      emailjs.init(EMAILJS_CONFIG.publicKey);
+      await emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.careersTemplateId, {
+        from_name: form.name,
+        from_email: form.email,
+        reply_to: form.email,
+        phone: form.phone,
+        subject: `Application — ${form.role} — ${form.name}`,
+        position: form.role,
+        linkedin: form.portfolio,
+        message: messageSummary,
+        to_name: 'SwiftScale Hiring Team',
       });
-
-      setSubmitStatus('success');
-      setFormData(initialForm);
-    } catch (error) {
-      setSubmitStatus('error');
-      setErrorDetail(error?.text || error?.message || '');
-    } finally {
-      setIsSubmitting(false);
+      setStatus('sent');
+      setForm({ name: '', email: '', phone: '', role: OPEN_ROLES[0].title, portfolio: '', hardestProblem: '' });
+      setFileName('');
+    } catch (err) {
+      setStatus('error');
+      setErrDetail(err?.text || err?.message || '');
     }
   };
 
-  // Google for Jobs structured data
-  const jobPostingSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'JobPosting',
-    title: role.title,
-    description: `${role.summary} Responsibilities: ${role.responsibilities.join('; ')}. Requirements: ${role.mustHave.join('; ')}.`,
-    datePosted: role.postedOn,
-    employmentType: 'FULL_TIME',
-    hiringOrganization: {
-      '@type': 'Organization',
-      name: 'SwiftScale Software',
-      sameAs: 'https://www.swiftscalesoftware.com'
-    },
-    jobLocation: {
-      '@type': 'Place',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Pune',
-        addressRegion: 'Maharashtra',
-        addressCountry: 'IN'
-      }
-    },
-    experienceRequirements: {
-      '@type': 'OccupationalExperienceRequirements',
-      monthsOfExperience: 60
-    },
-    skills: 'Selenium, Java, Playwright, TestNG, REST Assured, CI/CD'
-  };
-
   return (
-    <div className="App">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingSchema) }}
-      />
+    <div className="min-h-screen bg-[#121316] text-[#e3e2e6]">
+      <TopBar theme="dark" />
+      <Navbar theme="dark" />
 
-      <div className="relative bg-navy">
-        <Navbar />
-      </div>
-
-      {/* ── Hero ──────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-navy via-slate-900 to-navy">
-        <div className="absolute -top-40 -right-40 w-[28rem] h-[28rem] bg-teal/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-40 -left-40 w-[28rem] h-[28rem] bg-purple/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="container-max py-24 sm:py-32 relative">
+      <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-12">
+        {/* HERO */}
+        <section className="rounded-3xl bg-[#1b1b1f] p-6 sm:p-9 border border-white/5 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-3xl"
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-7 space-y-4"
           >
-            <Eyebrow>Careers</Eyebrow>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-poppins mb-6 leading-[1.05] tracking-tight">
-              Build the testing layer{' '}
-              <span className="bg-gradient-to-r from-teal to-purple bg-clip-text text-transparent">
-                everyone relies on.
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[#292a2d] text-brand-primary font-mono text-[11px] uppercase">
+              Pune HQ · Hybrid Engineering Roles
+            </span>
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+              Build AI Products &amp;{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffb693] to-[#b6c4ff]">
+                Real Software With Us.
               </span>
             </h1>
-            <p className="text-lg sm:text-xl text-white/80 leading-relaxed mb-8">
-              We are a small engineering team in Pune building QraftAI — an AI agent that writes and runs
-              tests for real products. We hire engineers who care why a test failed, not just that it did.
+            <p className="text-sm sm:text-base text-[#e2bfb0] leading-relaxed max-w-2xl">
+              Join our Pune engineering team working on QraftAI, algorithmic systems, and software for US &amp; UK clients. Direct collaboration with Soubhik and Omkar from day one.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <button onClick={scrollToForm} className="btn-primary">
-                Apply Now
-              </button>
-              <a href={`#${role.id}`} className="btn-secondary inline-block text-center">
-                View the Role
+            <div className="flex flex-wrap gap-3 pt-1">
+              <a
+                href="#open-roles"
+                className="px-6 py-3 rounded-full bg-[#ff6b00] hover:bg-[#e05b00] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2"
+              >
+                <span>See {OPEN_ROLES.length} Open Roles</span>
+                <span className="material-symbols-outlined text-[16px]">arrow_downward</span>
+              </a>
+              <a
+                href="#hiring-process"
+                className="px-5 py-3 rounded-full bg-[#292a2d] hover:bg-[#343538] text-white text-xs sm:text-sm font-bold"
+              >
+                Hiring Process
               </a>
             </div>
           </motion.div>
-        </div>
-      </section>
 
-      {/* ── Open role ─────────────────────────────── */}
-      <section id={role.id} className="section-padding bg-navy">
-        <div className="container-max">
-          <div className="mb-10 max-w-3xl">
-            <Eyebrow>Open position</Eyebrow>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-poppins leading-tight">
-              One opening. We hire carefully.
-            </h2>
+          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {PERKS.map((perk) => (
+              <div key={perk.title} className="p-4 rounded-2xl bg-[#1f1f23] border border-white/5 space-y-1.5">
+                <span className="material-symbols-outlined text-brand-primary text-[20px]">{perk.icon}</span>
+                <h3 className="text-sm font-bold text-white">{perk.title}</h3>
+                <p className="text-xs text-[#e2bfb0] leading-relaxed">{perk.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* OPEN POSITIONS */}
+        <section id="open-roles" className="space-y-5 scroll-mt-24">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+            <div>
+              <span className="font-mono text-xs text-brand-primary uppercase">Open Positions</span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">Roles at SwiftScale</h2>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {[
+                ['all', `All (${OPEN_ROLES.length})`],
+                ['ai', 'AI / LLMs'],
+                ['backend', 'SDET & Backend'],
+                ['frontend', 'Frontend & Mobile'],
+              ].map(([k, label]) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => setRoleFilter(k)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold ${
+                    roleFilter === k ? 'bg-[#0057fb] text-white' : 'bg-[#1f1f23] text-[#e2bfb0] hover:bg-[#292a2d]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-7 sm:p-10"
-          >
-            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 mb-8">
-              <div>
-                <div className="inline-flex items-center gap-2 bg-teal/15 border border-teal/30 rounded-full px-3 py-1 mb-4">
-                  <span className="w-2 h-2 bg-teal rounded-full animate-pulse" />
-                  <span className="text-teal text-xs font-semibold uppercase tracking-wider">
-                    Actively hiring
-                  </span>
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-bold font-poppins text-white mb-3">
-                  {role.title}
-                </h3>
-                <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/70">
-                  <span>📍 {role.workplace}</span>
-                  <span>💼 {role.experience}</span>
-                  <span>🕒 {role.type}</span>
-                  <span>🎯 {role.level}</span>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-4 shrink-0">
-                {role.stack.map((t) => (
-                  <div key={t.name} className="flex items-center gap-2">
-                    <img src={logo(t.slug)} alt="" aria-hidden="true" className="w-5 h-5" />
-                    <span className="text-white/80 text-sm font-medium">{t.name}</span>
+          <div className="space-y-3.5">
+            {filteredRoles.map((role) => (
+              <div key={role.id} className="rounded-2xl bg-[#1f1f23] p-5 sm:p-6 border border-white/5 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                <div className="space-y-2 max-w-3xl">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className={`px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold ${role.badgeStyle}`}>
+                      {role.badge}
+                    </span>
+                    {role.meta.map((m) => (
+                      <span key={m} className="px-2.5 py-0.5 rounded-full bg-[#343538] text-[#e2bfb0] font-mono text-[10px]">
+                        {m}
+                      </span>
+                    ))}
                   </div>
-                ))}
+                  <h3 className="text-lg sm:text-xl font-bold text-white">{role.title}</h3>
+                  <p className="text-xs sm:text-sm text-[#e2bfb0] leading-relaxed">{role.description}</p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {role.stack.map((tech) => (
+                      <span key={tech} className="px-2.5 py-0.5 rounded bg-[#0d0e11] font-mono text-[11px] text-brand-periwinkle">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex-shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => prefillAndScroll(role.title)}
+                    className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold transition-all ${role.btnStyle}`}
+                  >
+                    <span>Apply Now</span>
+                    <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+                  </button>
+                </div>
               </div>
-            </div>
-
-            <p className="text-white/80 leading-relaxed mb-10 max-w-3xl">{role.summary}</p>
-
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              <div>
-                <h4 className="text-teal font-semibold mb-4 text-sm uppercase tracking-wider">
-                  What you'll do
-                </h4>
-                <ul className="space-y-2.5">
-                  {role.responsibilities.map((item) => (
-                    <li key={item} className="flex gap-2.5 text-white/75 text-sm leading-relaxed">
-                      <span className="text-teal mt-0.5 shrink-0">▸</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div>
-                <h4 className="text-teal font-semibold mb-4 text-sm uppercase tracking-wider">
-                  What we need
-                </h4>
-                <ul className="space-y-2.5">
-                  {role.mustHave.map((item) => (
-                    <li key={item} className="flex gap-2.5 text-white/75 text-sm leading-relaxed">
-                      <span className="text-teal mt-0.5 shrink-0">✓</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div>
-                <h4 className="text-purple font-semibold mb-4 text-sm uppercase tracking-wider">
-                  Bonus points
-                </h4>
-                <ul className="space-y-2.5">
-                  {role.bonus.map((item) => (
-                    <li key={item} className="flex gap-2.5 text-white/60 text-sm leading-relaxed">
-                      <span className="text-purple mt-0.5 shrink-0">+</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className="mt-10 pt-8 border-t border-white/10">
-              <button onClick={scrollToForm} className="btn-primary">
-                Apply for this Role
-              </button>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── What we offer ─────────────────────────── */}
-      <section className="section-padding bg-gradient-to-br from-navy to-slate-900">
-        <div className="container-max">
-          <div className="mb-14 max-w-3xl">
-            <Eyebrow>Why us</Eyebrow>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-poppins leading-tight">
-              What you get in return.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {offers.map((item, i) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.07 }}
-                className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/[0.07] transition-colors duration-300"
-              >
-                <div className="text-3xl mb-4">{item.icon}</div>
-                <h3 className="text-lg font-bold font-poppins text-white mb-2">{item.title}</h3>
-                <p className="text-white/70 text-sm leading-relaxed">{item.description}</p>
-              </motion.div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── Hiring process ────────────────────────── */}
-      <section className="section-padding bg-navy">
-        <div className="container-max">
-          <div className="mb-14 max-w-3xl">
-            <Eyebrow>Process</Eyebrow>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-poppins leading-tight">
-              Three rounds. About a week.
-            </h2>
-            <p className="text-white/70 mt-4">
-              We respect your time — you will hear back after every round, including a no.
-            </p>
+        {/* HIRING PROCESS */}
+        <section id="hiring-process" className="rounded-3xl bg-[#1b1b1f] p-6 sm:p-8 border border-white/5 space-y-5 scroll-mt-24">
+          <div>
+            <span className="font-mono text-xs text-brand-primary uppercase">3-Step Process</span>
+            <h2 className="text-2xl font-extrabold text-white mt-1">How We Hire</h2>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {hiringSteps.map((s, i) => (
-              <motion.div
-                key={s.step}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="bg-white/5 border border-white/10 rounded-2xl p-7"
-              >
-                <div className="w-11 h-11 rounded-full bg-gradient-to-r from-teal to-purple flex items-center justify-center text-white font-bold mb-5">
-                  {s.step}
-                </div>
-                <h3 className="text-lg font-bold font-poppins text-white mb-2">{s.title}</h3>
-                <p className="text-white/70 text-sm leading-relaxed">{s.detail}</p>
-              </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {[
+              ['01', '20-Min Intro Call', 'Quick chat about your background, frameworks built, and what you want to work on next.'],
+              ['02', 'Technical Discussion', 'Live conversation on core engineering design decisions and debugging real code—no trick riddles.'],
+              ['03', 'Practical Pairing + Offer', 'Short practical session on a realistic automation or system task, followed by fast decision & offer.'],
+            ].map(([num, title, desc]) => (
+              <div key={num} className="p-5 rounded-2xl bg-[#1f1f23] border border-white/5 space-y-1.5">
+                <span className="font-mono text-xl font-black text-brand-primary">{num}</span>
+                <h3 className="text-base font-bold text-white">{title}</h3>
+                <p className="text-xs text-[#e2bfb0] leading-relaxed">{desc}</p>
+              </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── Application form ──────────────────────── */}
-      <section id="apply" className="section-padding bg-gradient-to-br from-slate-900 to-navy">
-        <div className="container-max">
-          <div className="max-w-2xl mx-auto">
-            <div className="text-center mb-10">
-              <Eyebrow>Apply</Eyebrow>
-              <h2 className="text-3xl sm:text-4xl font-bold font-poppins mb-4">
-                Apply for{' '}
-                <span className="bg-gradient-to-r from-teal to-purple bg-clip-text text-transparent">
-                  {role.title}
-                </span>
-              </h2>
-              <p className="text-white/70">
-                {role.experience} · {role.workplace}. Fill this in once — it goes straight to our hiring
-                inbox and we reply within three working days.
-              </p>
+        {/* APPLICATION FORM */}
+        <section id="apply-fast-track" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start scroll-mt-24">
+          <div className="lg:col-span-7 rounded-3xl bg-[#1f1f23] p-6 sm:p-8 border border-white/5 space-y-5">
+            <div>
+              <span className="font-mono text-xs text-brand-primary uppercase">Direct Application</span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">Apply Directly to the Founders</h2>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <Field label="Full name" required>
-                  <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className={inputClass}
-                    placeholder="Your name"
-                  />
-                </Field>
-
-                <Field label="Email address" required>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className={inputClass}
-                    placeholder="you@example.com"
-                  />
-                </Field>
+            {status === 'sent' ? (
+              <div className="p-6 rounded-2xl bg-[#0d0e11] text-center space-y-3 border border-emerald-500/30">
+                <span className="material-symbols-outlined text-emerald-400 text-4xl">check_circle</span>
+                <h3 className="text-lg font-bold text-white">Application Received!</h3>
+                <p className="text-xs text-[#e2bfb0]">Sent directly to {COMPANY.email}. We will review and reach out shortly.</p>
+                <button type="button" onClick={() => setStatus('idle')} className="px-5 py-2 rounded-full bg-[#ff6b00] text-white text-xs font-bold">
+                  Apply for Another Role
+                </button>
               </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <Field label="Phone number" required>
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    required
-                    className={inputClass}
-                    placeholder="+91 98765 43210"
-                  />
-                </Field>
-
-                <Field label="Total experience" required hint="This role is scoped for 5–9 years.">
-                  <select
-                    name="experience"
-                    value={formData.experience}
-                    onChange={handleChange}
-                    required
-                    className={`${inputClass} appearance-none`}
-                  >
-                    <option value="">Select experience</option>
-                    <option value="5–6 years">5–6 years</option>
-                    <option value="6–7 years">6–7 years</option>
-                    <option value="7–8 years">7–8 years</option>
-                    <option value="8–9 years">8–9 years</option>
-                  </select>
-                </Field>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <Field label="Current company">
-                  <input
-                    type="text"
-                    name="currentCompany"
-                    value={formData.currentCompany}
-                    onChange={handleChange}
-                    className={inputClass}
-                    placeholder="Where you work now"
-                  />
-                </Field>
-
-                <Field label="Current location">
-                  <input
-                    type="text"
-                    name="currentLocation"
-                    value={formData.currentLocation}
-                    onChange={handleChange}
-                    className={inputClass}
-                    placeholder="City"
-                  />
-                </Field>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <Field label="Can you work from Pune?" required>
-                  <select
-                    name="puneAvailability"
-                    value={formData.puneAvailability}
-                    onChange={handleChange}
-                    required
-                    className={`${inputClass} appearance-none`}
-                  >
-                    <option value="">Select one</option>
-                    <option value="Already in Pune">Already in Pune</option>
-                    <option value="Willing to relocate">Willing to relocate</option>
-                    <option value="Need relocation support">Need relocation support</option>
-                    <option value="Remote only">Remote only</option>
-                  </select>
-                </Field>
-
-                <Field label="Notice period">
-                  <select
-                    name="noticePeriod"
-                    value={formData.noticePeriod}
-                    onChange={handleChange}
-                    className={`${inputClass} appearance-none`}
-                  >
-                    <option value="">Select one</option>
-                    <option value="Immediate">Immediate</option>
-                    <option value="15 days">15 days</option>
-                    <option value="30 days">30 days</option>
-                    <option value="60 days">60 days</option>
-                    <option value="90 days">90 days</option>
-                  </select>
-                </Field>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <Field label="Current CTC" hint="Optional — in LPA.">
-                  <input
-                    type="text"
-                    name="currentCtc"
-                    value={formData.currentCtc}
-                    onChange={handleChange}
-                    className={inputClass}
-                    placeholder="e.g. 18 LPA"
-                  />
-                </Field>
-
-                <Field label="Expected CTC" hint="Optional — in LPA.">
-                  <input
-                    type="text"
-                    name="expectedCtc"
-                    value={formData.expectedCtc}
-                    onChange={handleChange}
-                    className={inputClass}
-                    placeholder="e.g. 24 LPA"
-                  />
-                </Field>
-              </div>
-
-              <Field label="Which of these have you worked with?">
-                <div className="flex flex-wrap gap-2">
-                  {skillOptions.map((skill) => {
-                    const active = formData.skills.includes(skill);
-                    return (
-                      <button
-                        type="button"
-                        key={skill}
-                        onClick={() => toggleSkill(skill)}
-                        aria-pressed={active}
-                        className={`px-3.5 py-2 rounded-full text-sm border transition-all duration-200 ${
-                          active
-                            ? 'bg-teal/20 border-teal text-teal font-medium'
-                            : 'bg-white/5 border-white/15 text-white/70 hover:border-white/30'
-                        }`}
-                      >
-                        {active && <span className="mr-1.5">✓</span>}
-                        {skill}
-                      </button>
-                    );
-                  })}
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label className="font-mono text-[11px] text-white block mb-1">Full Name *</label>
+                    <input
+                      type="text"
+                      required
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      placeholder="Your name"
+                      className="w-full px-4 py-2.5 rounded-full bg-[#292a2d] text-white placeholder:text-white/35 text-sm focus:outline-none focus:ring-2 focus:ring-[#ff6b00]"
+                    />
+                  </div>
+                  <div>
+                    <label className="font-mono text-[11px] text-white block mb-1">Email *</label>
+                    <input
+                      type="email"
+                      required
+                      value={form.email}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      placeholder="you@domain.com"
+                      className="w-full px-4 py-2.5 rounded-full bg-[#292a2d] text-white placeholder:text-white/35 text-sm focus:outline-none focus:ring-2 focus:ring-[#ff6b00]"
+                    />
+                  </div>
                 </div>
-              </Field>
 
-              <Field
-                label="Resume link"
-                required
-                hint="Paste a Google Drive, Dropbox or OneDrive link set to anyone-with-the-link. We cannot accept file uploads through this form."
-              >
-                <input
-                  type="url"
-                  name="resumeLink"
-                  value={formData.resumeLink}
-                  onChange={handleChange}
-                  required
-                  className={inputClass}
-                  placeholder="https://drive.google.com/..."
-                />
-              </Field>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label className="font-mono text-[11px] text-white block mb-1">Phone / WhatsApp *</label>
+                    <input
+                      type="tel"
+                      required
+                      value={form.phone}
+                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                      placeholder="+91 98765 43210"
+                      className="w-full px-4 py-2.5 rounded-full bg-[#292a2d] text-white placeholder:text-white/35 text-sm focus:outline-none focus:ring-2 focus:ring-[#ff6b00]"
+                    />
+                  </div>
+                  <div>
+                    <label className="font-mono text-[11px] text-white block mb-1">Target Role *</label>
+                    <select
+                      value={form.role}
+                      onChange={(e) => setForm({ ...form, role: e.target.value })}
+                      className="w-full px-4 py-2.5 rounded-full bg-[#292a2d] text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#ff6b00]"
+                    >
+                      {OPEN_ROLES.map((r) => (
+                        <option key={r.id} value={r.title}>{r.title}</option>
+                      ))}
+                      <option value="Open Application">Open Application</option>
+                    </select>
+                  </div>
+                </div>
 
-              <Field label="LinkedIn or GitHub">
-                <input
-                  type="url"
-                  name="linkedin"
-                  value={formData.linkedin}
-                  onChange={handleChange}
-                  className={inputClass}
-                  placeholder="https://linkedin.com/in/..."
-                />
-              </Field>
+                <div>
+                  <label className="font-mono text-[11px] text-white block mb-1">GitHub / LinkedIn / Resume Link *</label>
+                  <input
+                    type="url"
+                    required
+                    value={form.portfolio}
+                    onChange={(e) => setForm({ ...form, portfolio: e.target.value })}
+                    placeholder="https://github.com/..."
+                    className="w-full px-4 py-2.5 rounded-full bg-[#292a2d] text-white placeholder:text-white/35 text-sm focus:outline-none focus:ring-2 focus:ring-[#ff6b00]"
+                  />
+                </div>
 
-              <Field label="Anything you want us to know?">
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  rows={4}
-                  className={inputClass}
-                  placeholder="Tell us about a framework you built, a flaky suite you fixed, or why this role interests you."
-                />
-              </Field>
+                <div>
+                  <label className="font-mono text-[11px] text-white block mb-1">Brief Note / Key System Built *</label>
+                  <textarea
+                    required
+                    rows={3}
+                    value={form.hardestProblem}
+                    onChange={(e) => setForm({ ...form, hardestProblem: e.target.value })}
+                    placeholder="Share frameworks you've designed or systems you've shipped..."
+                    className="w-full px-4 py-2.5 rounded-2xl bg-[#292a2d] text-white placeholder:text-white/35 text-sm focus:outline-none focus:ring-2 focus:ring-[#ff6b00] resize-none"
+                  />
+                </div>
 
-              <motion.button
-                type="submit"
-                disabled={isSubmitting}
-                whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
-                whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
-                className="w-full py-4 rounded-xl font-semibold text-lg transition-all duration-300 bg-gradient-to-r from-teal to-purple text-white hover:shadow-lg hover:shadow-teal/25 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isSubmitting ? (
-                  <span className="flex items-center justify-center gap-2">
-                    <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    Sending application…
+                <div className="p-3 rounded-2xl bg-[#292a2d]/60 flex items-center justify-between gap-3">
+                  <span className="text-xs text-[#e2bfb0] truncate">
+                    {fileName ? `Selected: ${fileName}` : 'Attach Resume Reference (Optional)'}
                   </span>
-                ) : (
-                  'Submit Application'
+                  <label className="px-3.5 py-1.5 rounded-full bg-[#1f1f23] hover:bg-[#38393c] text-white text-xs font-bold cursor-pointer flex-shrink-0">
+                    Browse
+                    <input type="file" className="hidden" onChange={(e) => setFileName(e.target.files?.[0]?.name || '')} />
+                  </label>
+                </div>
+
+                {status === 'error' && (
+                  <div className="p-3 rounded-xl bg-red-500/15 text-xs text-red-200">
+                    Failed to submit automatically {errDetail ? `(${errDetail})` : ''}. Email{' '}
+                    <a href={`mailto:${COMPANY.email}`} className="underline font-bold">{COMPANY.email}</a> directly.
+                  </div>
                 )}
-              </motion.button>
 
-              {submitStatus === 'success' && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="p-4 bg-green-500/15 border border-green-500/30 rounded-xl text-green-300 text-center text-sm"
+                <button
+                  type="submit"
+                  disabled={status === 'sending'}
+                  className="w-full py-3.5 rounded-full bg-[#ff6b00] hover:bg-[#e05b00] text-white text-sm font-bold flex items-center justify-center gap-2 disabled:opacity-60"
                 >
-                  ✅ Application received — thanks for applying. We review every application and will reply
-                  within three working days.
-                </motion.div>
-              )}
-
-              {submitStatus === 'error' && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="p-4 bg-red-500/15 border border-red-500/30 rounded-xl text-red-300 text-center text-sm"
-                >
-                  ❌ We could not send your application.{' '}
-                  <a href={`mailto:${CAREERS_EMAIL}`} className="underline font-medium">
-                    Email us at {CAREERS_EMAIL}
-                  </a>{' '}
-                  instead and we will pick it up from there.
-                  {errorDetail && <div className="text-red-400/70 text-xs mt-2">({errorDetail})</div>}
-                </motion.div>
-              )}
-            </form>
+                  <span>{status === 'sending' ? 'Sending...' : 'Send Application'}</span>
+                  <span className="material-symbols-outlined text-[16px]">send</span>
+                </button>
+              </form>
+            )}
           </div>
-        </div>
-      </section>
+
+          <div className="lg:col-span-5 rounded-3xl bg-[#1f1f23] p-6 space-y-4 border border-white/5">
+            <h3 className="text-lg font-bold text-white">Direct Contact</h3>
+            <div className="p-4 rounded-2xl bg-[#0d0e11] space-y-2.5 font-mono text-xs">
+              <div className="flex justify-between gap-2">
+                <span className="text-[#e2bfb0]">Email:</span>
+                <a href={`mailto:${COMPANY.email}`} className="text-brand-primary font-bold truncate">{COMPANY.email}</a>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-[#e2bfb0]">WhatsApp:</span>
+                <a href={COMPANY.whatsappHref} target="_blank" rel="noreferrer" className="text-brand-periwinkle font-bold">{COMPANY.phone}</a>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-[#e2bfb0]">Office:</span>
+                <span className="text-white">Pune, Maharashtra</span>
+              </div>
+            </div>
+            <a
+              href={COMPANY.calendly}
+              target="_blank"
+              rel="noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-[#0057fb] hover:bg-blue-600 text-white text-xs font-bold"
+            >
+              <span className="material-symbols-outlined text-[16px]">calendar_month</span>
+              <span>Schedule Intro on Calendly</span>
+            </a>
+          </div>
+        </section>
+      </main>
 
       <Footer />
       <WhatsAppWidget />
     </div>
   );
-};
-
-export default Careers;
+}

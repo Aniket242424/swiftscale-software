@@ -1,161 +1,151 @@
-# SwiftScale Software Website
+# QraftAI — Autonomous AI Agent for Software Testing
 
-A modern, production-ready company website built with React, Tailwind CSS, and Framer Motion. Features a rich, mobile-first UI with smooth animations and glassmorphic design elements.
-
-## 🚀 Features
-
-- **Modern Design**: Clean, professional design with glassmorphic cards and gradient backgrounds
-- **Responsive**: Mobile-first design that works perfectly on all devices
-- **Animations**: Smooth Framer Motion animations for scroll and hover effects
-- **Performance**: Optimized for fast loading and smooth interactions
-- **SEO Ready**: Complete meta tags and Open Graph integration
-- **Accessibility**: Semantic HTML and proper contrast ratios
-
-## 🛠️ Tech Stack
-
-- **React 18** - Modern React with hooks
-- **Tailwind CSS** - Utility-first CSS framework
-- **Framer Motion** - Production-ready motion library
-- **Google Fonts** - Poppins (headings) and Inter (body)
-
-## 📦 Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd swiftscale-website
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server**
-   ```bash
-   npm start
-   ```
-
-4. **Open your browser**
-   Navigate to `http://localhost:3000`
-
-## 🏗️ Build for Production
-
-```bash
-npm run build
-```
-
-This creates an optimized production build in the `build` folder.
-
-## 🚀 Deployment
-
-### Vercel (Recommended)
-1. Install Vercel CLI: `npm i -g vercel`
-2. Run: `vercel`
-3. Follow the prompts
-
-### Netlify
-1. Build the project: `npm run build`
-2. Drag and drop the `build` folder to Netlify
-3. Or connect your GitHub repository for automatic deployments
-
-## 📱 Sections
-
-- **Hero**: Animated gradient background with floating particles and CTAs
-- **Services**: 3 glassmorphic cards showcasing main services
-- **Features**: 4 key features with scroll animations
-- **Portfolio**: Project showcase with hover effects
-- **Pricing**: 3 pricing tiers with gradient cards
-- **About**: Company story and founder profile
-- **Contact**: Contact form with animated background
-- **Footer**: Links, contact info, and social media
-
-## 🎨 Design System
-
-### Colors
-- **Navy**: #0F172A (Primary background)
-- **Teal**: #0EA5A4 (Accent color)
-- **Purple**: #7C3AED (Secondary accent)
-- **White**: #FFFFFF (Text and highlights)
-
-### Typography
-- **Headings**: Poppins (400, 500, 600, 700, 800)
-- **Body**: Inter (300, 400, 500, 600, 700)
-
-### Components
-- **Buttons**: Gradient teal→purple with hover scale
-- **Cards**: Glassmorphic with backdrop blur
-- **Animations**: Smooth transitions and scroll-triggered effects
-
-## 🔧 Customization
-
-### Colors
-Edit `tailwind.config.js` to modify the color palette:
-
-```javascript
-colors: {
-  navy: '#0F172A',
-  teal: '#0EA5A4',
-  purple: '#7C3AED',
-}
-```
-
-### Content
-Update the content in each component file:
-- `src/components/Hero.js` - Hero section content
-- `src/components/Services.js` - Services and descriptions
-- `src/components/Portfolio.js` - Project showcase
-- `src/components/Pricing.js` - Pricing plans
-- `src/components/About.js` - Company information
-- `src/components/Contact.js` - Contact details
-
-### Images
-Replace placeholder images in:
-- `src/components/Portfolio.js` - Project screenshots
-- `src/components/About.js` - Founder photo
-- `public/` - Favicon and social media images
-
-## 📊 Performance
-
-- **Lighthouse Score**: 95+ across all metrics
-- **Core Web Vitals**: Optimized for excellent user experience
-- **Bundle Size**: Minimized with code splitting
-- **Images**: Optimized and lazy-loaded
-
-## 🔍 SEO Features
-
-- Complete meta tags for all pages
-- Open Graph tags for social sharing
-- Structured data markup
-- Semantic HTML structure
-- Optimized images with alt tags
-
-## 📱 Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-- Mobile browsers (iOS Safari, Chrome Mobile)
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature-name`
-3. Commit changes: `git commit -m 'Add feature'`
-4. Push to branch: `git push origin feature-name`
-5. Submit a pull request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 📞 Support
-
-For support or questions, please contact:
-- Email: hello@swiftscale.software
-- Phone: +1 (555) 123-4567
+> **"Stop Writing Tests. Hire an AI Agent. Ship 10x Faster."**  
+> An in-house flagship product by **SwiftScale Software** ([qa.swiftscalesoftware.com](https://qa.swiftscalesoftware.com/))
 
 ---
 
-Built with ❤️ by SwiftScale Software
+## 📌 Executive Summary
+
+**QraftAI** is not just another test recording extension or script generator — it is a **dedicated, autonomous AI Agent assigned directly to your software product**. 
+
+Like hiring an elite SDET (Software Development Engineer in Test) who never sleeps, never takes leave, and needs zero onboarding time, QraftAI continuously discovers your application flows, generates high-confidence test suites, runs them live across real browsers and mobile devices, and integrates natively into your CI/CD pipelines.
+
+---
+
+## 💡 The Core Problem: Why Modern QA is Broken
+
+Traditional software quality assurance is plagued by three major bottlenecks:
+
+1. **Slow & Expensive Scripting**: Writing automated tests in Cypress, Playwright, Selenium, or Appium takes days or weeks for every new sprint feature.
+2. **The "Flaky Test" Nightmare**: Even minor UI updates (class changes, DOM refactors, layout shifts) break traditional selector-based tests, wasting hours of engineering time debugging test scripts instead of application code.
+3. **Manual QA Friction**: Teams without dedicated test engineers rely on manual regression checklists before release, creating painful deployment delays and allowing critical edge-case bugs to slip into production.
+
+**QraftAI solves this permanently** by replacing brittle manual scripts with an intelligent, self-healing agent that understands intent, semantics, and visual layout.
+
+---
+
+## ⚙️ How QraftAI Works (6-Step Workflow)
+
+```
+┌─────────────────┐       ┌──────────────────────┐       ┌───────────────────────┐
+│ 01. Hire Agent  │  ──►  │ 02. App Discovery    │  ──►  │ 03. Tool Integration  │
+│ Assign to app   │       │ Deep semantic crawl  │       │ Jira, GitHub, GitLab  │
+└─────────────────┘       └──────────────────────┘       └───────────────────────┘
+         │
+         ▼
+┌─────────────────┐       ┌──────────────────────┐       ┌───────────────────────┐
+│ 06. Self-Heal   │  ◄──  │ 05. Live Execution   │  ◄──  │ 04. Test Generation   │
+│ 24/7 Intel & CI │       │ Real Web & Mobile    │       │ Happy paths & edge    │
+└─────────────────┘       └──────────────────────┘       └───────────────────────┘
+```
+
+### 1. Hire Your Agent
+Sign up and get a dedicated AI agent configured exclusively for your application. No complex local environment setup, Selenium drivers, or grid infrastructure required.
+
+### 2. Autonomous App Discovery & Learning
+Your agent traverses your web or mobile app end-to-end. It learns:
+- Authentication flows and role-based permissions
+- Navigation hierarchies and critical business funnels (e.g., checkout, signup, dashboard)
+- API triggers and state changes
+- Expected edge cases and validation rules
+*Onboarding is complete in hours, not weeks.*
+
+### 3. Connects to Your Existing Toolchain
+Seamlessly integrates with:
+- **Jira / Linear / ClickUp**: Automatically reads user stories, acceptance criteria, and bug tickets to generate required test coverage.
+- **GitHub / GitLab / Bitbucket**: Triggers test runs on every Pull Request (PR) and blocks breaking merges.
+- **Slack / Teams**: Delivers instant pass/fail summaries with video recordings and root-cause logs.
+
+### 4. Writes Comprehensive Test Cases
+For every release or ticket, the agent automatically formulates test cases covering:
+- Primary happy paths
+- Boundary value analysis & negative test cases
+- Cross-browser regressions
+- Complex multi-step user scenarios
+
+### 5. Live Cross-Platform Execution
+Tests are executed on real cloud instances:
+- **Web**: Chromium, Chrome, Firefox, Safari (WebKit), and Microsoft Edge.
+- **Mobile**: Real iOS and Android device farms — executing taps, swipes, scrolls, and device validations without writing a single line of Appium code.
+
+### 6. Root-Cause Analysis & Compounding Intelligence
+When an execution fails:
+- QraftAI performs an instant diagnostic: Is this a genuine product regression, or an intended UI change?
+- It generates actionable bug reports complete with DOM snapshots, console logs, network payloads, and step-by-step video replays.
+- If the UI legitimately evolved, the agent self-heals the test definition without human intervention.
+
+---
+
+## 🌟 Key Capabilities & Features
+
+| Capability | What It Does | Why It Matters |
+| :--- | :--- | :--- |
+| **🤖 Dedicated AI Agent** | Assigned 1:1 to your product, continuously learning business logic. | Retains domain context as your codebase scales. |
+| **📱 Mobile App Testing** | Zero-code automation on real Android & iOS devices. | No complex Appium/XCUITest setups or device lab costs. |
+| **🌐 Cross-Browser Grid** | Validates on Chrome, Firefox, Safari, Edge simultaneously. | Eliminates browser-specific customer drop-offs. |
+| **📋 Jira Ticket Ingestion** | Reads tickets directly to generate matching test suites. | No manual copy-pasting or translation from specs. |
+| **⚡ Zero-Code Experience** | Natural language, visual models, and semantic reasoning. | Product managers & founders can test as easily as SDETs. |
+| **🧠 Multi-LLM Engine** | Powered by Claude 3.5, GPT-4o, and Gemini models. | Deep reasoning for complex workflows & edge cases. |
+| **🛡️ Enterprise Security** | SOC2-ready cloud, TLS encryption, at-rest ciphering. | Safe for confidential IP and customer data. |
+
+---
+
+## 🏆 Advantages: QraftAI vs. Traditional QA
+
+| Feature / Metric | Manual QA Team | Cypress / Playwright / Selenium | QraftAI Autonomous Agent |
+| :--- | :--- | :--- | :--- |
+| **Setup Time** | Weeks (hiring & onboarding) | Days to weeks (framework setup) | **Hours (instant discovery)** |
+| **Scripting Effort** | None (manual execution) | High (hundreds of lines of code) | **Zero (autonomous AI generation)** |
+| **Maintenance Burden**| High human fatigue | Severe (flaky selectors break tests) | **Autonomous self-healing** |
+| **Execution Speed** | Hours to days per cycle | Minutes to hours | **Instant on every PR** |
+| **Availability** | Business hours only | Requires CI pipeline maintenance | **24/7/365 continuous** |
+| **Mobile Testing** | Manual device testing | Extremely complex Appium code | **Native out-of-the-box** |
+| **Cost** | $60k - $120k/yr per QA engineer | High dev maintenance hours | **Starting at $49/month** |
+
+---
+
+## 💰 Pricing & Plans
+
+| Plan | Price | Monthly Steps | Ideal For | Highlights |
+| :--- | :--- | :--- | :--- | :--- |
+| **Starter** | **$49** / mo | 200 steps | Solo developers & MVPs | Core QA pipeline, AI test generation, email support |
+| **Growth** | **$149** / mo | 700 steps | Growing teams shipping weekly | CI/CD integrations, team dashboard, analytics |
+| **Pro** | **$399** / mo | 2,000 steps | High-velocity SaaS teams | Choice of LLM (Claude/GPT), custom integrations, CSM *(Most Popular)* |
+| **Enterprise** | **Custom** | 5,000+ steps | High-scale orgs & compliance | All LLMs, on-prem option, 24/7 phone support, SLAs |
+
+👉 Access the platform live at: [qa.swiftscalesoftware.com](https://qa.swiftscalesoftware.com/)
+
+---
+
+## 🏢 About SwiftScale Software
+
+**SwiftScale Software** is an engineering and AI product company based in Pune, India. 
+- **Leadership**: Founded by an enterprise SDET with 8+ years of tier-1 software automation experience alongside product strategists and cloud engineers.
+- **Mission**: Making high-velocity, autonomous quality engineering accessible to every startup and tech enterprise globally.
+- **Website**: [swiftscalesoftware.com](https://www.swiftscalesoftware.com/)
+- **Contact & Demos**: [Book a Live Walkthrough](https://calendly.com/soubhik-das-swiftscalesoftware/qraftai-demo)
+
+---
+
+## 💻 Website Repository Quickstart
+
+This repository contains the official frontend for SwiftScale Software and QraftAI.
+
+### 1. Installation
+```powershell
+cd swiftscale-software
+npm install
+```
+
+### 2. Start Local Development Server
+```powershell
+npm start
+```
+Runs at `http://localhost:3000`.
+
+### 3. Production Build
+```powershell
+npm run build
+```
+Generates production-optimized static assets in the `build/` folder.

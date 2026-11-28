@@ -30,15 +30,15 @@ const WhatsAppWidget = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50">
       <AnimatePresence>
         {isExpanded && (
           <motion.div
             initial={{ opacity: 0, scale: 0.8, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 20 }}
-            transition={{ duration: 0.3 }}
-            className="mb-4 bg-white rounded-2xl shadow-2xl p-4 w-80 border border-gray-200"
+            transition={{ duration: 0.25 }}
+            className="mb-3 bg-white rounded-2xl shadow-2xl p-4 w-72 sm:w-80 border border-gray-200"
           >
             <div className="flex items-center space-x-3 mb-4">
               <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
@@ -90,10 +90,11 @@ const WhatsAppWidget = () => {
       </AnimatePresence>
 
       <motion.button
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
+        whileHover={{ scale: 1.08 }}
+        whileTap={{ scale: 0.92 }}
         onClick={() => setIsExpanded(!isExpanded)}
-        className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-colors duration-300 relative"
+        aria-label="WhatsApp Chat"
+        className="w-11 h-11 sm:w-12 sm:h-12 bg-green-500 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-colors duration-300 relative"
       >
         <AnimatePresence>
           {!isExpanded && (
@@ -101,9 +102,9 @@ const WhatsAppWidget = () => {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0 }}
-              className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center"
+              className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center shadow-sm"
             >
-              <span className="text-white text-xs font-bold">1</span>
+              <span className="text-white text-[10px] font-bold leading-none">1</span>
             </motion.div>
           )}
         </AnimatePresence>
@@ -115,7 +116,7 @@ const WhatsAppWidget = () => {
               initial={{ rotate: -90, opacity: 0 }}
               animate={{ rotate: 0, opacity: 1 }}
               exit={{ rotate: 90, opacity: 0 }}
-              className="w-8 h-8 text-white"
+              className="w-5 h-5 text-white"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -128,7 +129,7 @@ const WhatsAppWidget = () => {
               initial={{ rotate: 90, opacity: 0 }}
               animate={{ rotate: 0, opacity: 1 }}
               exit={{ rotate: -90, opacity: 0 }}
-              className="w-8 h-8 text-white"
+              className="w-5 h-5 sm:w-6 sm:h-6 text-white"
               fill="currentColor"
               viewBox="0 0 24 24"
             >

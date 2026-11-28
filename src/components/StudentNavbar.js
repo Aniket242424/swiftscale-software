@@ -28,15 +28,17 @@ const StudentNavbar = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between py-4">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2">
-            <div className="w-10 h-10 bg-gradient-to-br from-teal to-purple rounded-xl flex items-center justify-center">
-              <span className="text-white font-bold text-lg">SS</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-xl font-bold font-poppins bg-gradient-to-r from-white to-teal bg-clip-text text-transparent">
-                SwiftScale
+          <Link to="/" className="flex items-center space-x-2.5 group">
+            <img
+              src={process.env.PUBLIC_URL + '/swiftscale-mark-white.png'}
+              alt="SwiftScale Logo"
+              className="h-9 w-auto object-contain transition-transform group-hover:scale-105"
+            />
+            <div className="flex flex-col leading-none">
+              <span className="text-xl font-bold font-poppins text-white tracking-tight">
+                Swift<span className="text-[#FD6604]">Scale</span>
               </span>
-              <span className="text-sm text-white/70 font-medium -mt-1">
+              <span className="text-[10px] text-white/70 font-semibold tracking-wider uppercase mt-0.5">
                 Student Projects
               </span>
             </div>

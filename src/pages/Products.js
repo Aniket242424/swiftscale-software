@@ -1,0 +1,320 @@
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import Navbar, { TopBar } from '../components/Navbar';
+import Footer from '../components/Footer';
+import WhatsAppWidget from '../components/WhatsAppWidget';
+import QraftVideoShowcase from '../components/QraftVideoShowcase';
+import { SHIPPED_PORTFOLIO, COMPANY, QRAFT_PRICING } from '../data/swiftscaleData';
+
+const QRAFT_STEPS = [
+  {
+    step: '01',
+    title: 'Hire Your Agent',
+    desc: 'Sign up and we assign a dedicated AI agent to your product—like an SDET joining your team without the setup overhead.',
+    tag: 'Day-One Onboarding',
+    icon: 'smart_toy',
+  },
+  {
+    step: '02',
+    title: 'It Learns Your App',
+    desc: 'Reads your application end-to-end—UI, user flows, edge cases, and business logic—in hours instead of weeks.',
+    tag: 'App Discovery',
+    icon: 'hub',
+  },
+  {
+    step: '03',
+    title: 'Connects to Jira & CI',
+    desc: 'Plugs directly into Jira, GitHub, GitLab, and Slack so every ticket and pull request triggers accurate coverage.',
+    tag: 'Jira & GitHub Sync',
+    icon: 'sync_alt',
+  },
+  {
+    step: '04',
+    title: 'Writes Your Test Cases',
+    desc: 'Generates deterministic test scenarios covering main flows and edge cases teams routinely miss.',
+    tag: 'AI Test Authoring',
+    icon: 'psychology',
+  },
+  {
+    step: '05',
+    title: 'Runs Live Across Browsers & Mobile',
+    desc: 'Executes across Chrome, Firefox, Safari, Edge, and real iOS & Android apps with zero manual scripts.',
+    tag: 'Web + Mobile Fleet',
+    icon: 'devices',
+  },
+  {
+    step: '06',
+    title: 'Root-Cause Reports 24/7',
+    desc: 'Self-heals changed selectors and reports real failures with video replays, console output, and network traces.',
+    tag: 'Continuous QA',
+    icon: 'healing',
+  },
+];
+
+const CATEGORIES = ['All', 'AI Products', 'FinTech Systems', 'Test Automation', 'Full-Stack Web'];
+
+export default function ProductsPage() {
+  const [activeCategory, setActiveCategory] = useState('All');
+
+  const visibleProjects =
+    activeCategory === 'All'
+      ? SHIPPED_PORTFOLIO
+      : SHIPPED_PORTFOLIO.filter((p) => p.category === activeCategory);
+
+  return (
+    <div className="min-h-screen bg-[#121316] text-[#e3e2e6]">
+      <TopBar theme="dark" />
+      <Navbar theme="dark" />
+
+      <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-14 relative">
+        {/* HERO SECTION */}
+        <section className="space-y-6">
+          <div className="max-w-3xl space-y-3">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[#292a2d] text-brand-primary font-mono text-[11px] uppercase tracking-wider">
+              Products &amp; Shipped Work
+            </span>
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+              Products <span className="text-brand-primaryCont">We Built.</span> Systems{' '}
+              <span className="text-brand-periwinkle">In Production.</span>
+            </h1>
+            <p className="text-sm sm:text-base text-[#e2bfb0] leading-relaxed">
+              From our flagship autonomous AI QA agent QraftAI to live algorithmic trading systems, open-source regression engines, and client web platforms.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div className="lg:col-span-5 bg-[#1f1f23] rounded-3xl p-6 sm:p-7 flex flex-col justify-between border border-white/5 space-y-5">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between font-mono text-[11px]">
+                  <span className="px-3 py-1 rounded-full bg-purple-400/15 text-purple-300">Flagship Product</span>
+                  <span className="text-[#e2bfb0]">qa.swiftscalesoftware.com</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                  QraftAI — Stop Writing Tests. Hire an AI Agent. Ship 10x Faster.
+                </h2>
+                <p className="text-sm text-[#e2bfb0] leading-relaxed">
+                  Replaces Selenium, Cypress, and manual Appium maintenance with a dedicated AI agent that understands your product and tests every pull request live.
+                </p>
+              </div>
+
+              <div className="space-y-2 text-xs font-mono text-[#e2bfb0]">
+                <div className="px-3 py-2 rounded-xl bg-[#16171b] flex justify-between gap-2">
+                  <span className="text-white">Web</span>
+                  <span className="text-brand-periwinkle text-right">Chrome · Safari · Firefox · Edge</span>
+                </div>
+                <div className="px-3 py-2 rounded-xl bg-[#16171b] flex justify-between gap-2">
+                  <span className="text-white">Mobile</span>
+                  <span className="text-brand-primary text-right">Real iOS &amp; Android (No Code)</span>
+                </div>
+                <div className="px-3 py-2 rounded-xl bg-[#16171b] flex justify-between gap-2">
+                  <span className="text-white">Sync</span>
+                  <span className="text-purple-300 text-right">Jira · GitHub · Slack · Linear</span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-white/10">
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={COMPANY.qraftUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-2.5 rounded-full bg-[#ff6b00] hover:bg-[#e05b00] text-white text-xs font-bold shadow-md inline-flex items-center gap-1.5"
+                  >
+                    <span>Try QraftAI Live</span>
+                    <span className="material-symbols-outlined text-[15px]">arrow_outward</span>
+                  </a>
+                  <a href="#qraftai" className="text-brand-periwinkle text-xs font-bold hover:underline">
+                    How It Works ↓
+                  </a>
+                </div>
+                <a href={COMPANY.calendly} target="_blank" rel="noreferrer" className="font-mono text-[11px] text-brand-primary hover:underline">
+                  Book Demo →
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <QraftVideoShowcase />
+            </div>
+          </div>
+        </section>
+
+        {/* QRAFTAI 6 STEPS & PRICING */}
+        <section id="qraftai" className="space-y-8 scroll-mt-24">
+          <div>
+            <span className="font-mono text-xs text-brand-periwinkle uppercase tracking-wider">How QraftAI Works</span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">Six Steps From Setup to Continuous Testing</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {QRAFT_STEPS.map((s) => (
+              <div key={s.step} className="bg-[#1f1f23] rounded-2xl p-6 flex flex-col justify-between border border-white/5 space-y-4">
+                <div>
+                  <span className="font-mono text-2xl text-brand-primary font-black block mb-2">{s.step}</span>
+                  <h3 className="text-lg font-bold text-white mb-1.5">{s.title}</h3>
+                  <p className="text-xs sm:text-sm text-[#e2bfb0] leading-relaxed">{s.desc}</p>
+                </div>
+                <div className="flex items-center gap-1.5 text-[11px] font-mono text-brand-periwinkle pt-2 border-t border-white/5">
+                  <span className="material-symbols-outlined text-[15px]">{s.icon}</span>
+                  <span>{s.tag}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Pricing Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {QRAFT_PRICING.map((tier) => (
+              <div
+                key={tier.name}
+                className={`rounded-3xl p-6 flex flex-col justify-between space-y-5 relative border ${
+                  tier.popular
+                    ? 'bg-gradient-to-b from-[#292a2d] to-[#0d0e11] border-[#ff6b00]/60 shadow-xl'
+                    : 'bg-[#1f1f23] border-white/5'
+                }`}
+              >
+                {tier.popular && (
+                  <span className="absolute top-0 right-0 px-3 py-1 bg-[#ff6b00] text-white font-mono text-[10px] font-bold uppercase rounded-bl-xl">
+                    Most Popular
+                  </span>
+                )}
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between font-mono text-xs">
+                    <span className={tier.popular ? 'text-brand-primary font-bold' : 'text-[#e2bfb0]'}>{tier.name}</span>
+                    <span className="text-[10px] text-[#e2bfb0]/70">{tier.steps}</span>
+                  </div>
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-3xl font-extrabold text-white">{tier.price}</span>
+                    {tier.unit && <span className="text-xs font-mono text-[#e2bfb0]">{tier.unit}</span>}
+                  </div>
+                  <p className="text-xs text-[#e2bfb0]">{tier.subtitle}</p>
+                  <ul className="space-y-1.5 pt-2 font-mono text-xs text-white/85">
+                    {tier.features.map((f) => (
+                      <li key={f} className="flex items-center gap-2">
+                        <span className="material-symbols-outlined text-[15px] text-brand-primary">check_circle</span>
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <a
+                  href={tier.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`w-full py-2.5 text-center rounded-full text-xs font-bold transition-colors ${
+                    tier.popular ? 'bg-[#ff6b00] hover:bg-[#e05b00] text-white' : 'bg-[#343538] hover:bg-[#0057fb] text-white'
+                  }`}
+                >
+                  {tier.cta}
+                </a>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* SHIPPED PRODUCTS & CLIENT BUILDS */}
+        <section id="portfolio" className="space-y-6 scroll-mt-24">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <span className="font-mono text-xs text-brand-primary uppercase tracking-wider">Production Work</span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">All Products &amp; Client Releases</h2>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${
+                    activeCategory === cat ? 'bg-[#0057fb] text-white' : 'bg-[#1f1f23] hover:bg-[#292a2d] text-[#e2bfb0]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {visibleProjects.map((proj) => (
+              <motion.div
+                layout
+                key={proj.id}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="bg-[#1f1f23] rounded-3xl p-6 sm:p-7 flex flex-col justify-between border border-white/5 space-y-5"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="px-3 py-0.5 rounded-full bg-[#ff6b00]/20 text-brand-primary font-mono text-[10px] uppercase font-bold">
+                      {proj.eyebrow}
+                    </span>
+                    <span className="font-mono text-[11px] text-[#e2bfb0]">{proj.badge}</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-white">{proj.title}</h3>
+                  <p className="text-xs sm:text-sm text-[#e2bfb0] leading-relaxed">{proj.summary}</p>
+                </div>
+
+                <div className="space-y-3 pt-2">
+                  <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                    {proj.stack.map((t) => (
+                      <span key={t} className="px-2.5 py-1 rounded bg-[#292a2d] text-white/85">{t}</span>
+                    ))}
+                  </div>
+                  <div className="flex items-center justify-between pt-2 border-t border-white/5">
+                    <span className="font-mono text-xs text-brand-periwinkle font-bold">
+                      {proj.metrics[0]?.value}
+                    </span>
+                    <a
+                      href={proj.ctaHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-brand-primary font-bold text-xs hover:underline"
+                    >
+                      <span>{proj.ctaLabel}</span>
+                      <span className="material-symbols-outlined text-[15px]">arrow_outward</span>
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="bg-[#1f1f23] rounded-3xl p-7 sm:p-10 border border-white/5 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <span className="font-mono text-xs text-brand-primary uppercase">Direct Access</span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+              Need an AI Agent, Test Suite, or Custom Product Built?
+            </h2>
+            <p className="text-sm text-[#e2bfb0]">
+              Schedule a 30-minute walkthrough directly with Soubhik and Omkar—zero sales middlemen.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 flex-shrink-0">
+            <a
+              href={COMPANY.calendly}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-3 rounded-full bg-[#ff6b00] hover:bg-[#e05b00] text-white text-xs font-bold"
+            >
+              Book 30-Min Call →
+            </a>
+            <a
+              href={COMPANY.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-3 rounded-full bg-[#292a2d] hover:bg-[#343538] text-white text-xs font-bold"
+            >
+              WhatsApp Direct
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+      <WhatsAppWidget />
+    </div>
+  );
+}

@@ -1,27 +1,13 @@
-<svg width="150" height="150" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
-  <!-- Background Circle -->
-  <circle cx="75" cy="75" r="70" fill="#0F172A" stroke="#10B981" stroke-width="3"/>
-  
-  <!-- SS Icon with Gradient Background -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
   <defs>
-    <linearGradient id="ssGradientSquare" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#8B5CF6;stop-opacity:1" />
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a192f" />
+      <stop offset="100%" stop-color="#022448" />
     </linearGradient>
   </defs>
-  
-  <!-- SS Icon Background -->
-  <rect x="45" y="45" width="60" height="60" rx="12" fill="url(#ssGradientSquare)"/>
-  
-  <!-- SS Text -->
-  <text x="75" y="90" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="white" text-anchor="middle">SS</text>
-  
-  <!-- Accent Line -->
-  <rect x="50" y="100" width="50" height="3" rx="1.5" fill="rgba(255,255,255,0.6)"/>
-  
-  <!-- Floating Particles -->
-  <circle cx="30" cy="30" r="3" fill="#10B981" opacity="0.6"/>
-  <circle cx="120" cy="120" r="2" fill="#8B5CF6" opacity="0.6"/>
-  <circle cx="25" cy="125" r="2.5" fill="#10B981" opacity="0.4"/>
-  <circle cx="125" cy="25" r="2" fill="#8B5CF6" opacity="0.4"/>
+  <rect width="128" height="128" rx="28" fill="url(#bgGrad)" />
+  <g transform="translate(14, 28) scale(0.19)">
+    <path d="M 110 106 L 138 132 L 150 141 L 161 147 L 169 150 L 183 153 L 244 153 L 247 152 L 271 137 L 276 133 L 277 133 L 278 131 L 261 118 L 253 113 L 244 109 L 230 106 Z M 0 1 L 31 30 L 57 53 L 77 66 L 89 72 L 106 78 L 119 81 L 127 82 L 208 82 L 218 83 L 233 86 L 251 92 L 268 101 L 315 136 L 330 150 L 335 156 L 340 164 L 343 170 L 346 179 L 347 185 L 347 200 L 345 210 L 342 219 L 335 234 L 325 249 L 312 264 L 332 254 L 350 242 L 365 230 L 381 215 L 406 186 L 440 138 L 458 109 L 466 99 L 475 90 L 490 79 L 502 73 L 515 68 L 525 66 L 514 62 L 486 54 L 465 50 L 442 50 L 430 53 L 420 58 L 412 64 L 375 95 L 374 95 L 372 98 L 405 127 L 400 127 L 379 117 L 352 100 L 245 18 L 230 10 L 213 4 L 197 1 Z" fill="#FFFFFF" fill-rule="evenodd" />
+    <path d="M 163 230 L 161 230 L 154 235 L 149 237 L 146 240 L 138 245 L 133 247 L 130 250 L 114 260 L 109 262 L 103 267 L 100 268 L 96 271 L 163 271 Z M 235 185 L 233 185 L 229 187 L 200 205 L 192 211 L 181 217 L 181 272 L 235 271 Z M 296 146 L 293 147 L 285 152 L 282 155 L 277 157 L 252 173 L 252 271 L 260 271 L 273 267 L 285 261 L 293 255 L 300 248 L 303 244 L 307 235 L 307 155 L 302 150 Z" fill="#FD6604" fill-rule="evenodd" />
+  </g>
 </svg>

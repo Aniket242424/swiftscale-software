@@ -1,113 +1,163 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { AcrylicResinSculpture } from './ArtisticVisuals';
+import { DOMAIN_PROOFS } from '../data/swiftscaleData';
 
-const Services = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  const services = [
-    {
-      icon: (
-        <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-        </svg>
-      ),
-      title: "Writes Your Tests",
-      description: "Your agent generates comprehensive test cases for every flow in your application — no manual scripting, no boilerplate, no copy-paste from old test suites."
-    },
-    {
-      icon: (
-        <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      ),
-      title: "Runs Them Live",
-      description: "Your agent executes tests in real time across real browsers. Watch every click, every assertion, every result — live, as it happens."
-    },
-    {
-      icon: (
-        <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
-      ),
-      title: "Plugs Into Your Pipeline",
-      description: "Your agent connects directly into GitHub Actions, Jenkins, GitLab CI, and more. Tests run on every commit, every PR, every release — no separate workflow."
-    },
-    {
-      icon: (
-        <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-      ),
-      title: "Reports What Matters",
-      description: "Not just pass/fail. Your agent explains what broke, why it broke, and what to fix. Actionable insights, not raw logs."
-    },
-    {
-      icon: (
-        <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-        </svg>
-      ),
-      title: "Tests Every Browser & Mobile App",
-      description: "Your agent runs the same suite across Chrome, Firefox, Safari, Edge — and across your mobile apps. One agent, complete coverage across web and mobile."
-    },
-    {
-      icon: (
-        <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      ),
-      title: "Pays for Itself",
-      description: "One agent replaces hours of manual QA every week. No licenses, no QA contractor invoices, no test-script tech debt — just an AI teammate at a fraction of the cost."
-    }
-  ];
-
+export default function Services() {
   return (
-    <section id="services" className="section-padding bg-navy">
-      <div className="container-max">
+    <div className="max-w-7xl mx-auto px-4 space-y-8 py-4">
+      {/* CORE HIGHLIGHTS BENTO */}
+      <section className="space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45 }}
+            className="md:col-span-4 bg-[#0F121C] text-white rounded-[28px] p-6 border border-white/10 shadow-tactile relative overflow-hidden flex flex-col justify-between"
+          >
+            <div className="absolute -right-10 -bottom-10 w-40 h-40 bg-brand-sunset/25 rounded-full blur-2xl pointer-events-none" />
+            <div>
+              <span className="text-[10px] font-mono font-bold text-brand-peach uppercase tracking-widest">
+                QraftAI Advantage
+              </span>
+              <div className="text-5xl lg:text-6xl font-black text-brand-amber tracking-tighter my-2">
+                10x
+              </div>
+              <h3 className="text-base font-bold text-white">
+                Faster QA Shipping Cycles Without Manual Test Scripts
+              </h3>
+            </div>
+            <p className="text-xs text-white/60 font-mono mt-4 pt-3 border-t border-white/10">
+              Web browsers + iOS/Android test execution driven by an AI agent.
+            </p>
+          </motion.div>
+
+          <div className="md:col-span-8 grid grid-cols-2 lg:grid-cols-3 gap-3">
+            {[
+              ['Leadership', '8+ Yrs', 'Enterprise SDET & platform automation experience', 'text-brand-sunset'],
+              ['Markets', 'US · UK · IN', 'Direct delivery across EST, PST, GMT & IST', 'text-brand-blue'],
+              ['Platforms', 'Web & Mobile', 'Chrome, Safari, Firefox, Edge, iOS & Android', 'text-brand-blue'],
+              ['Ownership', '100% Senior', 'Direct collaboration with experienced builders', 'text-brand-sunset'],
+            ].map(([tag, val, desc, color], idx) => (
+              <motion.div
+                key={tag}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.05, duration: 0.4 }}
+                className="bg-white rounded-[22px] p-4 sm:p-5 border border-white shadow-clay flex flex-col justify-between"
+              >
+                <span className={`text-[10px] font-mono font-bold uppercase ${color}`}>{tag}</span>
+                <div className="my-1.5 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">{val}</div>
+                <p className="text-xs text-slate-600">{desc}</p>
+              </motion.div>
+            ))}
+
+            <div className="col-span-2 bg-[#FFECE1] rounded-[22px] p-4 sm:p-5 border border-[#FFD2B8] flex items-center justify-between gap-4">
+              <div>
+                <span className="text-[10px] font-mono font-bold text-brand-sunset uppercase">Full Stack Breadth</span>
+                <div className="text-2xl sm:text-3xl font-extrabold text-brand-sunset tracking-tight my-1">
+                  End-to-End Delivery
+                </div>
+                <p className="text-xs text-slate-700 font-medium">
+                  Product engineering, test automation, cloud DevOps, and CRM workflows under one team.
+                </p>
+              </div>
+              <div className="hidden sm:flex w-11 h-11 rounded-2xl bg-white/80 items-center justify-center text-brand-sunset shrink-0">
+                <span className="material-symbols-outlined text-2xl">layers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Capabilities Strip */}
+        <div className="bg-white/85 backdrop-blur-md rounded-2xl px-4 py-3 border border-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <span className="w-2 h-2 rounded-full bg-brand-sunset" />
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700">Focus Areas:</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {DOMAIN_PROOFS.map((domain) => (
+              <span
+                key={domain}
+                className="px-3 py-1 rounded-full bg-[#EFEBFD] text-slate-800 font-semibold text-xs border border-violet-100"
+              >
+                {domain}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* WHO WE ARE */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          initial={{ opacity: 0, x: -16 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="lg:col-span-5 bg-[#0F121C] text-white rounded-[30px] p-6 sm:p-7 border border-white/10 shadow-tactile flex flex-col justify-between relative overflow-hidden grid-paper"
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-poppins mb-6">
-            What Your <span className="bg-gradient-to-r from-teal to-purple bg-clip-text text-transparent">Agent</span> Does
-          </h2>
-          <p className="text-lg sm:text-xl text-white/80 max-w-3xl mx-auto">
-            One AI teammate. Writes tests, runs them, reports the results — and gets sharper every day it works for you.
-          </p>
+          <div className="space-y-3 relative z-10">
+            <span className="inline-block text-brand-peach font-mono text-[11px] font-bold uppercase tracking-wider bg-white/10 px-3 py-1 rounded-full border border-white/15">
+              Product-First Studio
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+              Not Just an Agency.
+              <br />
+              <span className="text-brand-amber font-newsreader italic font-normal">Product Builders</span> at Heart.
+            </h2>
+            <p className="text-sm text-slate-300 leading-relaxed">
+              Founded in 2025 in Pune, India, SwiftScale builds its own AI and FinTech products—QraftAI and our algorithmic Trading Agent—while partnering directly with US, UK, and global teams on high-reliability software builds.
+            </p>
+          </div>
+          <div className="mt-5">
+            <AcrylicResinSculpture />
+          </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 50 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-              transition={{ duration: 0.8, delay: index * 0.2 }}
-              whileHover={{ y: -10 }}
-              className="glass-card group"
+        <div className="lg:col-span-7 flex flex-col justify-between gap-3">
+          {[
+            [
+              '01',
+              'Product-Grade Engineering',
+              'We ship code with the same discipline we rely on for QraftAI—clean architecture, automated tests, and maintainable cloud infrastructure.',
+              'bg-white border-white',
+              'bg-amber-100 text-amber-900',
+            ],
+            [
+              '02',
+              'Every Modern Stack Supported',
+              'React, Next.js, Node.js, Python, Java, C#, Go, AWS, GCP, Azure, Playwright, Selenium, and AI/LLM workflows built cleanly under one roof.',
+              'bg-[#F4F1FE] border-violet-200',
+              'bg-violet-200 text-brand-blue',
+            ],
+            [
+              '03',
+              'Direct US & UK Collaboration',
+              'Direct Slack channels, clean async updates, and reliable standup overlap across EST, PST, GMT, and IST—working directly with Soubhik & Omkar.',
+              'bg-[#141724] text-white border-white/10',
+              'bg-white/10 text-brand-peach',
+            ],
+          ].map(([num, title, desc, cardCls, numCls]) => (
+            <div
+              key={num}
+              className={`p-5 sm:p-6 rounded-[24px] border shadow-clay flex items-start gap-4 flex-1 ${cardCls}`}
             >
-              <div className="text-teal mb-6 group-hover:text-white transition-colors duration-300">
-                {service.icon}
+              <div className={`w-11 h-11 rounded-xl flex-shrink-0 flex items-center justify-center font-extrabold text-lg ${numCls}`}>
+                {num}
               </div>
-              <h3 className="text-xl sm:text-2xl font-semibold font-poppins mb-4">
-                {service.title}
-              </h3>
-              <p className="text-white/80 leading-relaxed">
-                {service.description}
-              </p>
-            </motion.div>
+              <div className="space-y-1">
+                <h3 className="text-lg font-extrabold">{title}</h3>
+                <p className={`text-xs sm:text-sm leading-relaxed ${num === '03' ? 'text-white/75' : 'text-slate-600'}`}>
+                  {desc}
+                </p>
+              </div>
+            </div>
           ))}
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
-};
-
-export default Services;
+}
