@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-export const INTRO_STORAGE_KEY = 'swiftscale_intro_seen_v3';
+export const INTRO_STORAGE_KEY = 'swiftscale_intro_seen_v4';
 
 /**
  * IntroLogoReveal
@@ -51,6 +51,30 @@ const IntroLogoReveal = ({ onComplete }) => {
     setPhase('animating');
   }, [calculateTargetPosition]);
 
+  const ensurePlayback = useCallback(() => {
+    const video = videoRef.current;
+    if (!video || transitionTriggered.current) return;
+
+    // Ensure muted/inline properties before calling play() (avoids React 18 muted attribute race)
+    video.defaultMuted = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.playbackRate = 1.0;
+
+    if (video.paused) {
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch((err) => {
+          // Ignore harmless AbortError from StrictMode remounts or competing autoPlay
+          if (err && err.name === 'AbortError') return;
+          if (err && err.name === 'NotAllowedError') {
+            triggerFlyTransition();
+          }
+        });
+      }
+    }
+  }, [triggerFlyTransition]);
+
   // Persist immediately so refreshing mid-intro or anytime after never replays
   useEffect(() => {
     try {
@@ -65,26 +89,20 @@ const IntroLogoReveal = ({ onComplete }) => {
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    // Safety fallback in case autoplay is blocked by strict browser policies
+    if (videoRef.current && videoRef.current.readyState >= 1) {
+      ensurePlayback();
+    }
+
+    // Safety fallback in case autoplay is blocked or stream stalls
     const safetyTimer = setTimeout(() => {
       triggerFlyTransition();
-    }, 8500);
+    }, 11000);
 
     return () => {
       clearTimeout(safetyTimer);
       document.body.style.overflow = originalOverflow;
     };
-  }, [triggerFlyTransition]);
-
-  const handleLoadedMetadata = () => {
-    if (videoRef.current) {
-      videoRef.current.playbackRate = 1.0;
-      const p = videoRef.current.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => triggerFlyTransition());
-      }
-    }
-  };
+  }, [ensurePlayback, triggerFlyTransition]);
 
   const handleTimeUpdate = () => {
     if (!videoRef.current || transitionTriggered.current) return;
@@ -122,7 +140,8 @@ const IntroLogoReveal = ({ onComplete }) => {
             muted
             playsInline
             preload="auto"
-            onLoadedMetadata={handleLoadedMetadata}
+            onLoadedMetadata={ensurePlayback}
+            onCanPlay={ensurePlayback}
             onTimeUpdate={handleTimeUpdate}
             onEnded={triggerFlyTransition}
             onError={triggerFlyTransition}
