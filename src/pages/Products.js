@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import Navbar, { TopBar } from '../components/Navbar';
 import Footer from '../components/Footer';
 import WhatsAppWidget from '../components/WhatsAppWidget';
+import QraftVideoShowcase from '../components/QraftVideoShowcase';
 import { SHIPPED_PORTFOLIO, COMPANY, QRAFT_PRICING } from '../data/swiftscaleData';
 
 const QRAFT_STEPS = [
@@ -81,8 +82,8 @@ export default function ProductsPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-7 bg-[#1f1f23] rounded-3xl p-6 sm:p-8 flex flex-col justify-between border border-white/5 space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div className="lg:col-span-5 bg-[#1f1f23] rounded-3xl p-6 sm:p-7 flex flex-col justify-between border border-white/5 space-y-5">
               <div className="space-y-3">
                 <div className="flex items-center justify-between font-mono text-[11px]">
                   <span className="px-3 py-1 rounded-full bg-purple-400/15 text-purple-300">Flagship Product</span>
@@ -95,47 +96,45 @@ export default function ProductsPage() {
                   Replaces Selenium, Cypress, and manual Appium maintenance with a dedicated AI agent that understands your product and tests every pull request live.
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href={COMPANY.qraftUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-6 py-3 rounded-full bg-[#ff6b00] hover:bg-[#e05b00] text-white text-xs font-bold shadow-md inline-flex items-center gap-1.5"
-                >
-                  <span>Try QraftAI Live</span>
-                  <span className="material-symbols-outlined text-[15px]">arrow_outward</span>
-                </a>
-                <a href="#qraftai" className="text-brand-periwinkle text-xs font-bold hover:underline">
-                  How It Works ↓
+
+              <div className="space-y-2 text-xs font-mono text-[#e2bfb0]">
+                <div className="px-3 py-2 rounded-xl bg-[#16171b] flex justify-between gap-2">
+                  <span className="text-white">Web</span>
+                  <span className="text-brand-periwinkle text-right">Chrome · Safari · Firefox · Edge</span>
+                </div>
+                <div className="px-3 py-2 rounded-xl bg-[#16171b] flex justify-between gap-2">
+                  <span className="text-white">Mobile</span>
+                  <span className="text-brand-primary text-right">Real iOS &amp; Android (No Code)</span>
+                </div>
+                <div className="px-3 py-2 rounded-xl bg-[#16171b] flex justify-between gap-2">
+                  <span className="text-white">Sync</span>
+                  <span className="text-purple-300 text-right">Jira · GitHub · Slack · Linear</span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-white/10">
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={COMPANY.qraftUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-2.5 rounded-full bg-[#ff6b00] hover:bg-[#e05b00] text-white text-xs font-bold shadow-md inline-flex items-center gap-1.5"
+                  >
+                    <span>Try QraftAI Live</span>
+                    <span className="material-symbols-outlined text-[15px]">arrow_outward</span>
+                  </a>
+                  <a href="#qraftai" className="text-brand-periwinkle text-xs font-bold hover:underline">
+                    How It Works ↓
+                  </a>
+                </div>
+                <a href={COMPANY.calendly} target="_blank" rel="noreferrer" className="font-mono text-[11px] text-brand-primary hover:underline">
+                  Book Demo →
                 </a>
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-[#0d0e11] rounded-3xl p-6 flex flex-col justify-between font-mono border border-white/10 space-y-4">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="text-white font-bold">qraftai-agent.runner</span>
-                <span className="px-2 py-0.5 rounded bg-[#ff6b00]/20 text-brand-primary font-bold">ACTIVE</span>
-              </div>
-              <div className="space-y-2 text-xs text-[#e2bfb0]">
-                <div className="p-2.5 rounded-xl bg-[#1b1b1f] flex justify-between">
-                  <span className="text-white">Web Browsers</span>
-                  <span className="text-brand-periwinkle">Chrome · Safari · Firefox · Edge</span>
-                </div>
-                <div className="p-2.5 rounded-xl bg-[#1b1b1f] flex justify-between">
-                  <span className="text-white">Mobile Apps</span>
-                  <span className="text-brand-primary">Real iOS &amp; Android (No Code)</span>
-                </div>
-                <div className="p-2.5 rounded-xl bg-[#1b1b1f] flex justify-between">
-                  <span className="text-white">Issue Sync</span>
-                  <span className="text-purple-300">Jira · GitHub · Slack · Linear</span>
-                </div>
-              </div>
-              <div className="text-[11px] text-[#e2bfb0] flex justify-between pt-2 border-t border-white/10">
-                <span>Starts at $49/month</span>
-                <a href={COMPANY.calendly} target="_blank" rel="noreferrer" className="text-brand-primary hover:underline">
-                  Book 30-Min Demo →
-                </a>
-              </div>
+            <div className="lg:col-span-7">
+              <QraftVideoShowcase />
             </div>
           </div>
         </section>

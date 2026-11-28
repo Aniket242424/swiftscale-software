@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import QraftVideoShowcase from './QraftVideoShowcase';
 import { COMPANY, QRAFT_CAPABILITIES } from '../data/swiftscaleData';
 
 export default function Portfolio() {
@@ -13,43 +14,47 @@ export default function Portfolio() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="bg-gradient-to-r from-[#0D0F18] via-[#161928] to-[#1E1736] rounded-[30px] p-6 sm:p-9 text-white border border-white/15 shadow-clay-dark relative overflow-hidden"
+          className="bg-gradient-to-br from-[#0D0F18] via-[#151829] to-[#1E1736] rounded-[30px] p-5 sm:p-8 text-white border border-white/15 shadow-clay-dark relative overflow-hidden"
         >
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 relative z-10">
-            <div className="max-w-3xl space-y-3">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center relative z-10">
+            <div className="lg:col-span-5 space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-brand-peach font-mono text-[11px] font-bold border border-white/10">
                 <span>Flagship Product · qa.swiftscalesoftware.com</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-[1.15]">
                 QraftAI — Stop Writing Tests. Hire an AI Agent.{' '}
                 <span className="text-brand-amber font-newsreader italic font-normal">Ship 10x Faster.</span>
               </h2>
 
-              <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-2xl">
+              <p className="text-sm text-white/80 leading-relaxed">
                 Assign a dedicated AI agent to your product. It learns your workflows from your app and Jira tickets, generates resilient tests, and executes them live across every major browser and mobile device.
               </p>
+
+              <div className="flex flex-wrap gap-3 pt-1">
+                <a
+                  href={COMPANY.qraftUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shadow-tactile-sunset inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-sunset hover:bg-[#EE4E0E] text-white text-sm font-bold transition-all"
+                >
+                  <span>Try QraftAI Live</span>
+                  <span className="material-symbols-outlined text-[17px]">arrow_forward</span>
+                </a>
+                <a
+                  href={COMPANY.calendly}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-bold border border-white/20 transition-colors"
+                >
+                  <span>Book Demo</span>
+                  <span className="material-symbols-outlined text-[17px]">event</span>
+                </a>
+              </div>
             </div>
 
-            <div className="flex flex-wrap gap-3 flex-shrink-0">
-              <a
-                href={COMPANY.qraftUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shadow-tactile-sunset inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-sunset hover:bg-[#EE4E0E] text-white text-sm font-bold transition-all"
-              >
-                <span>Try QraftAI Live</span>
-                <span className="material-symbols-outlined text-[17px]">arrow_forward</span>
-              </a>
-              <a
-                href={COMPANY.calendly}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-bold border border-white/20 transition-colors"
-              >
-                <span>Book Demo</span>
-                <span className="material-symbols-outlined text-[17px]">event</span>
-              </a>
+            <div className="lg:col-span-7">
+              <QraftVideoShowcase />
             </div>
           </div>
         </motion.div>
