@@ -68,7 +68,7 @@ const IntroLogoReveal = ({ onComplete }) => {
     // Safety fallback in case autoplay is blocked by strict browser policies
     const safetyTimer = setTimeout(() => {
       triggerFlyTransition();
-    }, 6500);
+    }, 8500);
 
     return () => {
       clearTimeout(safetyTimer);
@@ -78,8 +78,7 @@ const IntroLogoReveal = ({ onComplete }) => {
 
   const handleLoadedMetadata = () => {
     if (videoRef.current) {
-      // Boost playback speed slightly further on top of encoded fast MP4 (~3.4s total reveal)
-      videoRef.current.playbackRate = 1.25;
+      videoRef.current.playbackRate = 1.0;
       const p = videoRef.current.play();
       if (p && typeof p.catch === 'function') {
         p.catch(() => triggerFlyTransition());
