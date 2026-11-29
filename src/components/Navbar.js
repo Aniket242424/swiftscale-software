@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
 import { COMPANY } from '../data/swiftscaleData';
 
 const NAV_LINKS = [
@@ -122,35 +122,46 @@ export default function Navbar({ theme = 'light' }) {
         </Link>
 
         {/* Desktop Nav Pills */}
-        <nav
-          className={`hidden lg:flex items-center gap-1 p-1 rounded-full text-[13px] font-semibold ${
-            isDark
-              ? 'bg-[#292a2d]/95 border border-[#343538]'
-              : 'bg-[#EBE5FD] border border-violet-200/80'
-          }`}
-        >
-          {NAV_LINKS.map((link) => {
-            const active = isActive(link.href);
-            return (
-              <Link
-                key={link.href}
-                to={link.href}
-                aria-current={active ? 'page' : undefined}
-                className={`px-3.5 py-1.5 rounded-full transition-all duration-200 ${
-                  active
-                    ? isDark
-                      ? 'bg-[#0057fb] text-white shadow-sm font-bold'
-                      : 'bg-white text-slate-950 shadow-sm font-bold'
-                    : isDark
-                    ? 'text-[#e2bfb0] hover:text-white hover:bg-white/5'
-                    : 'text-slate-600 hover:text-slate-950 hover:bg-white/50'
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
+        <LayoutGroup id={`nav-pills-${isDark ? 'dark' : 'light'}`}>
+          <nav
+            className={`hidden lg:flex items-center gap-1 p-1 rounded-full text-[13px] font-semibold ${
+              isDark
+                ? 'bg-[#292a2d]/95 border border-[#343538]'
+                : 'bg-[#EBE5FD] border border-violet-200/80'
+            }`}
+          >
+            {NAV_LINKS.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative px-3.5 py-1.5 rounded-full transition-colors duration-200 ${
+                    active
+                      ? isDark
+                        ? 'text-white font-bold'
+                        : 'text-slate-950 font-bold'
+                      : isDark
+                      ? 'text-[#e2bfb0] hover:text-white hover:bg-white/5'
+                      : 'text-slate-600 hover:text-slate-950 hover:bg-white/50'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId={`nav-active-pill-${isDark ? 'dark' : 'light'}`}
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className={`absolute inset-0 rounded-full shadow-sm ${
+                        isDark ? 'bg-[#0057fb]' : 'bg-white'
+                      }`}
+                    />
+                  )}
+                  <span className="relative z-10">{link.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+        </LayoutGroup>
 
         {/* Action Cluster */}
         <div className="flex items-center gap-2 flex-shrink-0">

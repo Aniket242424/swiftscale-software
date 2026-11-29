@@ -76,11 +76,12 @@ export default function CareersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#121316] text-[#e3e2e6]">
+    <div className="min-h-screen bg-[#121316] text-[#e3e2e6] relative overflow-x-hidden">
+      <div className="absolute inset-0 grid-paper pointer-events-none opacity-65" />
       <TopBar theme="dark" />
       <Navbar theme="dark" />
 
-      <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-12">
+      <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-12 relative z-10">
         {/* HERO */}
         <section className="rounded-3xl bg-[#1b1b1f] p-6 sm:p-9 border border-white/5 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <motion.div
@@ -147,9 +148,8 @@ export default function CareersPage() {
                   key={k}
                   type="button"
                   onClick={() => setRoleFilter(k)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold ${
-                    roleFilter === k ? 'bg-[#0057fb] text-white' : 'bg-[#1f1f23] text-[#e2bfb0] hover:bg-[#292a2d]'
-                  }`}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold ${roleFilter === k ? 'bg-[#0057fb] text-white' : 'bg-[#1f1f23] text-[#e2bfb0] hover:bg-[#292a2d]'
+                    }`}
                 >
                   {label}
                 </button>

@@ -1,10 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import QraftVideoShowcase from './QraftVideoShowcase';
+import ProjectBriefDrawer from './ProjectBriefDrawer';
+import { SpotlightCard } from './MotionPrimitives';
 import { COMPANY, QRAFT_CAPABILITIES, SHIPPED_PORTFOLIO } from '../data/swiftscaleData';
 
 export default function Portfolio() {
+  const [selectedProject, setSelectedProject] = useState(null);
   const homeProjects = SHIPPED_PORTFOLIO.filter((proj) => proj.homeSpan);
 
   return (
@@ -100,20 +103,14 @@ export default function Portfolio() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-          {homeProjects.map((proj) => {
+          {homeProjects.map((proj, idx) => {
             const isDark = proj.homeDark;
             const hasCta = Boolean(proj.ctaHref);
+            const openBrief = () => !hasCta && setSelectedProject(proj);
 
-            return (
-              <div
-                key={proj.id}
-                className={`${proj.homeSpan} rounded-[26px] p-6 flex flex-col justify-between group ${
-                  isDark
-                    ? 'bg-[#10131F] text-white border border-white/10 shadow-tactile'
-                    : 'bg-white border border-white shadow-clay'
-                }`}
-              >
-                <div>
+            const cardContent = (
+              <>
+                <div className="relative z-10">
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span
                       className={`font-mono text-xs font-bold ${
@@ -147,8 +144,10 @@ export default function Portfolio() {
                     </a>
                   ) : (
                     <h3
-                      className={`text-lg sm:text-xl font-extrabold ${
-                        isDark ? 'text-white' : 'text-slate-950'
+                      className={`text-lg sm:text-xl font-extrabold transition-colors ${
+                        isDark
+                          ? 'text-white group-hover:text-brand-peach'
+                          : 'text-slate-950 group-hover:text-brand-blue'
                       }`}
                     >
                       {proj.title}
@@ -165,7 +164,7 @@ export default function Portfolio() {
                 </div>
 
                 <div
-                  className={`mt-5 pt-3 border-t flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] ${
+                  className={`relative z-10 mt-5 pt-3 border-t flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] ${
                     isDark ? 'border-white/10' : 'border-slate-100'
                   }`}
                 >
@@ -181,7 +180,7 @@ export default function Portfolio() {
                       </span>
                     ))}
                   </div>
-                  {hasCta && (
+                  {hasCta ? (
                     <a
                       href={proj.ctaHref}
                       target="_blank"
@@ -190,13 +189,59 @@ export default function Portfolio() {
                     >
                       {proj.ctaLabel} →
                     </a>
+                  ) : (
+                    <span
+                      className={`inline-flex items-center gap-1 font-bold flex-shrink-0 transition-transform group-hover:translate-x-0.5 ${
+                        isDark ? 'text-brand-amber' : 'text-brand-blue'
+                      }`}
+                    >
+                      <span>Architecture</span>
+                      <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
+                    </span>
                   )}
                 </div>
-              </div>
+              </>
+            );
+
+            return (
+              <motion.div
+                key={proj.id}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ delay: idx * 0.04, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className={proj.homeSpan}
+              >
+                {isDark ? (
+                  <SpotlightCard
+                    role="button"
+                    tabIndex={0}
+                    onClick={openBrief}
+                    onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), openBrief())}
+                    className="h-full rounded-[26px] p-6 bg-[#10131F] text-white border border-white/10 shadow-tactile flex flex-col justify-between group cursor-pointer hover:-translate-y-1 transition-transform"
+                  >
+                    {cardContent}
+                  </SpotlightCard>
+                ) : (
+                  <div
+                    role={!hasCta ? 'button' : undefined}
+                    tabIndex={!hasCta ? 0 : undefined}
+                    onClick={openBrief}
+                    onKeyDown={!hasCta ? (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), openBrief()) : undefined}
+                    className={`h-full rounded-[26px] p-6 bg-white border border-white shadow-clay flex flex-col justify-between group transition-transform ${
+                      !hasCta ? 'cursor-pointer hover:-translate-y-1 hover:shadow-xl' : ''
+                    }`}
+                  >
+                    {cardContent}
+                  </div>
+                )}
+              </motion.div>
             );
           })}
         </div>
       </section>
+
+      <ProjectBriefDrawer project={selectedProject} onClose={() => setSelectedProject(null)} />
     </div>
   );
 }

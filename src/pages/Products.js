@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import Navbar, { TopBar } from '../components/Navbar';
 import Footer from '../components/Footer';
 import WhatsAppWidget from '../components/WhatsAppWidget';
 import QraftVideoShowcase from '../components/QraftVideoShowcase';
-import { SHIPPED_PORTFOLIO, COMPANY, QRAFT_PRICING } from '../data/swiftscaleData';
+import QraftPricingSection from '../components/QraftPricingSection';
+import ProjectBriefDrawer from '../components/ProjectBriefDrawer';
+import { SpotlightCard } from '../components/MotionPrimitives';
+import { SHIPPED_PORTFOLIO, COMPANY } from '../data/swiftscaleData';
 
 const QRAFT_STEPS = [
   {
@@ -55,6 +58,7 @@ const CATEGORIES = ['All', 'AI & QA', 'DevSecOps', 'MCP & Agents', 'RAG & System
 
 export default function ProductsPage() {
   const [activeCategory, setActiveCategory] = useState('All');
+  const [selectedProject, setSelectedProject] = useState(null);
 
   const visibleProjects =
     activeCategory === 'All'
@@ -62,11 +66,12 @@ export default function ProductsPage() {
       : SHIPPED_PORTFOLIO.filter((p) => p.category === activeCategory);
 
   return (
-    <div className="min-h-screen bg-[#121316] text-[#e3e2e6]">
+    <div className="min-h-screen bg-[#121316] text-[#e3e2e6] relative overflow-x-hidden">
+      <div className="absolute inset-0 grid-paper pointer-events-none opacity-65" />
       <TopBar theme="dark" />
       <Navbar theme="dark" />
 
-      <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-14 relative">
+      <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-14 relative z-10">
         {/* HERO SECTION */}
         <section className="space-y-6">
           <div className="max-w-3xl space-y-3">
@@ -139,7 +144,7 @@ export default function ProductsPage() {
           </div>
         </section>
 
-        {/* QRAFTAI 6 STEPS & PRICING */}
+        {/* QRAFTAI 6 STEPS & INTERACTIVE PRICING */}
         <section id="qraftai" className="space-y-8 scroll-mt-24">
           <div>
             <span className="font-mono text-xs text-brand-periwinkle uppercase tracking-wider">How QraftAI Works</span>
@@ -147,8 +152,15 @@ export default function ProductsPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {QRAFT_STEPS.map((s) => (
-              <div key={s.step} className="bg-[#1f1f23] rounded-2xl p-6 flex flex-col justify-between border border-white/5 space-y-4">
+            {QRAFT_STEPS.map((s, idx) => (
+              <motion.div
+                key={s.step}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ delay: idx * 0.04, duration: 0.35 }}
+                className="bg-[#1f1f23] rounded-2xl p-6 flex flex-col justify-between border border-white/5 space-y-4 hover:border-white/15 transition-colors"
+              >
                 <div>
                   <span className="font-mono text-2xl text-brand-primary font-black block mb-2">{s.step}</span>
                   <h3 className="text-lg font-bold text-white mb-1.5">{s.title}</h3>
@@ -158,58 +170,11 @@ export default function ProductsPage() {
                   <span className="material-symbols-outlined text-[15px]">{s.icon}</span>
                   <span>{s.tag}</span>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 
-          {/* Pricing Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {QRAFT_PRICING.map((tier) => (
-              <div
-                key={tier.name}
-                className={`rounded-3xl p-6 flex flex-col justify-between space-y-5 relative border ${
-                  tier.popular
-                    ? 'bg-gradient-to-b from-[#292a2d] to-[#0d0e11] border-[#ff6b00]/60 shadow-xl'
-                    : 'bg-[#1f1f23] border-white/5'
-                }`}
-              >
-                {tier.popular && (
-                  <span className="absolute top-0 right-0 px-3 py-1 bg-[#ff6b00] text-white font-mono text-[10px] font-bold uppercase rounded-bl-xl">
-                    Most Popular
-                  </span>
-                )}
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between font-mono text-xs">
-                    <span className={tier.popular ? 'text-brand-primary font-bold' : 'text-[#e2bfb0]'}>{tier.name}</span>
-                    <span className="text-[10px] text-[#e2bfb0]/70">{tier.steps}</span>
-                  </div>
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-3xl font-extrabold text-white">{tier.price}</span>
-                    {tier.unit && <span className="text-xs font-mono text-[#e2bfb0]">{tier.unit}</span>}
-                  </div>
-                  <p className="text-xs text-[#e2bfb0]">{tier.subtitle}</p>
-                  <ul className="space-y-1.5 pt-2 font-mono text-xs text-white/85">
-                    {tier.features.map((f) => (
-                      <li key={f} className="flex items-center gap-2">
-                        <span className="material-symbols-outlined text-[15px] text-brand-primary">check_circle</span>
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <a
-                  href={tier.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`w-full py-2.5 text-center rounded-full text-xs font-bold transition-colors ${
-                    tier.popular ? 'bg-[#ff6b00] hover:bg-[#e05b00] text-white' : 'bg-[#343538] hover:bg-[#0057fb] text-white'
-                  }`}
-                >
-                  {tier.cta}
-                </a>
-              </div>
-            ))}
-          </div>
+          <QraftPricingSection theme="dark" />
         </section>
 
         {/* SHIPPED PRODUCTS & CLIENT BUILDS */}
@@ -220,72 +185,107 @@ export default function ProductsPage() {
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">All Products &amp; Client Releases</h2>
             </div>
             <div className="flex flex-wrap gap-1.5">
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setActiveCategory(cat)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${
-                    activeCategory === cat ? 'bg-[#0057fb] text-white' : 'bg-[#1f1f23] hover:bg-[#292a2d] text-[#e2bfb0]'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+              {CATEGORIES.map((cat) => {
+                const active = activeCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveCategory(cat)}
+                    className={`relative px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${
+                      active ? 'text-white' : 'bg-[#1f1f23] hover:bg-[#292a2d] text-[#e2bfb0]'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="products-category-pill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-[#0057fb]"
+                      />
+                    )}
+                    <span className="relative z-10">{cat}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {visibleProjects.map((proj) => (
-              <motion.div
-                layout
-                key={proj.id}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className={`bg-[#1f1f23] rounded-3xl p-6 sm:p-7 flex flex-col justify-between border border-white/5 space-y-5 ${
-                  proj.featured && activeCategory === 'All' ? 'md:col-span-2 border-[#ff6b00]/30' : ''
-                }`}
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-3 py-0.5 rounded-full bg-[#ff6b00]/20 text-brand-primary font-mono text-[10px] uppercase font-bold">
-                      {proj.eyebrow}
-                    </span>
-                    <span className="font-mono text-[11px] text-[#e2bfb0]">{proj.badge}</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-white">{proj.title}</h3>
-                  <p className="text-xs sm:text-sm text-[#e2bfb0] leading-relaxed">{proj.summary}</p>
-                </div>
+            <AnimatePresence mode="popLayout">
+              {visibleProjects.map((proj) => {
+                const hasCta = Boolean(proj.ctaHref);
+                const openBrief = () => !hasCta && setSelectedProject(proj);
 
-                <div className="space-y-3 pt-2">
-                  <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
-                    {proj.stack.map((t) => (
-                      <span key={t} className="px-2.5 py-1 rounded bg-[#292a2d] text-white/85">{t}</span>
-                    ))}
-                  </div>
-                  <div className="flex items-center justify-between pt-2 border-t border-white/5">
-                    <span className="font-mono text-xs text-brand-periwinkle font-bold">
-                      {proj.metrics[0]?.value}
-                    </span>
-                    {proj.ctaHref ? (
-                      <a
-                        href={proj.ctaHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-brand-primary font-bold text-xs hover:underline"
-                      >
-                        <span>{proj.ctaLabel}</span>
-                        <span className="material-symbols-outlined text-[15px]">arrow_outward</span>
-                      </a>
-                    ) : (
-                      <span className="font-mono text-[11px] text-[#e2bfb0]/75">
-                        In-House Architecture
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+                return (
+                  <motion.div
+                    layout
+                    key={proj.id}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ duration: 0.25 }}
+                    className={proj.featured && activeCategory === 'All' ? 'md:col-span-2' : ''}
+                  >
+                    <SpotlightCard
+                      role={!hasCta ? 'button' : undefined}
+                      tabIndex={!hasCta ? 0 : undefined}
+                      onClick={openBrief}
+                      onKeyDown={
+                        !hasCta
+                          ? (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), openBrief())
+                          : undefined
+                      }
+                      glowColor={proj.featured ? 'rgba(255, 94, 30, 0.2)' : 'rgba(139, 92, 246, 0.16)'}
+                      className={`h-full bg-[#1f1f23] rounded-3xl p-6 sm:p-7 flex flex-col justify-between border space-y-5 group transition-transform ${
+                        proj.featured ? 'border-[#ff6b00]/35' : 'border-white/5 hover:-translate-y-0.5 hover:border-white/15'
+                      } ${!hasCta ? 'cursor-pointer' : ''}`}
+                    >
+                      <div className="relative z-10 space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="px-3 py-0.5 rounded-full bg-[#ff6b00]/20 text-brand-primary font-mono text-[10px] uppercase font-bold">
+                            {proj.eyebrow}
+                          </span>
+                          <span className="font-mono text-[11px] text-[#e2bfb0]">{proj.badge}</span>
+                        </div>
+                        <h3 className="text-xl font-bold text-white group-hover:text-brand-peach transition-colors">
+                          {proj.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[#e2bfb0] leading-relaxed">{proj.summary}</p>
+                      </div>
+
+                      <div className="relative z-10 space-y-3 pt-2">
+                        <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                          {proj.stack.map((t) => (
+                            <span key={t} className="px-2.5 py-1 rounded bg-[#292a2d] text-white/85">{t}</span>
+                          ))}
+                        </div>
+                        <div className="flex items-center justify-between pt-2 border-t border-white/5">
+                          <span className="font-mono text-xs text-brand-periwinkle font-bold">
+                            {proj.metrics[0]?.value}
+                          </span>
+                          {hasCta ? (
+                            <a
+                              href={proj.ctaHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-brand-primary font-bold text-xs hover:underline"
+                            >
+                              <span>{proj.ctaLabel}</span>
+                              <span className="material-symbols-outlined text-[15px]">arrow_outward</span>
+                            </a>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-brand-amber group-hover:translate-x-0.5 transition-transform">
+                              <span>Architecture</span>
+                              <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </SpotlightCard>
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
           </div>
         </section>
 
@@ -323,6 +323,7 @@ export default function ProductsPage() {
 
       <Footer />
       <WhatsAppWidget />
+      <ProjectBriefDrawer project={selectedProject} onClose={() => setSelectedProject(null)} />
     </div>
   );
 }

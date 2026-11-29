@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { COMPANY } from '../data/swiftscaleData';
 
 export default function Contact() {
@@ -78,8 +79,22 @@ export default function Contact() {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy Email"
-                  className="text-white/50 hover:text-brand-peach flex-shrink-0"
+                  className="inline-flex items-center gap-1.5 text-white/60 hover:text-brand-peach flex-shrink-0"
                 >
+                  <AnimatePresence mode="wait">
+                    {copied && (
+                      <motion.span
+                        key="copied-pill"
+                        initial={{ opacity: 0, x: 6 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -4 }}
+                        transition={{ duration: 0.16 }}
+                        className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold"
+                      >
+                        Copied!
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
                   <span className="material-symbols-outlined text-[15px]">
                     {copied ? 'check' : 'content_copy'}
                   </span>

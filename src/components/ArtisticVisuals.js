@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 
 /** Tactile 3D gradient clay flower emblem (from Stitch / MoveSync aesthetic) */
 export function SculptedClayFlower({ className = 'w-28 h-28' }) {
@@ -67,24 +67,48 @@ export function SculptedBell({ className = 'w-12 h-12' }) {
  * Zero external fragile image dependencies!
  */
 export function AcrylicResinSculpture() {
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    setTilt({ x: normX, y: normY });
+  };
+
   return (
-    <div className="relative w-full h-full min-h-[210px] overflow-hidden rounded-3xl bg-gradient-to-br from-[#16192A] via-[#1B1732] to-[#0D0F18] border border-white/15 shadow-inner flex items-center justify-center p-4 group">
+    <div
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+      className="relative w-full h-full min-h-[210px] overflow-hidden rounded-3xl bg-gradient-to-br from-[#16192A] via-[#1B1732] to-[#0D0F18] border border-white/15 shadow-inner flex items-center justify-center p-4 group"
+    >
       {/* Warm architectural light aura */}
       <div
         className="absolute -bottom-8 left-1/4 w-48 h-48 rounded-full blur-2xl opacity-75 transition-transform duration-700 group-hover:scale-110"
-        style={{ background: 'radial-gradient(circle, rgba(255,94,30,0.65) 0%, rgba(255,176,57,0.35) 45%, transparent 75%)' }}
+        style={{
+          background: 'radial-gradient(circle, rgba(255,94,30,0.65) 0%, rgba(255,176,57,0.35) 45%, transparent 75%)',
+          transform: `translate3d(${tilt.x * -10}px, ${tilt.y * -8}px, 0)`,
+        }}
       />
       <div
-        className="absolute -top-8 right-6 w-40 h-40 rounded-full blur-2xl opacity-60"
-        style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.5) 0%, transparent 70%)' }}
+        className="absolute -top-8 right-6 w-40 h-40 rounded-full blur-2xl opacity-60 transition-transform duration-500"
+        style={{
+          background: 'radial-gradient(circle, rgba(139,92,246,0.5) 0%, transparent 70%)',
+          transform: `translate3d(${tilt.x * 12}px, ${tilt.y * 10}px, 0)`,
+        }}
       />
 
-      {/* Isometric frosted resin fins */}
-      <div className="relative w-64 h-44 flex items-center justify-center">
+      {/* Isometric frosted resin fins reacting to pointer tilt */}
+      <motion.div
+        animate={{ rotateX: tilt.y * -6, rotateY: tilt.x * 8 }}
+        transition={{ type: 'spring', stiffness: 160, damping: 20 }}
+        style={{ transformStyle: 'preserve-3d' }}
+        className="relative w-64 h-44 flex items-center justify-center"
+      >
         {/* Back glass slab */}
         <motion.div
-          animate={{ y: [0, -4, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+          animate={{ y: [0, -4, 0], x: tilt.x * -6 }}
+          transition={{ y: { duration: 6, repeat: Infinity, ease: 'easeInOut' }, x: { type: 'spring', stiffness: 140, damping: 18 } }}
           className="absolute w-32 h-36 rounded-2xl border border-white/25 backdrop-blur-md"
           style={{
             background: 'linear-gradient(135deg, rgba(255,255,255,0.14), rgba(196,181,253,0.06))',
@@ -94,8 +118,8 @@ export function AcrylicResinSculpture() {
         />
         {/* Luminous amber resin slab */}
         <motion.div
-          animate={{ y: [0, 5, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
+          animate={{ y: [0, 5, 0], x: tilt.x * 5 }}
+          transition={{ y: { duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }, x: { type: 'spring', stiffness: 160, damping: 20 } }}
           className="relative w-32 h-32 rounded-2xl border border-amber-300/60 backdrop-blur-lg"
           style={{
             background: 'linear-gradient(135deg, rgba(255,176,57,0.78) 0%, rgba(255,94,30,0.88) 65%, rgba(255,67,101,0.75) 100%)',
@@ -116,8 +140,8 @@ export function AcrylicResinSculpture() {
         </motion.div>
         {/* Front clear acrylic cube */}
         <motion.div
-          animate={{ y: [0, -5, 0] }}
-          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
+          animate={{ y: [0, -5, 0], x: tilt.x * 11 }}
+          transition={{ y: { duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }, x: { type: 'spring', stiffness: 180, damping: 18 } }}
           className="absolute w-20 h-20 rounded-xl border border-white/40 backdrop-blur-xl"
           style={{
             background: 'linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0.04))',
@@ -125,7 +149,7 @@ export function AcrylicResinSculpture() {
             boxShadow: 'inset 0 1px 2px rgba(255,255,255,0.7), 0 12px 24px rgba(0,0,0,0.35)',
           }}
         />
-      </div>
+      </motion.div>
 
       {/* Bottom architectural caption overlay */}
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D0F18] via-[#0D0F18]/50 to-transparent flex items-end justify-between p-4">
@@ -157,10 +181,31 @@ const DEVICE_ZONES = [
 /** Interactive QraftAI Live Phone Device Mockup (Hero 4-col stack) */
 export function InteractiveDeviceMockup() {
   const [activeKey, setActiveKey] = useState('IST');
+  const [paused, setPaused] = useState(false);
   const activeZone = DEVICE_ZONES.find((z) => z.key === activeKey) || DEVICE_ZONES[2];
 
+  useEffect(() => {
+    if (paused) return undefined;
+    const id = setInterval(() => {
+      setActiveKey((prev) => {
+        const idx = DEVICE_ZONES.findIndex((z) => z.key === prev);
+        return DEVICE_ZONES[(idx + 1) % DEVICE_ZONES.length].key;
+      });
+    }, 3400);
+    return () => clearInterval(id);
+  }, [paused]);
+
+  const handleSelectZone = (key) => {
+    setActiveKey(key);
+    setPaused(true);
+  };
+
   return (
-    <div className="space-y-4">
+    <div
+      className="space-y-4"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
       <motion.div
         whileHover={{ y: -4 }}
         transition={{ duration: 0.3 }}
@@ -220,7 +265,7 @@ export function InteractiveDeviceMockup() {
           <SculptedClayFlower className="absolute -right-3 -top-2 w-28 h-28" />
         </div>
 
-        {/* Interactive Cylindrical Selector Strip */}
+        {/* Interactive Cylindrical Selector Strip with sliding pill */}
         <div className="grid grid-cols-6 gap-1 bg-[#181B28] p-1.5 rounded-2xl mb-3 border border-white/5 text-[9px] font-mono">
           {DEVICE_ZONES.map((zone) => {
             const isActive = zone.key === activeKey;
@@ -228,19 +273,28 @@ export function InteractiveDeviceMockup() {
               <button
                 key={zone.key}
                 type="button"
-                onClick={() => setActiveKey(zone.key)}
-                className={`flex flex-col items-center py-1.5 rounded-xl transition-all cursor-pointer ${
+                onClick={() => handleSelectZone(zone.key)}
+                className={`relative flex flex-col items-center py-1.5 rounded-xl transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-white text-slate-900 shadow-md font-extrabold scale-[1.03]'
+                    ? 'text-slate-900 font-extrabold'
                     : 'text-white/55 hover:text-white hover:bg-white/5'
                 }`}
               >
-                {isActive && zone.star ? (
-                  <span className="material-symbols-outlined text-[9px] text-brand-sunset">star</span>
-                ) : (
-                  <span>{zone.key}</span>
+                {isActive && (
+                  <motion.span
+                    layoutId="device-zone-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-xl bg-white shadow-md"
+                  />
                 )}
-                <span className={`font-bold text-[10px] ${isActive ? 'text-slate-900' : 'text-white'}`}>
+                <span className="relative z-10 flex items-center">
+                  {isActive && zone.star ? (
+                    <span className="material-symbols-outlined text-[9px] text-brand-sunset">star</span>
+                  ) : (
+                    <span>{zone.key}</span>
+                  )}
+                </span>
+                <span className={`relative z-10 font-bold text-[10px] ${isActive ? 'text-slate-900' : 'text-white'}`}>
                   {zone.sub}
                 </span>
               </button>
@@ -264,18 +318,29 @@ export function InteractiveDeviceMockup() {
             <SculptedBell className="absolute right-0 bottom-2 w-12 h-12" />
           </div>
 
-          {/* Cool Lavender Card — dynamically updates with active pill */}
+          {/* Cool Lavender Card — smoothly updates with active pill */}
           <div className="bg-[#99A7FF] rounded-3xl p-3 text-slate-950 flex flex-col justify-between relative overflow-hidden h-32 shadow-sm">
-            <div>
-              <div className="text-[9px] font-bold uppercase tracking-wider text-indigo-950 font-mono">
-                {activeZone.key} Telemetry
-              </div>
-              <div className="text-sm font-extrabold leading-tight mt-0.5">{activeZone.ping} Sync</div>
-              <div className="text-[9px] text-indigo-950 font-mono">{activeZone.status}</div>
-            </div>
-            <div className="text-[9px] font-mono font-bold text-indigo-950 truncate" title={activeZone.selector}>
-              Healed: {activeZone.selector}
-            </div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeZone.key}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.18 }}
+                className="flex flex-col justify-between h-full"
+              >
+                <div>
+                  <div className="text-[9px] font-bold uppercase tracking-wider text-indigo-950 font-mono">
+                    {activeZone.key} Telemetry
+                  </div>
+                  <div className="text-sm font-extrabold leading-tight mt-0.5">{activeZone.ping} Sync</div>
+                  <div className="text-[9px] text-indigo-950 font-mono">{activeZone.status}</div>
+                </div>
+                <div className="text-[9px] font-mono font-bold text-indigo-950 truncate" title={activeZone.selector}>
+                  Healed: {activeZone.selector}
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
 

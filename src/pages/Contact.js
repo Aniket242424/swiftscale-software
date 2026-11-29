@@ -51,11 +51,12 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#121316] text-[#e3e2e6]">
+    <div className="min-h-screen bg-[#121316] text-[#e3e2e6] relative overflow-x-hidden">
+      <div className="absolute inset-0 grid-paper pointer-events-none opacity-65" />
       <TopBar theme="dark" />
       <Navbar theme="dark" />
 
-      <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-12">
+      <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-12 relative z-10">
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           <motion.div
             initial={{ opacity: 0, y: 16 }}

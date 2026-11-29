@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { AcrylicResinSculpture } from './ArtisticVisuals';
+import { CountUpMetric } from './MotionPrimitives';
 import { DOMAIN_PROOFS } from '../data/swiftscaleData';
 
 export default function Services() {
@@ -22,7 +23,7 @@ export default function Services() {
                 QraftAI Advantage
               </span>
               <div className="text-5xl lg:text-6xl font-black text-brand-amber tracking-tighter my-2">
-                10x
+                <CountUpMetric end={10} suffix="x" />
               </div>
               <h3 className="text-base font-bold text-white">
                 Faster QA Shipping Cycles Without Manual Test Scripts
@@ -35,7 +36,7 @@ export default function Services() {
 
           <div className="md:col-span-8 grid grid-cols-2 lg:grid-cols-3 gap-3">
             {[
-              ['Leadership', '8+ Yrs', 'Enterprise SDET & platform automation experience', 'text-brand-sunset'],
+              ['Leadership', { count: 8, suffix: '+ Yrs' }, 'Enterprise SDET & platform automation experience', 'text-brand-sunset'],
               ['Markets', 'US · UK · IN', 'Direct delivery across EST, PST, GMT & IST', 'text-brand-blue'],
               ['Platforms', 'Web & Mobile', 'Chrome, Safari, Firefox, Edge, iOS & Android', 'text-brand-blue'],
               ['Ownership', '100% Senior', 'Direct collaboration with experienced builders', 'text-brand-sunset'],
@@ -49,12 +50,20 @@ export default function Services() {
                 className="bg-white rounded-[22px] p-4 sm:p-5 border border-white shadow-clay flex flex-col justify-between"
               >
                 <span className={`text-[10px] font-mono font-bold uppercase ${color}`}>{tag}</span>
-                <div className="my-1.5 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">{val}</div>
+                <div className="my-1.5 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                  {typeof val === 'object' ? <CountUpMetric end={val.count} suffix={val.suffix} /> : val}
+                </div>
                 <p className="text-xs text-slate-600">{desc}</p>
               </motion.div>
             ))}
 
-            <div className="col-span-2 bg-[#FFECE1] rounded-[22px] p-4 sm:p-5 border border-[#FFD2B8] flex items-center justify-between gap-4">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2, duration: 0.4 }}
+              className="col-span-2 bg-[#FFECE1] rounded-[22px] p-4 sm:p-5 border border-[#FFD2B8] flex items-center justify-between gap-4"
+            >
               <div>
                 <span className="text-[10px] font-mono font-bold text-brand-sunset uppercase">Full Stack Breadth</span>
                 <div className="text-2xl sm:text-3xl font-extrabold text-brand-sunset tracking-tight my-1">
@@ -67,7 +76,7 @@ export default function Services() {
               <div className="hidden sm:flex w-11 h-11 rounded-2xl bg-white/80 items-center justify-center text-brand-sunset shrink-0">
                 <span className="material-symbols-outlined text-2xl">layers</span>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
 

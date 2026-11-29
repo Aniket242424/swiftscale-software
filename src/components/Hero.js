@@ -124,11 +124,14 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Tech Constellation Marquee */}
+        {/* Tech Constellation Marquee (pauses on hover) */}
         <div className="mt-6 ticker-wrap">
-          <div className="flex gap-3 animate-ticker whitespace-nowrap w-max">
+          <div className="flex gap-3 animate-ticker whitespace-nowrap w-max py-1">
             {[...STACK_TICKER, ...STACK_TICKER].map((tech, idx) => (
-              <div key={idx} className="tech-badge text-slate-800 shadow-sm flex-shrink-0">
+              <div
+                key={idx}
+                className="tech-badge text-slate-800 shadow-sm flex-shrink-0 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-sunset/60 hover:shadow-md cursor-default"
+              >
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-sunset" />
                 {tech}
               </div>

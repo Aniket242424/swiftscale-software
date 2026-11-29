@@ -64,11 +64,12 @@ export default function AboutPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#1a1c1a]">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#1a1c1a] relative overflow-x-hidden">
+      <div className="absolute inset-0 grid-paper-light pointer-events-none opacity-45" />
       <TopBar />
       <Navbar />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-14 space-y-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-14 space-y-12 relative z-10">
         {/* HERO SPLIT */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           <motion.div

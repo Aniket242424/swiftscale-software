@@ -1,5 +1,7 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { MILESTONES, ENGINEERING_PROMISES } from '../data/swiftscaleData';
+import { SpotlightCard } from './MotionPrimitives';
 
 export default function Guarantees() {
   return (
@@ -21,9 +23,13 @@ export default function Guarantees() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {MILESTONES.map((m) => (
-            <div
+          {MILESTONES.map((m, idx) => (
+            <motion.div
               key={m.title}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ delay: idx * 0.04, duration: 0.35 }}
               className={`p-6 rounded-[24px] ${m.cardStyle} shadow-clay flex flex-col justify-between hover:-translate-y-0.5 transition-transform`}
             >
               <div>
@@ -37,7 +43,7 @@ export default function Guarantees() {
               <div className={`mt-5 pt-3 border-t font-mono text-[11px] font-semibold ${m.footerStyle}`}>
                 {m.footer}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </section>
@@ -54,37 +60,52 @@ export default function Guarantees() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-          {ENGINEERING_PROMISES.map((p) => (
-            <div
-              key={p.title}
-              className={`p-6 sm:p-7 rounded-[26px] flex flex-col justify-between ${
-                p.dark
-                  ? 'bg-[#0E111B] text-white border border-white/10 shadow-tactile'
-                  : 'bg-white border border-white shadow-clay'
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className={`font-mono text-[11px] font-bold uppercase ${p.dark ? 'text-brand-amber' : 'text-brand-sunset'}`}>
-                    {p.badge}
-                  </span>
-                  <span className={`material-symbols-outlined text-[20px] ${p.dark ? 'text-brand-periwinkle' : 'text-brand-blue'}`}>
-                    {p.icon}
-                  </span>
+          {ENGINEERING_PROMISES.map((p, idx) => {
+            const inner = (
+              <>
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className={`font-mono text-[11px] font-bold uppercase ${p.dark ? 'text-brand-amber' : 'text-brand-sunset'}`}>
+                      {p.badge}
+                    </span>
+                    <span className={`material-symbols-outlined text-[20px] ${p.dark ? 'text-brand-periwinkle' : 'text-brand-blue'}`}>
+                      {p.icon}
+                    </span>
+                  </div>
+                  <h3 className={`text-xl font-extrabold mb-2 ${p.dark ? 'text-white' : 'text-slate-950'}`}>
+                    {p.title}
+                  </h3>
+                  <p className={`text-xs sm:text-sm leading-relaxed ${p.dark ? 'text-white/75' : 'text-slate-600'}`}>
+                    {p.body}
+                  </p>
                 </div>
-                <h3 className={`text-xl font-extrabold mb-2 ${p.dark ? 'text-white' : 'text-slate-950'}`}>
-                  {p.title}
-                </h3>
-                <p className={`text-xs sm:text-sm leading-relaxed ${p.dark ? 'text-white/75' : 'text-slate-600'}`}>
-                  {p.body}
-                </p>
-              </div>
 
-              <div className={`mt-5 pt-3 border-t font-mono text-xs font-semibold ${p.dark ? 'border-white/10 text-brand-peach' : 'border-slate-100 text-slate-500'}`}>
-                {p.footer}
-              </div>
-            </div>
-          ))}
+                <div className={`relative z-10 mt-5 pt-3 border-t font-mono text-xs font-semibold ${p.dark ? 'border-white/10 text-brand-peach' : 'border-slate-100 text-slate-500'}`}>
+                  {p.footer}
+                </div>
+              </>
+            );
+
+            return (
+              <motion.div
+                key={p.title}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ delay: idx * 0.05, duration: 0.4 }}
+              >
+                {p.dark ? (
+                  <SpotlightCard className="h-full p-6 sm:p-7 rounded-[26px] flex flex-col justify-between bg-[#0E111B] text-white border border-white/10 shadow-tactile">
+                    {inner}
+                  </SpotlightCard>
+                ) : (
+                  <div className="h-full p-6 sm:p-7 rounded-[26px] flex flex-col justify-between bg-white border border-white shadow-clay">
+                    {inner}
+                  </div>
+                )}
+              </motion.div>
+            );
+          })}
         </div>
       </section>
     </div>

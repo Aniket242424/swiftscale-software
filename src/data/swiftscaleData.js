@@ -277,6 +277,15 @@ export const SHIPPED_PORTFOLIO = [
       'Autonomous industrial AI platform pairing 5 specialized failure-forecasting and causal root-cause models with ChromaDB maintenance RAG and interactive Three.js 3D machine blueprints.',
     metrics: [{ label: 'Architecture', value: '5 AI Models · 3D Blueprints', accent: 'text-brand-amber' }],
     stack: ['Next.js 14', 'Python', 'Three.js 3D', 'Gemini 2.5', 'ChromaDB'],
+    architecture: {
+      problem: 'Manufacturing plants lack unified visibility connecting sensor degradation telemetry with actionable root-cause diagnostics and 3D spatial context.',
+      pipeline: ['Telemetry & Log Ingestion', 'ChromaDB Engineering RAG', '5-Model RCA & ROI Engine', 'Three.js 3D Blueprint UI'],
+      highlights: [
+        'Real-time failure probability scoring paired with causal fault-tree analysis',
+        'Condition-based maintenance scheduling with repair vs. replacement ROI estimates',
+        'Interactive Three.js WebGL machine inspection synchronized with diagnostic alerts',
+      ],
+    },
   },
   {
     id: 'secure-code-coach',
@@ -290,6 +299,15 @@ export const SHIPPED_PORTFOLIO = [
       'Real-time VS Code static analysis and AI remediation extension detecting unsafe C/C++ vulnerabilities inline, simulating exploit payloads (CWE/CVE), predicting heatmaps, and retaining codebase patterns via vector RAG.',
     metrics: [{ label: 'IDE Tooling', value: 'Static AST · Attack Sim · RAG', accent: 'text-brand-sunset' }],
     stack: ['TypeScript', 'VS Code API', 'GPT-4o', 'Vector RAG', 'C/C++ AST'],
+    architecture: {
+      problem: 'Traditional security scanners flag C/C++ vulnerabilities late in CI pipelines without contextual remediation or exploit verification inside the IDE.',
+      pipeline: ['Offline AST Rule Scanner', 'Inline Squiggle & Hover Hints', 'Vector RAG Codebase Memory', 'AI Exploit Sim & 1-Click Fix'],
+      highlights: [
+        'Instant zero-compile static diagnostics for unsafe memory & buffer functions',
+        '8-tab VS Code webview featuring line risk heatmaps, attack payloads, and CWE audits',
+        'Project-aware vector RAG retaining fixed patterns and recurring team security debt',
+      ],
+    },
   },
   {
     id: 'ai-negotiation-simulator',
@@ -303,6 +321,15 @@ export const SHIPPED_PORTFOLIO = [
       'Real-time dual-agent vs agent arena built with Google ADK backend agents, FastAPI AG-UI event streaming, and Next.js + CopilotKit generative UI streaming live strategy shifts and bidirectional state sync.',
     metrics: [{ label: 'Protocol', value: 'AG-UI · Google ADK · SSE', accent: 'text-brand-blue' }],
     stack: ['Google ADK', 'AG-UI Protocol', 'Next.js', 'CopilotKit', 'FastAPI'],
+    architecture: {
+      problem: 'Autonomous multi-party agents often operate as opaque text streams rather than synchronized stateful applications with visible tool calls.',
+      pipeline: ['Google ADK Dual Agents', 'FastAPI AG-UI Middleware', 'HTTP / SSE Event Stream', 'CopilotKit Generative UI'],
+      highlights: [
+        'Bidirectional shared state syncing counter-offers, concession bounds, and personas',
+        'Custom generative React widgets rendering live ADK tool invocations in the battle timeline',
+        'Configurable 8-persona buyer/seller matrix for repeatable agent benchmarking',
+      ],
+    },
   },
   {
     id: 'multi-agent-trust-layer',
@@ -316,6 +343,15 @@ export const SHIPPED_PORTFOLIO = [
       'Cryptographic agent-to-agent security middleware enforcing verified human-sponsored identities, dynamic 0–1000 behavioral trust scoring, scope-narrowing delegation chains, and tamper-evident audit logs.',
     metrics: [{ label: 'Security', value: '0–1000 Trust · Scope Bounds', accent: 'text-violet-400' }],
     stack: ['Python', 'Cryptographic IDs', 'Policy Engine', 'Delegation Chains', 'Audit Trail'],
+    architecture: {
+      problem: 'Autonomous multi-agent swarms lack verifiable delegation boundaries, letting subagents inherit overly broad permissions unchecked.',
+      pipeline: ['Sponsor ID Registration', '0–1000 Trust Scoring', 'Scope-Narrowed Delegation', 'Policy Enforcement & Audit'],
+      highlights: [
+        'Cryptographically attested agent identities bound to a traceable human sponsor',
+        'Permissive scope monotonically shrinks across parent-to-specialist handoffs',
+        'Continuous behavioral telemetry updating agent trust score and blocking policy violations',
+      ],
+    },
   },
   {
     id: 'self-evolving-agent',
@@ -329,6 +365,15 @@ export const SHIPPED_PORTFOLIO = [
       'Autonomous workflow generation and evolutionary optimization platform powered by EvoAgentX WorkFlowGraph, automated code extraction, and closed-loop verification actions that iteratively upgrade agent pipelines.',
     metrics: [{ label: 'Adaptation', value: 'EvoAgentX · Code Verification', accent: 'text-brand-sunset' }],
     stack: ['Python', 'EvoAgentX', 'WorkFlowGraph', 'LiteLLM', 'Self-Verification'],
+    architecture: {
+      problem: 'Hard-coded static agent prompts degrade over shifting objectives and require manual graph rewiring by engineers.',
+      pipeline: ['WorkFlowGenerator Graph Build', 'AgentManager Task Execution', 'CodeExtraction Parser', 'Closed-Loop CodeVerification'],
+      highlights: [
+        'Automated DAG construction synthesizing multi-step WorkFlowGraph topologies',
+        'Verification actions scoring outputs and mutating failing prompt/workflow edges',
+        'Model-agnostic LiteLLM execution supporting OpenAI and Anthropic providers',
+      ],
+    },
   },
   {
     id: 'headroom-toonify',
@@ -342,6 +387,15 @@ export const SHIPPED_PORTFOLIO = [
       'High-efficiency LLM payload engine combining statistical tool-output context pruning (Headroom) with compact roundtrip TOON object serialization (~63.9% average token savings vs JSON) for low-latency agent loops.',
     metrics: [{ label: 'Efficiency', value: '47–92% Context Reduction', accent: 'text-purple-300' }],
     stack: ['Python', 'TOON Format', 'Context Pruning', 'Tokenizer Profiling', 'LLM Routing'],
+    architecture: {
+      problem: 'Agent tool outputs contain 70–95% repetitive JSON boilerplate that inflates context windows, adds latency, and multiplies API costs.',
+      pipeline: ['Verbose Tool Payload', 'Headroom Statistical Pruning', 'TOON Compact Serialization', 'Lossless Roundtrip Decode'],
+      highlights: [
+        'Reduces tool-heavy LLM context consumption by 47–92% without naive truncation',
+        'Reversible JSON-to-TOON encoding achieving ~63.9% average token reduction (up to 73.4% tabular)',
+        'Preserves exact structured schemas while accelerating token generation speed',
+      ],
+    },
   },
   {
     id: 'voice-rag-assistant',
@@ -355,6 +409,15 @@ export const SHIPPED_PORTFOLIO = [
       'Multimodal document intelligence system indexing PDFs via FastEmbed embeddings into Qdrant vector stores and delivering grounded voice-synthesized responses through OpenAI Agents SDK.',
     metrics: [{ label: 'Multimodal', value: 'Vector Retrieval + Voice TTS', accent: 'text-brand-periwinkle' }],
     stack: ['OpenAI Agents SDK', 'Qdrant', 'FastEmbed', 'LangChain', 'Voice TTS'],
+    architecture: {
+      problem: 'Enterprise knowledge bases locked inside multi-document PDFs require fast semantic retrieval paired with hands-free spoken synthesis.',
+      pipeline: ['PDF Splitting & Chunking', 'FastEmbed Vector Indexing', 'Qdrant Semantic Retrieval', 'Agents SDK + Voice TTS'],
+      highlights: [
+        'Lightweight local embedding generation with FastEmbed synced to Qdrant collections',
+        'Grounded agent synthesis producing simultaneous cited text and spoken audio tracks',
+        'Multi-document session indexing with selectable voice synthesis profiles',
+      ],
+    },
   },
   {
     id: 'multi-mcp-orchestrator',
@@ -367,6 +430,15 @@ export const SHIPPED_PORTFOLIO = [
       'Standardized Model Context Protocol hub unifying GitHub, Calendar, Gmail, and web-research MCP servers under declarative YAML policy sandboxing, filesystem/network guards, and tool interception.',
     metrics: [{ label: 'Orchestration', value: 'MCP Servers · YAML Guardrails', accent: 'text-violet-400' }],
     stack: ['Python', 'MCP Protocol', 'Agno Agents', 'YAML Sandboxing', 'Tool Routing'],
+    architecture: {
+      problem: 'Connecting autonomous agents to external developer and workspace tools without uniform protocol security creates fragile ad-hoc wrappers.',
+      pipeline: ['Unified MCP Client Hub', 'Pre-Call Action Interception', 'YAML FS & Network Guards', 'GitHub / Mail / Search Exec'],
+      highlights: [
+        'Concurrent multi-server MCP routing across GitHub, Perplexity, Calendar, and Gmail',
+        'Declarative YAML allowlists guarding filesystem directories and outbound endpoints',
+        'Rate limiting, action interception hooks, and human-approval gates before risky calls',
+      ],
+    },
   },
   {
     id: 'hybrid-agentic-rag',
@@ -379,6 +451,15 @@ export const SHIPPED_PORTFOLIO = [
       'Intelligent retrieval pipeline combining hybrid dense and lexical search across Qdrant vector stores, dynamic domain routing, reasoning verification, and live web-search fallback for zero-hallucination Q&A.',
     metrics: [{ label: 'Retrieval', value: 'Hybrid Dense + Lexical Search', accent: 'text-brand-periwinkle' }],
     stack: ['Python', 'LangChain', 'LangGraph', 'Qdrant', 'Claude / Gemini'],
+    architecture: {
+      problem: 'Pure vector similarity misses exact identifiers while unrouted queries pollute answers with irrelevant cross-domain chunks.',
+      pipeline: ['Intent Query Router', 'Hybrid Dense + BM25 Recall', 'LLM Relevance Grader', 'LangGraph Fallback Search'],
+      highlights: [
+        'Routes incoming questions across isolated domain stores before retrieval begins',
+        'Corrective relevance grading triggers automatic query rewrites when confidence drops',
+        'Seamless LangGraph live web fallback guarantees coverage outside indexed documents',
+      ],
+    },
   },
   {
     id: 'reforge-self-healing',
@@ -391,6 +472,15 @@ export const SHIPPED_PORTFOLIO = [
       'Agentic Playwright diagnosis and repair platform classifying deterministic failures (LOCATOR_DRIFT, DOM_CHANGE, sync faults), generating scoped Page Object patches, re-verifying runs, and visualizing live state machines via React Flow.',
     metrics: [{ label: 'Pipeline', value: 'Failure Taxonomy · Auto-Patch', accent: 'text-brand-primary' }],
     stack: ['TypeScript', 'Playwright', 'React 18', 'React Flow 11', 'AST Patching'],
+    architecture: {
+      problem: 'UI refactors break brittle E2E test locators daily, forcing SDETs to manually inspect DOM diffs and rewrite Page Objects.',
+      pipeline: ['Playwright Trace Capture', 'Failure Taxonomy Classifier', 'Scoped Page Object Patcher', 'React Flow Live Verification'],
+      highlights: [
+        'Deterministic triage across LOCATOR_DRIFT, DOM_CHANGE, timing, and navigation faults',
+        'Controlled TypeScript Page Object Model patching verified via automated re-runs',
+        'Interactive React Flow state machine displaying live diagnosis-to-fix transitions',
+      ],
+    },
   },
 ];
 

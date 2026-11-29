@@ -67,20 +67,28 @@ export default function Features() {
           </div>
 
           <div className="flex flex-wrap gap-1.5">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1 rounded-full text-xs font-mono font-bold transition-all ${
-                  selectedCategory === cat
-                    ? 'bg-[#0E111B] text-white'
-                    : 'bg-white/80 text-slate-600 hover:bg-white'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+            {categories.map((cat) => {
+              const active = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`relative px-3.5 py-1 rounded-full text-xs font-mono font-bold transition-colors ${
+                    active ? 'text-white' : 'bg-white/80 text-slate-600 hover:bg-white'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="stack-filter-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[#0E111B]"
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 

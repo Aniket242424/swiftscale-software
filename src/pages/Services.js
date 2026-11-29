@@ -152,7 +152,8 @@ const ENGAGEMENT_MODELS = [
 
 export default function ServicesPage() {
   return (
-    <div className="min-h-screen bg-[#E8E3FD] text-slate-950">
+    <div className="min-h-screen bg-[#E8E3FD] text-slate-950 relative overflow-x-hidden">
+      <div className="absolute inset-0 grid-paper-light pointer-events-none opacity-55" />
       <TopBar />
       <Navbar />
 
