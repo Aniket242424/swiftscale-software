@@ -109,7 +109,7 @@ export default function Services() {
               <span className="text-brand-amber font-newsreader italic font-normal">Product Builders</span> at Heart.
             </h2>
             <p className="text-sm text-slate-300 leading-relaxed">
-              Founded in 2025 in Pune, India, SwiftScale builds its own AI and FinTech products—QraftAI and our algorithmic Trading Agent—while partnering directly with US, UK, and global teams on high-reliability software builds.
+              Founded in 2025 in Pune, India, SwiftScale builds its own AI products—from QraftAI to multi-agent RAG suites and DevSecOps extensions—while partnering directly with US, UK, and global teams on high-reliability software builds.
             </p>
           </div>
           <div className="mt-5">

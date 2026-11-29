@@ -51,7 +51,7 @@ const QRAFT_STEPS = [
   },
 ];
 
-const CATEGORIES = ['All', 'AI Products', 'FinTech Systems', 'Test Automation', 'Full-Stack Web'];
+const CATEGORIES = ['All', 'AI & QA', 'DevSecOps', 'MCP & Agents', 'RAG & Systems', '3D & ML'];
 
 export default function ProductsPage() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -78,7 +78,7 @@ export default function ProductsPage() {
               <span className="text-brand-periwinkle">In Production.</span>
             </h1>
             <p className="text-sm sm:text-base text-[#e2bfb0] leading-relaxed">
-              From our flagship autonomous AI QA agent QraftAI to live algorithmic trading systems, open-source regression engines, and client web platforms.
+              From our flagship autonomous AI QA agent QraftAI to VS Code DevSecOps extensions, 3D industrial digital twins, multi-MCP agent gateways, and enterprise RAG platforms.
             </p>
           </div>
 
@@ -265,15 +265,21 @@ export default function ProductsPage() {
                     <span className="font-mono text-xs text-brand-periwinkle font-bold">
                       {proj.metrics[0]?.value}
                     </span>
-                    <a
-                      href={proj.ctaHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-brand-primary font-bold text-xs hover:underline"
-                    >
-                      <span>{proj.ctaLabel}</span>
-                      <span className="material-symbols-outlined text-[15px]">arrow_outward</span>
-                    </a>
+                    {proj.ctaHref ? (
+                      <a
+                        href={proj.ctaHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-brand-primary font-bold text-xs hover:underline"
+                      >
+                        <span>{proj.ctaLabel}</span>
+                        <span className="material-symbols-outlined text-[15px]">arrow_outward</span>
+                      </a>
+                    ) : (
+                      <span className="font-mono text-[11px] text-[#e2bfb0]/75">
+                        In-House Architecture
+                      </span>
+                    )}
                   </div>
                 </div>
               </motion.div>

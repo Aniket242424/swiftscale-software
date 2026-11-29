@@ -57,15 +57,6 @@ export default function Footer() {
                 <span className="material-symbols-outlined text-[16px]">share</span>
               </a>
               <a
-                aria-label="GitHub PixelLens"
-                className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white/80 hover:bg-brand-sunset hover:text-white transition-all"
-                href={COMPANY.githubPixelLens}
-                rel="noreferrer"
-                target="_blank"
-              >
-                <span className="material-symbols-outlined text-[16px]">code</span>
-              </a>
-              <a
                 aria-label="QraftAI"
                 className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white/80 hover:bg-brand-sunset hover:text-white transition-all"
                 href={COMPANY.qraftUrl}
@@ -87,8 +78,9 @@ export default function Footer() {
                     <span className="px-1.5 py-0.5 rounded bg-brand-sunset text-white text-[9px] font-mono font-bold">Live</span>
                   </a>
                 </li>
-                <li><Link className="hover:text-brand-peach transition-colors" to="/products#trading">Trading Agent</Link></li>
-                <li><Link className="hover:text-brand-peach transition-colors" to="/products#pixellens">PixelLens (OSS)</Link></li>
+                <li><Link className="hover:text-brand-peach transition-colors" to="/products#portfolio">Secure Code Coach</Link></li>
+                <li><Link className="hover:text-brand-peach transition-colors" to="/products#portfolio">MachinaOracle</Link></li>
+                <li><Link className="hover:text-brand-peach transition-colors" to="/products#portfolio">OrionAI &amp; MCP Tools</Link></li>
                 <li><Link className="hover:text-brand-peach transition-colors" to="/products#qraftai">QraftAI Pricing</Link></li>
               </ul>
             </div>

@@ -2,9 +2,11 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import QraftVideoShowcase from './QraftVideoShowcase';
-import { COMPANY, QRAFT_CAPABILITIES } from '../data/swiftscaleData';
+import { COMPANY, QRAFT_CAPABILITIES, SHIPPED_PORTFOLIO } from '../data/swiftscaleData';
 
 export default function Portfolio() {
+  const homeProjects = SHIPPED_PORTFOLIO.filter((proj) => proj.homeSpan);
+
   return (
     <div id="products" className="max-w-7xl mx-auto px-4 space-y-8 py-4">
       {/* FLAGSHIP PRODUCT: QRAFTAI SPOTLIGHT */}
@@ -98,109 +100,101 @@ export default function Portfolio() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-          <div className="lg:col-span-7 rounded-[26px] bg-white p-6 border border-white shadow-clay flex flex-col justify-between group">
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-xs font-bold text-brand-sunset">QraftAI</span>
-                <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-brand-sunset font-mono text-[10px] font-bold">
-                  FLAGSHIP SAAS
-                </span>
-              </div>
-              <a
-                href={COMPANY.qraftUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xl sm:text-2xl font-extrabold text-slate-950 group-hover:text-brand-sunset transition-colors inline-flex items-center gap-1.5"
+          {homeProjects.map((proj) => {
+            const isDark = proj.homeDark;
+            const hasCta = Boolean(proj.ctaHref);
+
+            return (
+              <div
+                key={proj.id}
+                className={`${proj.homeSpan} rounded-[26px] p-6 flex flex-col justify-between group ${
+                  isDark
+                    ? 'bg-[#10131F] text-white border border-white/10 shadow-tactile'
+                    : 'bg-white border border-white shadow-clay'
+                }`}
               >
-                QraftAI Autonomous QA Agent
-                <span className="material-symbols-outlined text-[18px] opacity-60">arrow_outward</span>
-              </a>
-              <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                AI QA agent executing live tests across Chrome, Firefox, Safari, Edge, iOS, and Android with root-cause video diagnostics and CI integration.
-              </p>
-            </div>
-            <div className="mt-5 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-              <div className="flex flex-wrap gap-1.5 text-slate-700">
-                {['Node.js', 'Python', 'Playwright', 'Claude', 'AWS'].map((t) => (
-                  <span key={t} className="px-2.5 py-1 rounded-lg bg-[#F3F0FE] font-semibold">{t}</span>
-                ))}
-              </div>
-              <a href={COMPANY.qraftUrl} target="_blank" rel="noopener noreferrer" className="text-brand-sunset font-bold hover:underline">
-                Try Live →
-              </a>
-            </div>
-          </div>
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span
+                      className={`font-mono text-xs font-bold ${
+                        isDark ? 'text-brand-peach' : proj.featured ? 'text-brand-sunset' : 'text-brand-blue'
+                      }`}
+                    >
+                      {proj.shortName || proj.eyebrow}
+                    </span>
+                    <span
+                      className={`px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold ${
+                        isDark
+                          ? 'bg-blue-500/20 text-brand-peach'
+                          : proj.featured
+                          ? 'bg-orange-100 text-brand-sunset'
+                          : 'bg-[#F3F0FE] text-brand-blue'
+                      }`}
+                    >
+                      {proj.featured ? 'FLAGSHIP SAAS' : proj.badge}
+                    </span>
+                  </div>
 
-          <div className="lg:col-span-5 rounded-[26px] bg-[#10131F] text-white p-6 border border-white/10 shadow-tactile flex flex-col justify-between group">
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-xs font-bold text-brand-peach">Trading Agent</span>
-                <span className="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-brand-peach font-mono text-[10px] font-bold">
-                  LIVE SYSTEM
-                </span>
-              </div>
-              <h3 className="text-xl font-extrabold text-white">Algorithmic Trading Platform</h3>
-              <p className="text-xs sm:text-sm text-white/70 mt-2 leading-relaxed">
-                Multi-worker execution system with regime detection, Upstox integration, Redis queues, and a 3-lock safety interlock.
-              </p>
-            </div>
-            <div className="mt-5 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-              <span className="text-white/60">Python · Redis · Postgres · AWS</span>
-              <a href={COMPANY.tradingDashboard} target="_blank" rel="noopener noreferrer" className="text-brand-amber font-bold hover:underline">
-                Dashboard →
-              </a>
-            </div>
-          </div>
+                  {hasCta ? (
+                    <a
+                      href={proj.ctaHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xl sm:text-2xl font-extrabold text-slate-950 group-hover:text-brand-sunset transition-colors inline-flex items-center gap-1.5"
+                    >
+                      <span>{proj.title}</span>
+                      <span className="material-symbols-outlined text-[18px] opacity-60">arrow_outward</span>
+                    </a>
+                  ) : (
+                    <h3
+                      className={`text-lg sm:text-xl font-extrabold ${
+                        isDark ? 'text-white' : 'text-slate-950'
+                      }`}
+                    >
+                      {proj.title}
+                    </h3>
+                  )}
 
-          <div className="lg:col-span-5 rounded-[26px] bg-white p-6 border border-white shadow-clay flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-xs font-bold text-violet-700">PixelLens</span>
-                <span className="px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-700 font-mono text-[10px] font-bold">
-                  2020 · OPEN SOURCE
-                </span>
-              </div>
-              <h3 className="text-xl font-extrabold text-slate-950">Visual Regression Framework</h3>
-              <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                C# + SpecFlow + Selenium visual screenshot comparison engine built with batch processing and diff reporting.
-              </p>
-            </div>
-            <div className="mt-5 pt-3 border-t border-slate-100 flex gap-4 font-mono text-xs font-bold text-violet-700">
-              <a href={COMPANY.githubPixelLens} target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub →</a>
-              <a href={COMPANY.pixelLensDemo} target="_blank" rel="noopener noreferrer" className="text-brand-sunset hover:underline">Demo →</a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7 rounded-[26px] bg-white p-6 border border-white shadow-clay flex flex-col justify-between">
-            <div className="flex flex-col sm:flex-row gap-4">
-              <div className="flex-1">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="font-mono text-xs font-bold text-brand-blue">Mama Bhelwale</span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold">
-                    2-WEEK LAUNCH
-                  </span>
+                  <p
+                    className={`text-xs sm:text-sm mt-2 leading-relaxed ${
+                      isDark ? 'text-white/75' : 'text-slate-600'
+                    }`}
+                  >
+                    {proj.summary}
+                  </p>
                 </div>
-                <h3 className="text-xl font-extrabold text-slate-950">Restaurant Ordering &amp; Menu Site</h3>
-                <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                  Responsive full-stack storefront with interactive menu showcase, SEO optimization, and online ordering workflow shipped cleanly in two weeks.
-                </p>
+
+                <div
+                  className={`mt-5 pt-3 border-t flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] ${
+                    isDark ? 'border-white/10' : 'border-slate-100'
+                  }`}
+                >
+                  <div className="flex flex-wrap gap-1.5">
+                    {proj.stack.map((chip) => (
+                      <span
+                        key={chip}
+                        className={`px-2.5 py-1 rounded-lg font-semibold ${
+                          isDark ? 'bg-white/10 text-white/85' : 'bg-[#F3F0FE] text-slate-700'
+                        }`}
+                      >
+                        {chip}
+                      </span>
+                    ))}
+                  </div>
+                  {hasCta && (
+                    <a
+                      href={proj.ctaHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-brand-sunset font-bold hover:underline flex-shrink-0"
+                    >
+                      {proj.ctaLabel} →
+                    </a>
+                  )}
+                </div>
               </div>
-              <div className="sm:w-40 h-28 rounded-2xl overflow-hidden flex-shrink-0 border border-slate-100">
-                <img
-                  src={`${process.env.PUBLIC_URL}/projects/mama-bhelwale.jpg`}
-                  alt="Mama Bhelwale preview"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between font-mono text-xs">
-              <span className="text-slate-600">React · Responsive UI · SEO</span>
-              <a href={COMPANY.mamaBhelwale} target="_blank" rel="noopener noreferrer" className="text-brand-blue font-bold hover:underline">
-                Visit Site →
-              </a>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </section>
     </div>

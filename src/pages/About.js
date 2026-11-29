@@ -34,7 +34,7 @@ const PRINCIPLES = [
   {
     code: '04',
     title: 'Product + Service Discipline',
-    desc: 'Because we build and operate QraftAI and our live Trading Agent in production, your codebase receives production-grade rigor.',
+    desc: 'Because we build and operate QraftAI, enterprise multi-agent platforms, and IDE security tooling in-house, client codebases receive production-grade rigor.',
   },
 ];
 
@@ -161,7 +161,7 @@ export default function AboutPage() {
                 </div>
               </div>
               <p className="text-sm text-white/75 leading-relaxed">
-                Senior SDET and software architect who built QraftAI and open-sourced PixelLens in 2020. Directs system architecture, automation frameworks, and product engineering across client builds.
+                Senior SDET and software architect behind QraftAI, Secure Code Coach, and SwiftScale&apos;s multi-agent RAG architectures. Directs system architecture, automation frameworks, and product engineering across client builds.
               </p>
               <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
                 {['Playwright / Selenium', 'Python / FastAPI', 'Node.js', 'React', 'AI Agents', 'AWS'].map((c) => (

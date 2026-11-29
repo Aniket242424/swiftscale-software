@@ -49,7 +49,7 @@ export default function About() {
                 </p>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Senior automation architect and creator of QraftAI and PixelLens. Leads technical architecture, Playwright/Selenium automation, backend engineering, and client quality delivery.
+                Senior automation architect and creator of QraftAI, Secure Code Coach, and SwiftScale&apos;s autonomous AI systems. Leads technical architecture, Playwright/Selenium automation, backend engineering, and client quality delivery.
               </p>
             </div>
             <div className="mt-5 pt-3 border-t border-slate-100 font-mono text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2">
