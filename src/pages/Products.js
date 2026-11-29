@@ -242,7 +242,9 @@ export default function ProductsPage() {
                 key={proj.id}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="bg-[#1f1f23] rounded-3xl p-6 sm:p-7 flex flex-col justify-between border border-white/5 space-y-5"
+                className={`bg-[#1f1f23] rounded-3xl p-6 sm:p-7 flex flex-col justify-between border border-white/5 space-y-5 ${
+                  proj.featured && activeCategory === 'All' ? 'md:col-span-2 border-[#ff6b00]/30' : ''
+                }`}
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
