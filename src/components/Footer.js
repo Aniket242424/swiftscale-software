@@ -80,7 +80,7 @@ export default function Footer() {
                 </li>
                 <li><Link className="hover:text-brand-peach transition-colors" to="/products#portfolio">Secure Code Coach</Link></li>
                 <li><Link className="hover:text-brand-peach transition-colors" to="/products#portfolio">MachinaOracle</Link></li>
-                <li><Link className="hover:text-brand-peach transition-colors" to="/products#portfolio">OrionAI &amp; MCP Tools</Link></li>
+                <li><Link className="hover:text-brand-peach transition-colors" to="/products#portfolio">Multi-MCP &amp; RAG</Link></li>
                 <li><Link className="hover:text-brand-peach transition-colors" to="/products#qraftai">QraftAI Pricing</Link></li>
               </ul>
             </div>
