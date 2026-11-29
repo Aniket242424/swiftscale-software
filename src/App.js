@@ -57,8 +57,8 @@ function App() {
         return true;
       }
       try {
-        // Play only once on first open; never on refresh or later sessions
-        return !localStorage.getItem(INTRO_STORAGE_KEY);
+        // Play once per opened browser tab/session; skip on page refresh
+        return !sessionStorage.getItem(INTRO_STORAGE_KEY);
       } catch (e) {
         return false;
       }

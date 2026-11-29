@@ -14,21 +14,25 @@
       "src": "/static/(.*)",
       "headers": {
         "cache-control": "public, max-age=31536000, immutable"
-      }
+      },
+      "continue": true
     },
     {
       "src": "/sitemap.xml",
-      "dest": "/sitemap.xml",
       "headers": {
         "Content-Type": "application/xml"
-      }
+      },
+      "continue": true
     },
     {
       "src": "/robots.txt",
-      "dest": "/robots.txt",
       "headers": {
         "Content-Type": "text/plain"
-      }
+      },
+      "continue": true
+    },
+    {
+      "handle": "filesystem"
     },
     {
       "src": "/(.*)",

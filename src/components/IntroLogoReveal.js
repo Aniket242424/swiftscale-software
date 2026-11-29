@@ -5,7 +5,8 @@ export const INTRO_STORAGE_KEY = 'swiftscale_intro_seen_v4';
 
 /**
  * IntroLogoReveal
- * - Plays ONLY on first open (immediately persists flag so page refresh never replays it).
+ * - Plays once per newly opened tab/session (persisted in sessionStorage so refreshes never replay it).
+ * - Waits until the tab is visible so background-loaded tabs never consume the intro unseen.
  * - Uses edge-matched #F6F0E7 backdrop + object-contain so 100% of the 1080p reveal fits uncropped on desktop & mobile.
  * - Crossfades cleanly from the settled final logo into #navbar-logo's exact coordinates.
  */
@@ -54,6 +55,7 @@ const IntroLogoReveal = ({ onComplete }) => {
   const ensurePlayback = useCallback(() => {
     const video = videoRef.current;
     if (!video || transitionTriggered.current) return;
+    if (document.visibilityState === 'hidden') return;
 
     // Ensure muted/inline properties before calling play() (avoids React 18 muted attribute race)
     video.defaultMuted = true;
@@ -75,31 +77,46 @@ const IntroLogoReveal = ({ onComplete }) => {
     }
   }, [triggerFlyTransition]);
 
-  // Persist immediately so refreshing mid-intro or anytime after never replays
+  // Persist in sessionStorage once visible so refreshes never replay, while background tabs don't consume it unseen
   useEffect(() => {
-    try {
-      const search = new URLSearchParams(window.location.search);
-      if (search.get('intro') !== 'true' && search.get('replay') !== 'true') {
-        localStorage.setItem(INTRO_STORAGE_KEY, 'true');
-      }
-    } catch (e) {
-      // storage access fallback
-    }
-
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    if (videoRef.current && videoRef.current.readyState >= 1) {
-      ensurePlayback();
-    }
+    let safetyTimer = null;
 
-    // Safety fallback in case autoplay is blocked or stream stalls
-    const safetyTimer = setTimeout(() => {
-      triggerFlyTransition();
-    }, 11000);
+    const activateIfVisible = () => {
+      if (document.visibilityState !== 'visible') {
+        if (videoRef.current && !videoRef.current.paused) {
+          videoRef.current.pause();
+        }
+        return;
+      }
+
+      try {
+        const search = new URLSearchParams(window.location.search);
+        if (search.get('intro') !== 'true' && search.get('replay') !== 'true') {
+          sessionStorage.setItem(INTRO_STORAGE_KEY, 'true');
+        }
+      } catch (e) {
+        // storage access fallback
+      }
+
+      ensurePlayback();
+
+      if (!safetyTimer) {
+        // Safety fallback in case autoplay is blocked or stream stalls
+        safetyTimer = setTimeout(() => {
+          triggerFlyTransition();
+        }, 11000);
+      }
+    };
+
+    activateIfVisible();
+    document.addEventListener('visibilitychange', activateIfVisible);
 
     return () => {
-      clearTimeout(safetyTimer);
+      if (safetyTimer) clearTimeout(safetyTimer);
+      document.removeEventListener('visibilitychange', activateIfVisible);
       document.body.style.overflow = originalOverflow;
     };
   }, [ensurePlayback, triggerFlyTransition]);
