@@ -134,7 +134,7 @@ export default function AppealDesk() {
             <li><h3>Patient data is encrypted first</h3><p>Identifiers and clinical text are encrypted in the application before the database sees them, and every view is logged.</p></li>
             <li><h3>A second no is not the end</h3><p>Upheld denials move to the next appeal level with their own letter and deadline, for Medicare and commercial payers.</p></li>
           </ul>
-          <a className="btn yellow" href={COMPANY.appealdeskDemo} target="_blank" rel="noopener noreferrer">Try it on your own denials for 30 days <Arrow /></a>
+          <a className="btn yellow" href={COMPANY.appealdeskDemo} target="_blank" rel="noopener noreferrer">Ask about the 30-day pilot <Arrow /></a>
         </div>
       </section>
     </>
