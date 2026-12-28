@@ -50,10 +50,10 @@ function Repair() {
 }
 
 const WORK = [
-  ['MachinaOracle', 'Forecasts machine failures from sensor data and traces their cause on a 3D twin of the plant.', Turbine, 'sky'],
-  ['QraftAI', 'An AI agent that tests web and mobile apps, and repairs its own tests when a screen changes.', Repair, 'blue', COMPANY.qraft],
-  ['Secure Code Coach', 'A VS Code extension that finds unsafe C and C++ as you type and suggests the fix.', Code, 'ink'],
-  ['ReForge', 'Works out why a browser test broke, patches it, and runs it again to confirm.', Flow, 'orange'],
+  ['MachinaOracle', 'Forecasts machine failures from sensor data and traces their cause on a 3D twin of the plant. Five models score the risk, explain the root cause, and weigh repair against replacement.', 'Python, Next.js, Three.js, ChromaDB', Turbine, 'sky'],
+  ['QraftAI', 'An AI agent that tests web and mobile apps, and repairs its own tests when a screen changes. Every failure comes with a video replay, console output and network trace.', 'Chrome, Firefox, Safari, Edge, iOS, Android', Repair, 'blue', COMPANY.qraft],
+  ['Secure Code Coach', 'A VS Code extension that finds unsafe C and C++ as you type. It shows how an attacker could use the flaw, suggests the fix, and remembers how your team solved it last time.', 'TypeScript, VS Code API, vector search', Code, 'ink'],
+  ['ReForge', 'Works out why a browser test broke, whether a button moved or the page was slow. It patches only the code that needs it, then runs the test again to confirm.', 'TypeScript, Playwright, React Flow', Flow, 'orange'],
 ];
 
 const tilt = (e) => {
@@ -69,11 +69,12 @@ export default function Work() {
       <div className="up wrap">
         <Words>More things we have made</Words>
         <div className="tiles">
-          {WORK.map(([name, text, Art, tone, href], i) => (
+          {WORK.map(([name, text, tools, Art, tone, href], i) => (
             <article key={name} className="roll-on" data-drift={i % 2 ? 50 : 10}>
               <div className={`tile ${tone}`} data-loop="" onPointerMove={tilt} onPointerLeave={flat} aria-hidden="true"><Art /></div>
               <h3>{href ? <a href={href} target="_blank" rel="noopener noreferrer"><Roll>{name}</Roll></a> : <Roll>{name}</Roll>}</h3>
               <p>{text}</p>
+              <p className="tools">{tools}</p>
             </article>
           ))}
         </div>

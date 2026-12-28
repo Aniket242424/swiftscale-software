@@ -8,7 +8,7 @@ export default function Opening() {
         <div className="spot hero-spot" data-form="bird"><Mark className="fallback" /></div>
         <div className="up hero-copy">
           <h1>
-            {['We build AI for the work', 'nobody gets to.'].map((l, i) => (
+            {['We build AI', 'for the work', 'nobody gets to.'].map((l, i) => (
               <span className="line" key={l}><span style={{ '--i': i }}>{l} </span></span>
             ))}
           </h1>

@@ -1,4 +1,5 @@
 'use client';
+import { useRef, useState } from 'react';
 import { Words } from './Text';
 import useSteps from './useSteps';
 import { COMPANY } from '@/lib/site';
@@ -18,6 +19,44 @@ const SOURCES = [
   null,
 ];
 
+// [second the scene starts, what is happening on screen]
+const SCENES = [
+  [0, 'The overview: every open denial, and the money it is holding up.'],
+  [4, 'The queue ranks denials by money at stake and days left to file.'],
+  [9, 'This $2,450 claim was refused as “not medically necessary”.'],
+  [14, 'AppealDesk drafts the letter. One sentence has no source, so it turns red.'],
+  [28, 'Click a sentence and the exact line in the patient’s chart opens beside it.'],
+  [39, 'The weak sentence is removed and the missing document is attached.'],
+  [49, 'A second person checks the letter against three questions.'],
+  [59, 'Approved. The letter is locked.'],
+  [64, 'Cover page, letter and evidence become one PDF, ready for the insurer.'],
+];
+
+function Film() {
+  const [scene, setScene] = useState(0);
+  const bar = useRef(null);
+  const tick = ({ currentTarget: v }) => {
+    if (bar.current && v.duration) bar.current.style.transform = `scaleX(${v.currentTime / v.duration})`;
+    let i = SCENES.length - 1;
+    while (i > 0 && v.currentTime < SCENES[i][0]) i--;
+    setScene(i);
+  };
+  return (
+    <section className="dark green film" data-film="">
+      <div className="up film-pin">
+        <figure className="frame">
+          <video src="/media/appealdesk.mp4" poster="/media/appealdesk.jpg" muted loop playsInline preload="none" onTimeUpdate={tick} aria-label="Screen recording of AppealDesk: opening a denied claim, drafting the appeal, checking sources and approving it" />
+        </figure>
+        <div className="film-note">
+          <p className="caption" key={scene}>{SCENES[scene][1]}</p>
+          <div className="film-bar" aria-hidden="true"><i ref={bar} /></div>
+          <p>Real product, sample patient data. <a href={COMPANY.appealdeskFilm} target="_blank" rel="noopener noreferrer">Watch it with sound</a></p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const Arrow = () => <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" /></svg>;
 
 export default function AppealDesk() {
@@ -25,6 +64,7 @@ export default function AppealDesk() {
   return (
     <>
       <section id="appealdesk" className="dark green appeal-top">
+        <p className="up wrap meet">Meet AppealDesk, our new product.</p>
         <div className="spot appeal-spot" data-form="appeal" />
         <div className="up wrap appeal-head">
           <Words>Denied is not the last word.</Words>
@@ -38,14 +78,27 @@ export default function AppealDesk() {
         </div>
       </section>
 
-      <section className="dark green film" data-film="">
-        <div className="up film-pin">
-          <figure className="frame">
-            <video src="/media/appealdesk.mp4" poster="/media/appealdesk.jpg" muted loop playsInline preload="none" aria-label="Screen recording of AppealDesk: opening a denied claim, drafting the appeal, checking sources and approving it" />
-          </figure>
-          <p className="film-note">Real product, sample patient data. <a href={COMPANY.appealdeskFilm} target="_blank" rel="noopener noreferrer">Watch it with sound</a></p>
+      <section className="dark green why">
+        <div className="up wrap why-in">
+          <div>
+            <Words>What happens when insurance says no.</Words>
+            <p>A US clinic treats a patient and bills the insurer. Sometimes the insurer refuses to pay.</p>
+            <p>The clinic can fight that. But someone has to read the patient’s chart, find the insurer’s own rule, write the letter, attach the proof and file it before the deadline. When the queue is long, the smaller claims run out of time and the money is lost.</p>
+            <p>AppealDesk does the reading and the writing. Your team makes the decision.</p>
+          </div>
+          <div className="slip" data-loop="" aria-hidden="true">
+            <div className="slip-card">
+              <header><b>Northbeam Health Plan</b><span>Notice of denial</span></header>
+              <dl><div><dt>Claim</dt><dd>CLM-2026-88412</dd></div><div><dt>Service</dt><dd>Lumbar MRI</dd></div><div><dt>Reason</dt><dd>Not medically necessary</dd></div><div><dt>Days left to appeal</dt><dd>31</dd></div></dl>
+              <p>Amount refused <strong>$2,450.00</strong></p>
+              <div className="denied">Denied</div>
+            </div>
+          </div>
+          <p className="lead-in">Now follow this one claim through AppealDesk, from refusal to approved appeal.</p>
         </div>
       </section>
+
+      <Film />
 
       <section className="dark green letter-run" ref={ref}>
         <div className={`up letter-pin wrap s${s}`}>
