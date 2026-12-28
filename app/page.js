@@ -4,6 +4,7 @@ import Motion from '@/components/Motion';
 import Opening from '@/components/Opening';
 import AppealDesk from '@/components/AppealDesk';
 import Services from '@/components/Services';
+import Ways from '@/components/Ways';
 import Work from '@/components/Work';
 import Team from '@/components/Team';
 import Contact from '@/components/Contact';
@@ -19,6 +20,7 @@ export default function Home() {
         <Opening />
         <AppealDesk />
         <Services />
+        <Ways />
         <Work />
         <Team />
         <Contact />

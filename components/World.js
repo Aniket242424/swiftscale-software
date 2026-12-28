@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import { makeShapes } from '@/lib/shapes';
-import { SERVICES } from '@/lib/site';
+import { SERVICES, TEAM } from '@/lib/site';
 
 /*
   One set of glossy beads for the whole page.
@@ -90,7 +90,7 @@ export default function World() {
       const spots = [...document.querySelectorAll('[data-form]')];
       // Work the other shapes out in idle moments, so scrolling never waits for one.
       const idle = window.requestIdleCallback || ((f) => setTimeout(f, 120));
-      const todo = [...new Set([...spots.map((s) => s.dataset.form), ...(document.querySelector('#services') ? SERVICES.map((s) => s.form) : [])])];
+      const todo = [...new Set([...spots.map((s) => s.dataset.form), ...(document.querySelector('#services') ? [...SERVICES, ...TEAM].map((s) => s.form) : [])])];
       const ahead = () => { if (!dead && todo.length) { shape(todo.shift()); idle(ahead); } };
       ahead();
       const P = new Float32Array(N * 3);
@@ -142,9 +142,12 @@ export default function World() {
         // Drop to plain resolution if this screen is too much for the graphics chip.
         slow = time - last > 26 ? slow + 1 : Math.max(0, slow - 1);
         if (slow > 60 && renderer.getPixelRatio() > 1) { renderer.setPixelRatio(1); slow = 0; }
-        const dt = Math.min(0.033, (time - last) / 1000);
+        // Small fixed-size steps, so beads land just as fast on a slow machine.
+        const real = Math.min(0.1, (time - last) / 1000);
+        const steps = Math.max(1, Math.ceil(real / 0.017));
+        const dt = real / steps;
         last = time;
-        t += dt;
+        t += real;
 
         // Nearest spot that is properly on screen; otherwise the beads stay where they were and scroll away.
         let best = now?.spot || spots[0];
@@ -179,7 +182,14 @@ export default function World() {
               C[j] = to.s.col[j]; C[j + 1] = to.s.col[j + 1]; C[j + 2] = to.s.col[j + 2];
             }
           } else for (let i = 0; i < N; i++) {
-            if (first) { const s = shape(name); if (!i) C.set(s.col); R[i] = s.r * vary[i] * Math.min(best.offsetWidth, best.offsetHeight / s.h) / PX; }
+            if (first) {
+              // The opening shape gathers from just outside the right edge, clear of the headline.
+              const to = locate(best, name);
+              const j = i * 3;
+              P[j] = Math.max(to.x + to.s.pos[j] * to.k, w / PX / 2) + 0.5 + Math.random() * 2.5;
+              P[j + 1] = to.y + (to.s.pos[j + 1] * to.k) * 1.8 + (Math.random() - 0.5) * 1.5;
+              P[j + 2] = Math.random() * 3 - 1;
+              const s = shape(name); if (!i) C.set(s.col); R[i] = s.r * vary[i] * Math.min(best.offsetWidth, best.offsetHeight / s.h) / PX; }
             late[i] = t + (was ? (i / N) * 0.3 + Math.random() * 0.15 : (1 - i / N) * 0.5);
             if (was) { V[i * 3] += (Math.random() - 0.5) * 4; V[i * 3 + 1] += (Math.random() - 0.5) * 4; V[i * 3 + 2] += Math.random() * 7 - 1; }
           }
@@ -193,13 +203,14 @@ export default function World() {
         const scrolled = (scrollY - lastY) / PX;
         lastY = scrollY;
 
-        yaw += ((still ? 0 : mouse.nx * 0.7 + Math.sin(t * 0.5) * 0.12) - yaw) * 0.05;
-        pitch += ((still ? 0 : mouse.ny * 0.45) - pitch) * 0.05;
+        const calm = now.name[0] === 'b' && now.name[1] === 'i' ? 0.45 : 1;
+        yaw += ((still ? 0 : (mouse.nx * 0.7 + Math.sin(t * 0.5) * 0.12) * calm) - yaw) * 0.05;
+        pitch += ((still ? 0 : mouse.ny * 0.45 * calm) - pitch) * 0.05;
         const cy = Math.cos(yaw); const sy = Math.sin(yaw);
         const cp = Math.cos(pitch); const sp = Math.sin(pitch);
         const damp = Math.exp(-8.5 * dt);
         const recolor = t - changed < 2.5;
-        const mix = still ? 1 : 1 - Math.exp(-5 * dt);
+        const mix = still ? 1 : 1 - Math.exp(-6 * real);
         const reach = 1.25;
         // A resting cursor lets the beads close up again.
         const push = 150 * Math.max(0, 1 - Math.max(0, t - (mouse.seen || 0) - 0.8) / 1.2);
@@ -214,7 +225,7 @@ export default function World() {
               const u = x;
               y = y * Math.cos(u * 9 + t * 0.7) + Math.sin(u * 8 - t * 1.1) * 0.055;
               z += Math.cos(u * 7 + t * 0.8) * 0.05;
-            } else if (f.name[0] === 'b') {
+            } else if (f.name.startsWith('bird')) {
               const wing = Math.max(0, -x - 0.04) * 2;
               const beat = wing * wing * Math.sin(t * 1.9 - wing);
               z += beat * 0.15; y += beat * 0.05;
@@ -229,6 +240,7 @@ export default function World() {
 
           if (still) { P[j] = tx; P[j + 1] = ty; P[j + 2] = tz; } else {
             P[j + 1] += scrolled * 0.9;
+            for (let st = 0; st < steps; st++) {
             const dx = tx - P[j]; const dy = ty - P[j + 1]; const dz = tz - P[j + 2];
             const far = Math.min(1, Math.hypot(dx, dy) * 0.4) * (was ? 1 : 0.12);
             const K = 46 * vary[i];
@@ -241,13 +253,14 @@ export default function World() {
               if (d2 < reach * reach) {
                 const d = Math.sqrt(d2) + 0.001;
                 const g = (1 - d / reach) ** 2;
-                V[j] += (mx / d) * g * push * dt + mouse.vx * g * 5;
-                V[j + 1] += (my / d) * g * push * dt + mouse.vy * g * 5;
+                V[j] += (mx / d) * g * push * dt + mouse.vx * g * 5 / steps;
+                V[j + 1] += (my / d) * g * push * dt + mouse.vy * g * 5 / steps;
                 V[j + 2] += g * push * 0.63 * (vary[i] - 0.55) * dt;
               }
             }
             V[j] *= damp; V[j + 1] *= damp; V[j + 2] *= damp;
             P[j] += V[j] * dt; P[j + 1] += V[j + 1] * dt; P[j + 2] += V[j + 2] * dt;
+            }
           }
           R[i] += (f.s.r * f.k * vary[i] - R[i]) * mix;
           const m = i * 4;
