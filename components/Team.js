@@ -4,11 +4,13 @@ import { Words } from './Text';
 import { TEAM } from '@/lib/site';
 
 const N = TEAM.length;
+const face = (x, low) => x.photo && <img className="face" src={x.photo} alt={`Portrait of ${x.name}`} width="800" height="1000" decoding="async" {...(low ? { fetchPriority: 'low' } : { loading: 'lazy' })} />;
 const line = (l) => l.split('~').map((x, i) => (i % 2 ? <s key={i}>{x}</s> : x));
 
 /*
   Scrolling down moves the panels sideways, one person at a time, then the page carries on.
-  Two sticky layers: colours under the beads, words over them.
+  Two sticky layers: colours and photos under the beads, words over them.
+  The photo inside .person only shows when motion is reduced and the first layer is hidden.
 */
 export default function Team() {
   const run = useRef(null);
@@ -49,14 +51,15 @@ export default function Team() {
         </div>
       </section>
       <section className={`team-run ${m.tone}${m.dark ? ' dark' : ''}`} ref={run} aria-label="Meet the team">
-        <div className="run-bg" aria-hidden="true">
-          <div className="track">{TEAM.map((x) => <i key={x.name} className={x.tone} />)}</div>
-          <div className="spot run-spot" data-form={m.form} />
+        <div className="run-bg">
+          <div className="track">{TEAM.map((x, i) => <div key={x.name} className={x.tone} style={{ '--i': i }}>{face(x, true)}</div>)}</div>
+          <div className={`spot run-spot${m.photo ? ' badge' : ''}`} aria-hidden="true" data-form={m.form} />
         </div>
         <div className="up run-in">
           <ul className="track">
             {TEAM.map((x, i) => (
               <li key={x.name} className={`person ${x.tone}${x.dark ? ' dark' : ''}${i === who ? ' on' : ''}`} style={{ '--i': i, '--size': x.size }}>
+                {face(x)}
                 <blockquote>
                   <p>{x.quote.map((l, k) => <span className="ql" key={l} style={{ '--k': k }}>{k === 0 && '“'}{line(l)}{k === x.quote.length - 1 && !x.more && '”'} </span>)}</p>
                   {x.more && <p className="more">{x.more.map((l, k) => <span className="ql" key={l} style={{ '--k': k + 2 }}>{l}{k === x.more.length - 1 && '”'} </span>)}</p>}
